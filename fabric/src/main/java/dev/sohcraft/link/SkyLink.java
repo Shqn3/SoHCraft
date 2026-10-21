@@ -76,7 +76,7 @@ public final class SkyLink {
 	}
 
 	private static volatile MemorySegment shm;
-	public static MemorySegment anchorMemory() { return active() ? shm : null; }
+	public static MemorySegment coopMemory() { return active() ? shm : null; }
 	private static long lastOpenAttempt;
 	private static int sohPid;
 	private static volatile int generation;

@@ -15,7 +15,7 @@ public final class SoHCraftClient implements ClientModInitializer {
         SpinInput.init();
         GuestBridge.init();
         MultiplayerSession.init();
-        AnchorClient.init();
+        OnlineClient.init();
 		dev.sohcraft.link.SkyLink.announceRunning();
 		// The legacy explosion path stays disabled; manual mining uses world-owned policy.
 		dev.sohcraft.world.SkyDig.destruction = false;

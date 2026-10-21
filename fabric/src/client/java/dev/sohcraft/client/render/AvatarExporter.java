@@ -402,7 +402,7 @@ final class AvatarExporter implements SubmitNodeCollector,dev.sohcraft.client.it
 		PoseStack pose = new PoseStack();
 		int entities = 0;
 		for (Entity e : level.entitiesForRendering()) {
-			if (e == player || dev.sohcraft.client.AnchorClient.rendersNativeLink(e.getUUID(),SkyClient.sky().worldId)
+			if (e == player || dev.sohcraft.client.OnlineClient.rendersNativeLink(e.getUUID(),SkyClient.sky().worldId)
                 || e instanceof AbstractArrow && !(e instanceof dev.sohcraft.item.ZeldaArrow) || e instanceof SoHActorEntity
 				|| e.distanceToSqr(cam) > SCENE_RANGE * SCENE_RANGE || entities >= SCENE_MAX_ENTITIES) {
 				continue;

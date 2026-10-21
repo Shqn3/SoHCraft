@@ -66,7 +66,7 @@ public final class BridgePackets {
         public Type<Surface> type(){return TYPE;}
     }
     public static void init(){
-        AnchorRelay.init();
+        OnlineRelay.init();
         PayloadTypeRegistry.serverboundPlay().register(Teleport.TYPE,Teleport.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(Teleported.TYPE,Teleported.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(Teleport.TYPE,(p,c)->c.server().execute(()->PlayerBridge.teleport(c.player(),p)));

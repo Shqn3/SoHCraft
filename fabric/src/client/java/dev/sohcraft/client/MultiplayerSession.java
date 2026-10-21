@@ -1,6 +1,8 @@
 package dev.sohcraft.client;
 
 import dev.sohcraft.SoHCraft;
+import dev.sohcraft.link.Proto;
+import dev.sohcraft.net.OnlineProtocol;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.fabric.api.client.command.v2.*;
 import net.minecraft.client.Minecraft;
@@ -14,7 +16,12 @@ public final class MultiplayerSession {
     private static final java.util.regex.Pattern DOMAIN=java.util.regex.Pattern.compile("[a-z0-9-]+(?:\\.[a-z0-9-]+)*\\.e4mc\\.link",java.util.regex.Pattern.CASE_INSENSITIVE);
     public static void init(){
         ClientCommandRegistrationCallback.EVENT.register((dispatcher,context)->dispatcher.register(literal("sohcraft")
-            .then(literal("host").executes(c->{Minecraft.getInstance().execute(MultiplayerSession::host);return 1;}))
+            .then(literal("host").executes(c->{Minecraft.getInstance().execute(()->host(Proto.COOP_STORY));return 1;})
+                .then(argument("mode",com.mojang.brigadier.arguments.StringArgumentType.word())
+                    .suggests((c,b)->{b.suggest("story");b.suggest("mmo");return b.buildFuture();})
+                    .executes(c->{int mode=OnlineProtocol.parseMode(com.mojang.brigadier.arguments.StringArgumentType.getString(c,"mode"));
+                        if(mode==0){say("Use /sohcraft host story or /sohcraft host mmo.");return 0;}
+                        Minecraft.getInstance().execute(()->host(mode));return 1;})))
             .then(literal("stop").executes(c->{Minecraft.getInstance().execute(()->tunnelCommand("stop"));return 1;}))
             .then(literal("status").executes(c->{status();return 1;}))
             .then(literal("join").then(argument("address",com.mojang.brigadier.arguments.StringArgumentType.greedyString())
@@ -24,19 +31,23 @@ public final class MultiplayerSession {
         net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register((handler,mc)->domain=null);
     }
     private static void say(String message){Minecraft.getInstance().gui.hud.getChat().addClientSystemMessage(Component.literal(message));}
-    public static void host(){
+    public static void host(int mode){
         var mc=Minecraft.getInstance();var server=mc.getSingleplayerServer();
         if(server==null || !server.getWorldData().getLevelName().equals(SoHCraft.WORLD_NAME)){
             say("Return to your own SoHCraft world with /leave before hosting.");return;
         }
         if(!FabricLoader.getInstance().isModLoaded("e4mc")){say("Install the packaged e4mc mod in this Prism instance before hosting.");return;}
-        if(server.isPublished()){AnchorClient.host();tunnelCommand("restart");return;}
+        if(server.isPublished()){
+            // Switching between Story Co-op and MMO keeps the current tunnel and players.
+            if(OnlineClient.role()==Proto.COOP_HOST&&OnlineClient.mode()!=mode){OnlineClient.host(mode);return;}
+            OnlineClient.host(mode);tunnelCommand("restart");return;
+        }
         domain=null;
         // Keep Minecraft authentication enabled. Offline login is only available in the isolated test harness.
         server.setUsesAuthentication(true);
         boolean ok=server.publishServer(MinecraftServer.MultiplayerScope.LAN,false,net.minecraft.util.HttpUtil.getAvailablePort());
-        if(ok)AnchorClient.host();
-        say(ok?"World shared. Anchor is connecting Zelda progress in a separate co-op save; e4mc will show the address. Friends need SoHCraft 0.2.19 and their own SoH.":"Minecraft could not open the LAN server.");
+        if(ok)OnlineClient.host(mode);
+        say(ok?"World shared for online co-op ("+OnlineProtocol.describe(mode)+"); e4mc will show the address. Friends need SoHCraft 0.3.0 and their own SoH.":"Minecraft could not open the LAN server.");
     }
     private static void tunnelCommand(String action){
         var mc=Minecraft.getInstance();var server=mc.getSingleplayerServer();
@@ -67,7 +78,7 @@ public final class MultiplayerSession {
     }
     public static void status(){
         var mc=Minecraft.getInstance();var server=mc.getSingleplayerServer();
-        if(server==null){say("Joined "+MirrorWorld.friendAddress(mc)+". Anchor shares Zelda progress in a separate co-op save; enemy simulations remain local.");return;}
+        if(server==null){say("Joined "+MirrorWorld.friendAddress(mc)+". Online co-op: "+(OnlineClient.role()==0?"waiting for the host.":OnlineProtocol.describe(OnlineClient.mode())+"; enemies and bosses are shared, Zelda saves use Game/CoopSaves."));return;}
         if(!server.isPublished()){say("Solo. Type /sohcraft host to share using e4mc.");return;}
         say("LAN shared; "+server.getPlayerList().getPlayerCount()+" player(s). "+(domain==null?"Waiting for an e4mc address; check its chat messages.":"Friends can /join "+domain));
         if(domain!=null)mc.gui.hud.getChat().addClientSystemMessage(Component.literal("Copy address: "+domain)

@@ -191,7 +191,7 @@ public final class SkyClient {
 	public static void clientTick(Minecraft minecraft) {
 		MirrorWorld.tick(minecraft);
         GuestBridge.tick(minecraft);
-        AnchorClient.tick(minecraft);
+        OnlineClient.tick(minecraft);
 		DiscordPresence.tick(minecraft);
 		SkyDigClient.tick(minecraft);
         SpinInput.tick(minecraft);

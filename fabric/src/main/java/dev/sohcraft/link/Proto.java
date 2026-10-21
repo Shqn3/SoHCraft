@@ -8,7 +8,7 @@ public final class Proto {
 	}
 
 	public static final int MAGIC = 0x43484F53;
-	public static final int VERSION = 37;
+	public static final int VERSION = 38;
 	// A second client on the same PC (multiplayer testing) talks to its own stand-in SoH:
 	// -Dsohcraft.link=Local\SoHCraft_guest (see tools/fake_guest.py).
 	public static final String MAPPING_NAME = System.getProperty("sohcraft.link", "Local\\SoHCraft_v1");
@@ -56,8 +56,11 @@ public final class Proto {
     public static final int MAX_PLATFORMS=50, MAX_PLATFORM_TRIS=8192, PLATFORM_RECORD_BYTES=80;
     public static final long PLATFORM_RECORDS=0x40, PLATFORM_TRIS=PLATFORM_RECORDS+(long)MAX_PLATFORMS*PLATFORM_RECORD_BYTES;
     public static final long OFF_COOP_CONTROL=OFF_PLATFORMS+PLATFORM_TRIS+(long)MAX_PLATFORM_TRIS*Proto.COL_TRI_BYTES;
-    public static final long ANCHOR_RING_BYTES=1L<<20, OFF_ANCHOR_TO_MC=OFF_COOP_CONTROL+128;
-    public static final long OFF_ANCHOR_TO_SOH=OFF_ANCHOR_TO_MC+ANCHOR_RING_BYTES, MAPPING_BYTES=OFF_ANCHOR_TO_SOH+ANCHOR_RING_BYTES;
+    public static final long OFF_COOP_STATUS=OFF_COOP_CONTROL+64, OFF_COOP_PLAYERS=OFF_COOP_CONTROL+128, MAPPING_BYTES=OFF_COOP_CONTROL+1024;
+    // ShipwrightOnline session (protocol 38). Roles, modes and SoH's reported states.
+    public static final int COOP_NONE=0, COOP_HOST=1, COOP_GUEST=2, COOP_STORY=1, COOP_MMO=2;
+    public static final int COOP_IDLE=0, COOP_WAITING_FOR_SAVE=1, COOP_IN_PARTY=2, COOP_FAILED=3, COOP_CONNECTING=4;
+    public static final int MAX_COOP_NAMES=16, COOP_NAME_BYTES=32;
 
 	// Input types added in v5
 	public static final int IN_HURT = 7;
