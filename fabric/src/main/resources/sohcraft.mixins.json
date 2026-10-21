@@ -1,0 +1,39 @@
+{
+  "required": true,
+  "package": "dev.sohcraft.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "AbstractArrowMixin",
+    "BlockCollisionsMixin",
+    "BlockStateBaseMixin",
+    "EntityFluidInteractionMixin",
+    "EntityPickMixin",
+    "EntitySwimMixin",
+    "FallingBlockMixin",
+    "FlowingFluidMixin",
+    "ItemEntityCollisionMixin",
+    "ItemEntityTickMixin",
+    "MobTerrainMixin",
+    "SpawnEggTerrainMixin",
+    "ItemMixin",
+    "MinecraftServerFlightMixin",
+    "PlayerEdgeMixin",
+    "PlayerClimbMixin",
+    "PlayerFallMixin",
+    "PlayerFoodMixin",
+    "PlayerHealingMixin",
+    "PlayerNativePoseMixin",
+    "PressurePlateMixin",
+    "ProjectileMixin",
+    "ProjectileUtilMixin",
+    "ServerExplosionMixin",
+    "ServerActorCollisionMixin",
+    "ServerPlayerMixin",
+    "SmithingMixin",
+    "PlayerCuccoMixin",
+    "PlayerBootsMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,77 @@
+#pragma once
+
+#include "Protocol.h"
+#include <string>
+#include <string_view>
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#include <functional>
+
+namespace sohcraft
+{
+
+	// Owner of the shared-memory mapping (Skyrim creates it; Minecraft opens it).
+	class Link
+	{
+	public:
+		static Link& Get();
+
+		bool Create();
+        ~Link();
+		[[nodiscard]] bool Valid() const { return base_ != nullptr; }
+
+		// True if Minecraft has touched its heartbeat recently.
+		[[nodiscard]] bool McAlive() const;
+		void               Heartbeat();
+		// Process id Minecraft wrote when it opened the mapping (changes when Minecraft restarts).
+		[[nodiscard]] std::uint32_t McPid() const;
+
+		// Seqlock write of Skyrim -> MC state. Called once per Skyrim frame (MC paces on seq).
+		void WriteSkyState(const proto::SkyState& a_state);
+		void WriteWaterGrid(const proto::WaterGrid& a_grid);
+        void WriteInventory(const proto::InventoryState& state);
+		// Seqlock read of MC -> Skyrim state. Returns false if no consistent snapshot was obtained.
+		bool ReadMcState(proto::McState& a_out) const;
+
+		// Input ring (producer side). Drops the event if MC has fallen a full ring behind.
+		void PushInput(proto::InputType a_type, std::uint16_t a_code, std::int32_t a_a = 0, std::int32_t a_b = 0, std::int32_t a_c = 0);
+
+		// Collision ring (producer side, one thread only). Returns false if the ring is full.
+		bool WriteCollision(proto::ColType a_type, const void* a_payload, std::uint32_t a_bytes);
+
+		// Actor table (producer, main thread): nearby actors Minecraft mirrors as hittable stand-ins.
+		void WriteActors(const proto::ActorRecord* a_records, std::uint32_t a_count);
+		void WriteActorBodies(const proto::ActorBody* records, std::uint32_t count);
+        void WritePlatforms(const proto::Platforms& snapshot);
+        bool ReadCoopControl(proto::CoopControl& out) const;
+        void WriteCoopStatus(std::uint32_t epoch,std::uint32_t state);
+        bool WriteAnchor(std::string_view packet);
+        bool ReadAnchor(std::string& packet);
+		// Event ring (consumer, main thread). Returns false when empty.
+		bool PopEvent(proto::McEvent& a_out);
+		// World entities + block outline (seqlock read, render thread).
+		bool ReadWorldEntities(proto::WorldEntities& a_out) const;
+		// Render ring (consumer, render thread): calls a_fn(type, payload, bytes) for each pending
+		// message, up to about a_maxBytes of payload. The payload points into shared memory.
+		void DrainRender(const std::function<void(std::uint32_t, const std::uint8_t*, std::uint32_t)>& a_fn, std::uint64_t a_maxBytes = 4ull << 20);
+
+		// Overlay triple buffer (consumer side). If a newer frame is available, swaps it into the
+		// front slot and returns true. FrontPixels/FrontHeader describe the current front slot.
+		bool                                        AcquireOverlayFrame();
+		// Minecraft (re)connected: its writer starts at slot 1, so restart the swap from scratch.
+		void                                        ResetOverlay();
+		[[nodiscard]] const std::uint8_t*           FrontPixels() const;
+		[[nodiscard]] const proto::OverlaySlotHdr*  FrontHeader() const;
+
+	private:
+		template <class T>
+		T* At(std::uint64_t a_off) const { return reinterpret_cast<T*>(base_ + a_off); }
+
+		HANDLE        mapping_{ nullptr };
+		std::uint8_t* base_{ nullptr };
+		std::uint32_t overlayFront_{ 2 };
+	};
+
+}

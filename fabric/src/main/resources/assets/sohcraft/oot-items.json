@@ -1,0 +1,1530 @@
+[
+  {
+    "id": 0,
+    "key": "stick",
+    "name": "Deku Stick",
+    "displayLists": [
+      "objects/object_gi_stick/gGiStickDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconDekuStickTex"
+  },
+  {
+    "id": 1,
+    "key": "nut",
+    "name": "Deku Nut",
+    "displayLists": [
+      "objects/object_gi_nuts/gGiNutDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconDekuNutTex"
+  },
+  {
+    "id": 2,
+    "key": "bomb",
+    "name": "Bomb",
+    "displayLists": [
+      "objects/object_gi_bomb_1/gGiBombDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconBombTex"
+  },
+  {
+    "id": 3,
+    "key": "bow",
+    "name": "Bow",
+    "displayLists": [
+      "objects/object_gi_bow/gGiBowDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconBowTex"
+  },
+  {
+    "id": 4,
+    "key": "arrow_fire",
+    "name": "Arrow Fire",
+    "displayLists": [
+      "objects/object_gi_m_arrow/gGiMagicArrowDL",
+      "objects/object_gi_m_arrow/gGiFireArrowColorDL",
+      "objects/object_gi_m_arrow/gGiArrowMagicDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconArrowFireTex"
+  },
+  {
+    "id": 5,
+    "key": "dins_fire",
+    "name": "Din's Fire",
+    "displayLists": [
+      "objects/object_gi_goddess/gGiMagicSpellDiamondDL",
+      "objects/object_gi_goddess/gGiDinsFireColorDL",
+      "objects/object_gi_goddess/gGiMagicSpellOrbDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconDinsFireTex"
+  },
+  {
+    "id": 6,
+    "key": "slingshot",
+    "name": "Slingshot",
+    "displayLists": [
+      "objects/object_gi_pachinko/gGiSlingshotDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconSlingshotTex"
+  },
+  {
+    "id": 7,
+    "key": "ocarina_fairy",
+    "name": "Ocarina Fairy",
+    "displayLists": [
+      "objects/object_gi_ocarina_0/gGiOcarinaFairyDL",
+      "objects/object_gi_ocarina_0/gGiOcarinaFairyHolesDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconOcarinaFairyTex"
+  },
+  {
+    "id": 8,
+    "key": "ocarina_time",
+    "name": "Ocarina Time",
+    "displayLists": [
+      "objects/object_gi_ocarina/gGiOcarinaTimeDL",
+      "objects/object_gi_ocarina/gGiOcarinaTimeHolesDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconOcarinaOfTimeTex"
+  },
+  {
+    "id": 9,
+    "key": "bombchu",
+    "name": "Bombchu",
+    "displayLists": [
+      "objects/object_gi_bomb_2/gGiBombchuDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconBombchuTex"
+  },
+  {
+    "id": 10,
+    "key": "hookshot",
+    "name": "Hookshot",
+    "displayLists": [
+      "objects/object_gi_hookshot/gGiHookshotDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconHookshotTex"
+  },
+  {
+    "id": 11,
+    "key": "longshot",
+    "name": "Longshot",
+    "displayLists": [
+      "objects/object_gi_hookshot/gGiLongshotDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconLongshotTex"
+  },
+  {
+    "id": 12,
+    "key": "arrow_ice",
+    "name": "Arrow Ice",
+    "displayLists": [
+      "objects/object_gi_m_arrow/gGiMagicArrowDL",
+      "objects/object_gi_m_arrow/gGiIceArrowColorDL",
+      "objects/object_gi_m_arrow/gGiArrowMagicDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconArrowIceTex"
+  },
+  {
+    "id": 13,
+    "key": "farores_wind",
+    "name": "Farore's Wind",
+    "displayLists": [
+      "objects/object_gi_goddess/gGiMagicSpellDiamondDL",
+      "objects/object_gi_goddess/gGiFaroresWindColorDL",
+      "objects/object_gi_goddess/gGiMagicSpellOrbDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconFaroresWindTex"
+  },
+  {
+    "id": 14,
+    "key": "boomerang",
+    "name": "Boomerang",
+    "displayLists": [
+      "objects/object_gi_boomerang/gGiBoomerangDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconBoomerangTex"
+  },
+  {
+    "id": 15,
+    "key": "lens",
+    "name": "Lens of Truth",
+    "displayLists": [
+      "objects/object_gi_glasses/gGiLensDL",
+      "objects/object_gi_glasses/gGiLensGlassDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconLensOfTruthTex"
+  },
+  {
+    "id": 16,
+    "key": "bean",
+    "name": "Magic Bean",
+    "displayLists": [
+      "objects/object_gi_bean/gGiBeanDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconMagicBeanTex"
+  },
+  {
+    "id": 17,
+    "key": "hammer",
+    "name": "Megaton Hammer",
+    "displayLists": [
+      "objects/object_gi_hammer/gGiHammerDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconHammerTex"
+  },
+  {
+    "id": 18,
+    "key": "arrow_light",
+    "name": "Arrow Light",
+    "displayLists": [
+      "objects/object_gi_m_arrow/gGiMagicArrowDL",
+      "objects/object_gi_m_arrow/gGiLightArrowColorDL",
+      "objects/object_gi_m_arrow/gGiArrowMagicDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconArrowLightTex"
+  },
+  {
+    "id": 19,
+    "key": "nayrus_love",
+    "name": "Nayru's Love",
+    "displayLists": [
+      "objects/object_gi_goddess/gGiMagicSpellDiamondDL",
+      "objects/object_gi_goddess/gGiNayrusLoveColorDL",
+      "objects/object_gi_goddess/gGiMagicSpellOrbDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconNayrusLoveTex"
+  },
+  {
+    "id": 20,
+    "key": "bottle",
+    "name": "Bottle",
+    "displayLists": [
+      "objects/object_gi_bottle/gGiBottleStopperDL",
+      "objects/object_gi_bottle/gGiBottleDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconBottleEmptyTex"
+  },
+  {
+    "id": 21,
+    "key": "potion_red",
+    "name": "Potion Red",
+    "displayLists": [
+      "objects/object_gi_liquid/gGiRedPotColorDL",
+      "objects/object_gi_liquid/gGiPotionPotDL",
+      "objects/object_gi_liquid/gGiRedLiquidColorDL",
+      "objects/object_gi_liquid/gGiPotionLiquidDL",
+      "objects/object_gi_liquid/gGiRedPatternColorDL",
+      "objects/object_gi_liquid/gGiPotionPatternDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconBottlePotionRedTex"
+  },
+  {
+    "id": 22,
+    "key": "potion_green",
+    "name": "Potion Green",
+    "displayLists": [
+      "objects/object_gi_liquid/gGiGreenPotColorDL",
+      "objects/object_gi_liquid/gGiPotionPotDL",
+      "objects/object_gi_liquid/gGiGreenLiquidColorDL",
+      "objects/object_gi_liquid/gGiPotionLiquidDL",
+      "objects/object_gi_liquid/gGiGreenPatternColorDL",
+      "objects/object_gi_liquid/gGiPotionPatternDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconBottlePotionGreenTex"
+  },
+  {
+    "id": 23,
+    "key": "potion_blue",
+    "name": "Potion Blue",
+    "displayLists": [
+      "objects/object_gi_liquid/gGiBluePotColorDL",
+      "objects/object_gi_liquid/gGiPotionPotDL",
+      "objects/object_gi_liquid/gGiBlueLiquidColorDL",
+      "objects/object_gi_liquid/gGiPotionLiquidDL",
+      "objects/object_gi_liquid/gGiBluePatternColorDL",
+      "objects/object_gi_liquid/gGiPotionPatternDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconBottlePotionBlueTex"
+  },
+  {
+    "id": 24,
+    "key": "fairy",
+    "name": "Fairy",
+    "displayLists": [
+      "objects/object_gi_bottle/gGiBottleStopperDL",
+      "objects/object_gi_bottle/gGiBottleDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconBottleFairyTex"
+  },
+  {
+    "id": 25,
+    "key": "fish",
+    "name": "Fish",
+    "displayLists": [
+      "objects/object_gi_fish/gGiFishDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconBottleFishTex"
+  },
+  {
+    "id": 26,
+    "key": "milk_bottle",
+    "name": "Milk Bottle",
+    "displayLists": [
+      "objects/object_gi_milk/gGiMilkBottleContentsDL",
+      "objects/object_gi_milk/gGiMilkBottleDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconBottleMilkFullTex"
+  },
+  {
+    "id": 27,
+    "key": "letter_ruto",
+    "name": "Ruto's Letter",
+    "displayLists": [
+      "objects/object_gi_bottle_letter/gGiLetterBottleContentsDL",
+      "objects/object_gi_bottle_letter/gGiLetterBottleDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconBottleRutosLetterTex"
+  },
+  {
+    "id": 28,
+    "key": "blue_fire",
+    "name": "Blue Fire",
+    "displayLists": [
+      "objects/object_gi_fire/gGiBlueFireChamberstickDL",
+      "objects/object_gi_fire/gGiBlueFireFlameDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconBottleBlueFireTex"
+  },
+  {
+    "id": 29,
+    "key": "bug",
+    "name": "Bug",
+    "displayLists": [
+      "objects/object_gi_insect/gGiBugsContainerDL",
+      "objects/object_gi_insect/gGiBugsGlassDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconBottleBugTex"
+  },
+  {
+    "id": 30,
+    "key": "big_poe",
+    "name": "Big Poe",
+    "displayLists": [
+      "objects/object_gi_ghost/gGiGhostContainerLidDL",
+      "objects/object_gi_ghost/gGiGhostContainerGlassDL",
+      "objects/object_gi_ghost/gGiBigPoeColorDL",
+      "objects/object_gi_ghost/gGiGhostContainerContentsDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconBottleBigPoeTex"
+  },
+  {
+    "id": 31,
+    "key": "milk_half",
+    "name": "Milk Half",
+    "displayLists": [
+      "objects/object_gi_milk/gGiMilkBottleContentsDL",
+      "objects/object_gi_milk/gGiMilkBottleDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconBottleMilkHalfTex"
+  },
+  {
+    "id": 32,
+    "key": "poe",
+    "name": "Poe",
+    "displayLists": [
+      "objects/object_gi_ghost/gGiGhostContainerLidDL",
+      "objects/object_gi_ghost/gGiGhostContainerGlassDL",
+      "objects/object_gi_ghost/gGiPoeColorDL",
+      "objects/object_gi_ghost/gGiGhostContainerContentsDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconBottlePoeTex"
+  },
+  {
+    "id": 33,
+    "key": "weird_egg",
+    "name": "Weird Egg",
+    "displayLists": [
+      "objects/object_gi_egg/gGiEggMaterialDL",
+      "objects/object_gi_egg/gGiEggDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconWeirdEggTex"
+  },
+  {
+    "id": 34,
+    "key": "chicken",
+    "name": "Chicken",
+    "displayLists": [
+      "objects/object_gi_niwatori/gGiChickenColorDL",
+      "objects/object_gi_niwatori/gGiChickenDL",
+      "objects/object_gi_niwatori/gGiChickenEyesDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconChickenTex"
+  },
+  {
+    "id": 35,
+    "key": "letter_zelda",
+    "name": "Zelda's Letter",
+    "displayLists": [
+      "objects/object_gi_letter/gGiLetterDL",
+      "objects/object_gi_letter/gGiLetterWritingDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconZeldasLetterTex"
+  },
+  {
+    "id": 36,
+    "key": "mask_keaton",
+    "name": "Mask Keaton",
+    "displayLists": [
+      "objects/object_gi_ki_tan_mask/gGiKeatonMaskDL",
+      "objects/object_gi_ki_tan_mask/gGiKeatonMaskEyesDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconMaskKeatonTex"
+  },
+  {
+    "id": 37,
+    "key": "mask_skull",
+    "name": "Mask Skull",
+    "displayLists": [
+      "objects/object_gi_skj_mask/gGiSkullMaskDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconMaskSkullTex"
+  },
+  {
+    "id": 38,
+    "key": "mask_spooky",
+    "name": "Mask Spooky",
+    "displayLists": [
+      "objects/object_gi_redead_mask/gGiSpookyMaskDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconMaskSpookyTex"
+  },
+  {
+    "id": 39,
+    "key": "mask_bunny",
+    "name": "Mask Bunny",
+    "displayLists": [
+      "objects/object_gi_rabit_mask/gGiBunnyHoodDL",
+      "objects/object_gi_rabit_mask/gGiBunnyHoodEyesDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconMaskBunnyHoodTex"
+  },
+  {
+    "id": 40,
+    "key": "mask_goron",
+    "name": "Mask Goron",
+    "displayLists": [
+      "objects/object_gi_golonmask/gGiGoronMaskDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconMaskGoronTex"
+  },
+  {
+    "id": 41,
+    "key": "mask_zora",
+    "name": "Mask Zora",
+    "displayLists": [
+      "objects/object_gi_zoramask/gGiZoraMaskDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconMaskZoraTex"
+  },
+  {
+    "id": 42,
+    "key": "mask_gerudo",
+    "name": "Mask Gerudo",
+    "displayLists": [
+      "objects/object_gi_gerudomask/gGiGerudoMaskDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconMaskGerudoTex"
+  },
+  {
+    "id": 43,
+    "key": "mask_truth",
+    "name": "Mask Truth",
+    "displayLists": [
+      "objects/object_gi_truth_mask/gGiMaskOfTruthDL",
+      "objects/object_gi_truth_mask/gGiMaskOfTruthAccentsDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconMaskTruthTex"
+  },
+  {
+    "id": 44,
+    "key": "sold_out",
+    "name": "Sold Out",
+    "displayLists": [],
+    "icon": "textures/icon_item_static/gItemIconSoldOutTex"
+  },
+  {
+    "id": 45,
+    "key": "pocket_egg",
+    "name": "Pocket Egg",
+    "displayLists": [
+      "objects/object_gi_egg/gGiEggMaterialDL",
+      "objects/object_gi_egg/gGiEggDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconPocketEggTex"
+  },
+  {
+    "id": 46,
+    "key": "pocket_cucco",
+    "name": "Pocket Cucco",
+    "displayLists": [
+      "objects/object_gi_niwatori/gGiChickenColorDL",
+      "objects/object_gi_niwatori/gGiChickenDL",
+      "objects/object_gi_niwatori/gGiChickenEyesDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconPocketCuccoTex"
+  },
+  {
+    "id": 47,
+    "key": "cojiro",
+    "name": "Cojiro",
+    "displayLists": [
+      "objects/object_gi_niwatori/gGiCojiroColorDL",
+      "objects/object_gi_niwatori/gGiChickenDL",
+      "objects/object_gi_niwatori/gGiChickenEyesDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconCojiroTex"
+  },
+  {
+    "id": 48,
+    "key": "odd_mushroom",
+    "name": "Odd Mushroom",
+    "displayLists": [
+      "objects/object_gi_mushroom/gGiOddMushroomDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconOddMushroomTex"
+  },
+  {
+    "id": 49,
+    "key": "odd_potion",
+    "name": "Odd Potion",
+    "displayLists": [
+      "objects/object_gi_powder/gGiOddPotionDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconOddPotionTex"
+  },
+  {
+    "id": 50,
+    "key": "saw",
+    "name": "Saw",
+    "displayLists": [
+      "objects/object_gi_saw/gGiSawDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconPoachersSawTex"
+  },
+  {
+    "id": 51,
+    "key": "sword_broken",
+    "name": "Sword Broken",
+    "displayLists": [
+      "objects/object_gi_brokensword/gGiBrokenGoronSwordDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconBrokenGoronsSwordTex"
+  },
+  {
+    "id": 52,
+    "key": "prescription",
+    "name": "Prescription",
+    "displayLists": [
+      "objects/object_gi_prescription/gGiPrescriptionDL",
+      "objects/object_gi_prescription/gGiPrescriptionWritingDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconPrescriptionTex"
+  },
+  {
+    "id": 53,
+    "key": "frog",
+    "name": "Frog",
+    "displayLists": [
+      "objects/object_gi_frog/gGiFrogDL",
+      "objects/object_gi_frog/gGiFrogEyesDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconEyeballFrogTex"
+  },
+  {
+    "id": 54,
+    "key": "eyedrops",
+    "name": "Eyedrops",
+    "displayLists": [
+      "objects/object_gi_eye_lotion/gGiEyeDropsCapDL",
+      "objects/object_gi_eye_lotion/gGiEyeDropsBottleDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconEyeDropsTex"
+  },
+  {
+    "id": 55,
+    "key": "claim_check",
+    "name": "Claim Check",
+    "displayLists": [
+      "objects/object_gi_ticketstone/gGiClaimCheckDL",
+      "objects/object_gi_ticketstone/gGiClaimCheckWritingDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconClaimCheckTex"
+  },
+  {
+    "id": 56,
+    "key": "bow_arrow_fire",
+    "name": "Bow Arrow Fire",
+    "displayLists": [
+      "objects/object_gi_m_arrow/gGiMagicArrowDL",
+      "objects/object_gi_m_arrow/gGiFireArrowColorDL",
+      "objects/object_gi_m_arrow/gGiArrowMagicDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconBowFireTex"
+  },
+  {
+    "id": 57,
+    "key": "bow_arrow_ice",
+    "name": "Bow Arrow Ice",
+    "displayLists": [
+      "objects/object_gi_m_arrow/gGiMagicArrowDL",
+      "objects/object_gi_m_arrow/gGiIceArrowColorDL",
+      "objects/object_gi_m_arrow/gGiArrowMagicDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconBowIceTex"
+  },
+  {
+    "id": 58,
+    "key": "bow_arrow_light",
+    "name": "Bow Arrow Light",
+    "displayLists": [
+      "objects/object_gi_m_arrow/gGiMagicArrowDL",
+      "objects/object_gi_m_arrow/gGiLightArrowColorDL",
+      "objects/object_gi_m_arrow/gGiArrowMagicDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconBowLightTex"
+  },
+  {
+    "id": 59,
+    "key": "sword_kokiri",
+    "name": "Kokiri Sword",
+    "displayLists": [
+      "objects/object_gi_sword_1/gGiKokiriSwordDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconSwordKokiriTex"
+  },
+  {
+    "id": 60,
+    "key": "sword_master",
+    "name": "Master Sword",
+    "displayLists": [
+      "objects/object_link_boy/gLinkAdultLeftHandHoldingMasterSwordNearDL"
+    ],
+    "excludedTextures": [
+      "objects/object_link_boy/gLinkAdultDefaultGauntlet1Tex",
+      "objects/object_link_boy/gLinkAdultDefaultGauntlet2Tex",
+      "objects/object_link_boy/gLinkAdultClosedHandThumbTex",
+      "objects/object_link_boy/gLinkAdultClosedHandSideTex",
+      "objects/object_link_boy/gLinkAdultHandTex"
+    ],
+    "icon": "textures/icon_item_static/gItemIconSwordMasterTex"
+  },
+  {
+    "id": 61,
+    "key": "sword_bgs",
+    "name": "Biggoron Sword",
+    "displayLists": [
+      "objects/object_link_boy/gLinkAdultLeftHandHoldingBgsNearDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconSwordBiggoronTex",
+    "excludedTextures": [
+      "objects/object_link_boy/gLinkAdultDefaultGauntlet1Tex",
+      "objects/object_link_boy/gLinkAdultDefaultGauntlet2Tex",
+      "objects/object_link_boy/gLinkAdultClosedHandThumbTex",
+      "objects/object_link_boy/gLinkAdultClosedHandSideTex",
+      "objects/object_link_boy/gLinkAdultHandTex"
+    ]
+  },
+  {
+    "id": 62,
+    "key": "shield_deku",
+    "name": "Shield Deku",
+    "displayLists": [
+      "objects/object_gi_shield_1/gGiDekuShieldDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconShieldDekuTex"
+  },
+  {
+    "id": 63,
+    "key": "shield_hylian",
+    "name": "Shield Hylian",
+    "displayLists": [
+      "objects/object_gi_shield_2/gGiHylianShieldDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconShieldHylianTex"
+  },
+  {
+    "id": 64,
+    "key": "shield_mirror",
+    "name": "Shield Mirror",
+    "displayLists": [
+      "objects/object_gi_shield_3/gGiMirrorShieldDL",
+      "objects/object_gi_shield_3/gGiMirrorShieldSymbolDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconShieldMirrorTex"
+  },
+  {
+    "id": 65,
+    "key": "tunic_kokiri",
+    "name": "Tunic Kokiri",
+    "displayLists": [
+      "objects/object_gi_clothes/gGiGoronCollarColorDL",
+      "objects/object_gi_clothes/gGiTunicCollarDL",
+      "objects/object_gi_clothes/gGiGoronTunicColorDL",
+      "objects/object_gi_clothes/gGiTunicDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconTunicKokiriTex"
+  },
+  {
+    "id": 66,
+    "key": "tunic_goron",
+    "name": "Tunic Goron",
+    "displayLists": [
+      "objects/object_gi_clothes/gGiGoronCollarColorDL",
+      "objects/object_gi_clothes/gGiTunicCollarDL",
+      "objects/object_gi_clothes/gGiGoronTunicColorDL",
+      "objects/object_gi_clothes/gGiTunicDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconTunicGoronTex"
+  },
+  {
+    "id": 67,
+    "key": "tunic_zora",
+    "name": "Tunic Zora",
+    "displayLists": [
+      "objects/object_gi_clothes/gGiZoraCollarColorDL",
+      "objects/object_gi_clothes/gGiTunicCollarDL",
+      "objects/object_gi_clothes/gGiZoraTunicColorDL",
+      "objects/object_gi_clothes/gGiTunicDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconTunicZoraTex"
+  },
+  {
+    "id": 68,
+    "key": "boots_kokiri",
+    "name": "Boots Kokiri",
+    "displayLists": [
+      "objects/object_gi_boots_2/gGiIronBootsDL",
+      "objects/object_gi_boots_2/gGiIronBootsRivetsDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconBootsKokiriTex"
+  },
+  {
+    "id": 69,
+    "key": "boots_iron",
+    "name": "Boots Iron",
+    "displayLists": [
+      "objects/object_gi_boots_2/gGiIronBootsDL",
+      "objects/object_gi_boots_2/gGiIronBootsRivetsDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconBootsIronTex"
+  },
+  {
+    "id": 70,
+    "key": "boots_hover",
+    "name": "Boots Hover",
+    "displayLists": [
+      "objects/object_gi_hoverboots/gGiHoverBootsDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconBootsHoverTex"
+  },
+  {
+    "id": 71,
+    "key": "bullet_bag_30",
+    "name": "Bullet Bag 30",
+    "displayLists": [
+      "objects/object_gi_dekupouch/gGiBulletBagColorDL",
+      "objects/object_gi_dekupouch/gGiBulletBagDL",
+      "objects/object_gi_dekupouch/gGiBulletBagStringDL",
+      "objects/object_gi_dekupouch/gGiBulletBagStringColorDL",
+      "objects/object_gi_dekupouch/gGiBulletBagWritingDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconBulletBag30Tex"
+  },
+  {
+    "id": 72,
+    "key": "bullet_bag_40",
+    "name": "Bullet Bag 40",
+    "displayLists": [
+      "objects/object_gi_dekupouch/gGiBulletBagColorDL",
+      "objects/object_gi_dekupouch/gGiBulletBagDL",
+      "objects/object_gi_dekupouch/gGiBulletBagStringDL",
+      "objects/object_gi_dekupouch/gGiBulletBagStringColorDL",
+      "objects/object_gi_dekupouch/gGiBulletBagWritingDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconBulletBag40Tex"
+  },
+  {
+    "id": 73,
+    "key": "bullet_bag_50",
+    "name": "Bullet Bag 50",
+    "displayLists": [
+      "objects/object_gi_dekupouch/gGiBulletBag50ColorDL",
+      "objects/object_gi_dekupouch/gGiBulletBagDL",
+      "objects/object_gi_dekupouch/gGiBulletBagStringDL",
+      "objects/object_gi_dekupouch/gGiBulletBag50StringColorDL",
+      "objects/object_gi_dekupouch/gGiBulletBagWritingDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconBulletBag50Tex"
+  },
+  {
+    "id": 74,
+    "key": "quiver_30",
+    "name": "Quiver 30",
+    "displayLists": [
+      "objects/object_gi_arrowcase/gGiQuiver40InnerColorDL",
+      "objects/object_gi_arrowcase/gGiQuiverInnerDL",
+      "objects/object_gi_arrowcase/gGiQuiver40OuterColorDL",
+      "objects/object_gi_arrowcase/gGiQuiverOuterDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconQuiver30Tex"
+  },
+  {
+    "id": 75,
+    "key": "quiver_40",
+    "name": "Quiver 40",
+    "displayLists": [
+      "objects/object_gi_arrowcase/gGiQuiver40InnerColorDL",
+      "objects/object_gi_arrowcase/gGiQuiverInnerDL",
+      "objects/object_gi_arrowcase/gGiQuiver40OuterColorDL",
+      "objects/object_gi_arrowcase/gGiQuiverOuterDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconQuiver40Tex"
+  },
+  {
+    "id": 76,
+    "key": "quiver_50",
+    "name": "Quiver 50",
+    "displayLists": [
+      "objects/object_gi_arrowcase/gGiQuiver50InnerColorDL",
+      "objects/object_gi_arrowcase/gGiQuiverInnerDL",
+      "objects/object_gi_arrowcase/gGiQuiver50OuterColorDL",
+      "objects/object_gi_arrowcase/gGiQuiverOuterDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconQuiver50Tex"
+  },
+  {
+    "id": 77,
+    "key": "bomb_bag_20",
+    "name": "Bomb Bag 20",
+    "displayLists": [
+      "objects/object_gi_bombpouch/gGiBombBag20BagColorDL",
+      "objects/object_gi_bombpouch/gGiBombBagDL",
+      "objects/object_gi_bombpouch/gGiBombBag20RingColorDL",
+      "objects/object_gi_bombpouch/gGiBombBagRingDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconBombBag20Tex"
+  },
+  {
+    "id": 78,
+    "key": "bomb_bag_30",
+    "name": "Bomb Bag 30",
+    "displayLists": [
+      "objects/object_gi_bombpouch/gGiBombBag30BagColorDL",
+      "objects/object_gi_bombpouch/gGiBombBagDL",
+      "objects/object_gi_bombpouch/gGiBombBag30RingColorDL",
+      "objects/object_gi_bombpouch/gGiBombBagRingDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconBombBag30Tex"
+  },
+  {
+    "id": 79,
+    "key": "bomb_bag_40",
+    "name": "Bomb Bag 40",
+    "displayLists": [
+      "objects/object_gi_bombpouch/gGiBombBag40BagColorDL",
+      "objects/object_gi_bombpouch/gGiBombBagDL",
+      "objects/object_gi_bombpouch/gGiBombBag40RingColorDL",
+      "objects/object_gi_bombpouch/gGiBombBagRingDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconBombBag40Tex"
+  },
+  {
+    "id": 80,
+    "key": "bracelet",
+    "name": "Bracelet",
+    "displayLists": [
+      "objects/object_gi_bracelet/gGiGoronBraceletDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconGoronsBraceletTex"
+  },
+  {
+    "id": 81,
+    "key": "gauntlets_silver",
+    "name": "Gauntlets Silver",
+    "displayLists": [
+      "objects/object_gi_gloves/gGiSilverGauntletsColorDL",
+      "objects/object_gi_gloves/gGiGauntletsDL",
+      "objects/object_gi_gloves/gGiSilverGauntletsPlateColorDL",
+      "objects/object_gi_gloves/gGiGauntletsPlateDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconSilverGauntletsTex"
+  },
+  {
+    "id": 82,
+    "key": "gauntlets_gold",
+    "name": "Gauntlets Gold",
+    "displayLists": [
+      "objects/object_gi_gloves/gGiGoldenGauntletsColorDL",
+      "objects/object_gi_gloves/gGiGauntletsDL",
+      "objects/object_gi_gloves/gGiGoldenGauntletsPlateColorDL",
+      "objects/object_gi_gloves/gGiGauntletsPlateDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconGoldenGauntletsTex"
+  },
+  {
+    "id": 83,
+    "key": "scale_silver",
+    "name": "Scale Silver",
+    "displayLists": [
+      "objects/object_gi_scale/gGiSilverScaleColorDL",
+      "objects/object_gi_scale/gGiScaleDL",
+      "objects/object_gi_scale/gGiSilverScaleWaterColorDL",
+      "objects/object_gi_scale/gGiScaleWaterDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconScaleSilverTex"
+  },
+  {
+    "id": 84,
+    "key": "scale_golden",
+    "name": "Scale Golden",
+    "displayLists": [
+      "objects/object_gi_scale/gGiGoldenScaleColorDL",
+      "objects/object_gi_scale/gGiScaleDL",
+      "objects/object_gi_scale/gGiGoldenScaleWaterColorDL",
+      "objects/object_gi_scale/gGiScaleWaterDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconScaleGoldenTex"
+  },
+  {
+    "id": 85,
+    "key": "sword_knife",
+    "name": "Giant's Knife",
+    "displayLists": [
+      "objects/object_link_boy/gLinkAdultLeftHandHoldingBgsNearDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconSwordBiggoronTex",
+    "excludedTextures": [
+      "objects/object_link_boy/gLinkAdultDefaultGauntlet1Tex",
+      "objects/object_link_boy/gLinkAdultDefaultGauntlet2Tex",
+      "objects/object_link_boy/gLinkAdultClosedHandThumbTex",
+      "objects/object_link_boy/gLinkAdultClosedHandSideTex",
+      "objects/object_link_boy/gLinkAdultHandTex"
+    ]
+  },
+  {
+    "id": 86,
+    "key": "wallet_adult",
+    "name": "Wallet Adult",
+    "displayLists": [
+      "objects/object_gi_purse/gGiAdultWalletColorDL",
+      "objects/object_gi_purse/gGiWalletDL",
+      "objects/object_gi_purse/gGiAdultWalletRupeeOuterColorDL",
+      "objects/object_gi_purse/gGiWalletRupeeOuterDL",
+      "objects/object_gi_purse/gGiAdultWalletStringColorDL",
+      "objects/object_gi_purse/gGiWalletStringDL",
+      "objects/object_gi_purse/gGiAdultWalletRupeeInnerColorDL",
+      "objects/object_gi_purse/gGiWalletRupeeInnerDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconAdultsWalletTex"
+  },
+  {
+    "id": 87,
+    "key": "wallet_giant",
+    "name": "Wallet Giant",
+    "displayLists": [
+      "objects/object_gi_purse/gGiGiantsWalletColorDL",
+      "objects/object_gi_purse/gGiWalletDL",
+      "objects/object_gi_purse/gGiGiantsWalletRupeeOuterColorDL",
+      "objects/object_gi_purse/gGiWalletRupeeOuterDL",
+      "objects/object_gi_purse/gGiGiantsWalletStringColorDL",
+      "objects/object_gi_purse/gGiWalletStringDL",
+      "objects/object_gi_purse/gGiGiantsWalletRupeeInnerColorDL",
+      "objects/object_gi_purse/gGiWalletRupeeInnerDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconGiantsWalletTex"
+  },
+  {
+    "id": 88,
+    "key": "seeds",
+    "name": "Seeds",
+    "displayLists": [
+      "objects/object_gi_seed/gGiSeedDL"
+    ],
+    "icon": "textures/icon_item_static/gItemIconDekuSeedsTex"
+  },
+  {
+    "id": 89,
+    "key": "fishing_pole",
+    "name": "Fishing Pole",
+    "displayLists": [],
+    "icon": "textures/icon_item_static/gItemIconFishingPoleTex"
+  },
+  {
+    "id": 90,
+    "key": "song_minuet",
+    "name": "Song Minuet",
+    "displayLists": [
+      "objects/object_gi_melody/gGiMinuetColorDL",
+      "objects/object_gi_melody/gGiSongNoteDL"
+    ],
+    "icon": "textures/icon_item_static/gSongNoteTex"
+  },
+  {
+    "id": 91,
+    "key": "song_bolero",
+    "name": "Song Bolero",
+    "displayLists": [
+      "objects/object_gi_melody/gGiBoleroColorDL",
+      "objects/object_gi_melody/gGiSongNoteDL"
+    ],
+    "icon": "textures/icon_item_static/gSongNoteTex"
+  },
+  {
+    "id": 92,
+    "key": "song_serenade",
+    "name": "Song Serenade",
+    "displayLists": [
+      "objects/object_gi_melody/gGiSerenadeColorDL",
+      "objects/object_gi_melody/gGiSongNoteDL"
+    ],
+    "icon": "textures/icon_item_static/gSongNoteTex"
+  },
+  {
+    "id": 93,
+    "key": "song_requiem",
+    "name": "Song Requiem",
+    "displayLists": [
+      "objects/object_gi_melody/gGiRequiemColorDL",
+      "objects/object_gi_melody/gGiSongNoteDL"
+    ],
+    "icon": "textures/icon_item_static/gSongNoteTex"
+  },
+  {
+    "id": 94,
+    "key": "song_nocturne",
+    "name": "Song Nocturne",
+    "displayLists": [
+      "objects/object_gi_melody/gGiNocturneColorDL",
+      "objects/object_gi_melody/gGiSongNoteDL"
+    ],
+    "icon": "textures/icon_item_static/gSongNoteTex"
+  },
+  {
+    "id": 95,
+    "key": "song_prelude",
+    "name": "Song Prelude",
+    "displayLists": [
+      "objects/object_gi_melody/gGiPreludeColorDL",
+      "objects/object_gi_melody/gGiSongNoteDL"
+    ],
+    "icon": "textures/icon_item_static/gSongNoteTex"
+  },
+  {
+    "id": 96,
+    "key": "song_lullaby",
+    "name": "Song Lullaby",
+    "displayLists": [
+      "objects/object_gi_melody/gGiMinuetColorDL",
+      "objects/object_gi_melody/gGiSongNoteDL"
+    ],
+    "icon": "textures/icon_item_static/gSongNoteTex"
+  },
+  {
+    "id": 97,
+    "key": "song_epona",
+    "name": "Song Epona",
+    "displayLists": [
+      "objects/object_gi_melody/gGiBoleroColorDL",
+      "objects/object_gi_melody/gGiSongNoteDL"
+    ],
+    "icon": "textures/icon_item_static/gSongNoteTex"
+  },
+  {
+    "id": 98,
+    "key": "song_saria",
+    "name": "Song Saria",
+    "displayLists": [
+      "objects/object_gi_melody/gGiSerenadeColorDL",
+      "objects/object_gi_melody/gGiSongNoteDL"
+    ],
+    "icon": "textures/icon_item_static/gSongNoteTex"
+  },
+  {
+    "id": 99,
+    "key": "song_sun",
+    "name": "Song Sun",
+    "displayLists": [
+      "objects/object_gi_melody/gGiRequiemColorDL",
+      "objects/object_gi_melody/gGiSongNoteDL"
+    ],
+    "icon": "textures/icon_item_static/gSongNoteTex"
+  },
+  {
+    "id": 100,
+    "key": "song_time",
+    "name": "Song Time",
+    "displayLists": [
+      "objects/object_gi_melody/gGiNocturneColorDL",
+      "objects/object_gi_melody/gGiSongNoteDL"
+    ],
+    "icon": "textures/icon_item_static/gSongNoteTex"
+  },
+  {
+    "id": 101,
+    "key": "song_storms",
+    "name": "Song Storms",
+    "displayLists": [
+      "objects/object_gi_melody/gGiPreludeColorDL",
+      "objects/object_gi_melody/gGiSongNoteDL"
+    ],
+    "icon": "textures/icon_item_static/gSongNoteTex"
+  },
+  {
+    "id": 102,
+    "key": "medallion_forest",
+    "name": "Medallion Forest",
+    "displayLists": [
+      "objects/object_gi_medal/gGiForestMedallionFaceDL",
+      "objects/object_gi_medal/gGiMedallionDL"
+    ],
+    "icon": "textures/icon_item_24_static/gQuestIconMedallionForestTex"
+  },
+  {
+    "id": 103,
+    "key": "medallion_fire",
+    "name": "Medallion Fire",
+    "displayLists": [
+      "objects/object_gi_medal/gGiFireMedallionFaceDL",
+      "objects/object_gi_medal/gGiMedallionDL"
+    ],
+    "icon": "textures/icon_item_24_static/gQuestIconMedallionFireTex"
+  },
+  {
+    "id": 104,
+    "key": "medallion_water",
+    "name": "Medallion Water",
+    "displayLists": [
+      "objects/object_gi_medal/gGiWaterMedallionFaceDL",
+      "objects/object_gi_medal/gGiMedallionDL"
+    ],
+    "icon": "textures/icon_item_24_static/gQuestIconMedallionWaterTex"
+  },
+  {
+    "id": 105,
+    "key": "medallion_spirit",
+    "name": "Medallion Spirit",
+    "displayLists": [
+      "objects/object_gi_medal/gGiSpiritMedallionFaceDL",
+      "objects/object_gi_medal/gGiMedallionDL"
+    ],
+    "icon": "textures/icon_item_24_static/gQuestIconMedallionSpiritTex"
+  },
+  {
+    "id": 106,
+    "key": "medallion_shadow",
+    "name": "Medallion Shadow",
+    "displayLists": [
+      "objects/object_gi_medal/gGiShadowMedallionFaceDL",
+      "objects/object_gi_medal/gGiMedallionDL"
+    ],
+    "icon": "textures/icon_item_24_static/gQuestIconMedallionShadowTex"
+  },
+  {
+    "id": 107,
+    "key": "medallion_light",
+    "name": "Medallion Light",
+    "displayLists": [
+      "objects/object_gi_medal/gGiLightMedallionFaceDL",
+      "objects/object_gi_medal/gGiMedallionDL"
+    ],
+    "icon": "textures/icon_item_24_static/gQuestIconMedallionLightTex"
+  },
+  {
+    "id": 108,
+    "key": "kokiri_emerald",
+    "name": "Kokiri Emerald",
+    "displayLists": [],
+    "icon": "textures/icon_item_24_static/gQuestIconKokiriEmeraldTex"
+  },
+  {
+    "id": 109,
+    "key": "goron_ruby",
+    "name": "Goron Ruby",
+    "displayLists": [],
+    "icon": "textures/icon_item_24_static/gQuestIconGoronRubyTex"
+  },
+  {
+    "id": 110,
+    "key": "zora_sapphire",
+    "name": "Zora Sapphire",
+    "displayLists": [],
+    "icon": "textures/icon_item_24_static/gQuestIconZoraSapphireTex"
+  },
+  {
+    "id": 111,
+    "key": "stone_of_agony",
+    "name": "Stone Of Agony",
+    "displayLists": [
+      "objects/object_gi_map/gGiStoneOfAgonyDL"
+    ],
+    "icon": "textures/icon_item_24_static/gQuestIconStoneOfAgonyTex"
+  },
+  {
+    "id": 112,
+    "key": "gerudo_card",
+    "name": "Gerudo Card",
+    "displayLists": [
+      "objects/object_gi_gerudo/gGiGerudoCardDL"
+    ],
+    "icon": "textures/icon_item_24_static/gQuestIconGerudosCardTex"
+  },
+  {
+    "id": 113,
+    "key": "skull_token",
+    "name": "Gold Skulltula Token",
+    "displayLists": [
+      "objects/object_gi_sutaru/gGiSkulltulaTokenDL",
+      "objects/object_gi_sutaru/gGiSkulltulaTokenFlameDL"
+    ],
+    "icon": "textures/icon_item_24_static/gQuestIconGoldSkulltulaTex"
+  },
+  {
+    "id": 114,
+    "key": "heart_container",
+    "name": "Heart Container",
+    "displayLists": [],
+    "icon": "textures/icon_item_24_static/gQuestIconHeartContainerTex"
+  },
+  {
+    "id": 115,
+    "key": "heart_piece",
+    "name": "Heart Piece",
+    "displayLists": [],
+    "icon": "textures/icon_item_24_static/gQuestIconHeartPieceTex"
+  },
+  {
+    "id": 116,
+    "key": "key_boss",
+    "name": "Key Boss",
+    "displayLists": [
+      "objects/object_gi_bosskey/gGiBossKeyDL",
+      "objects/object_gi_bosskey/gGiBossKeyGemDL"
+    ],
+    "icon": "textures/icon_item_24_static/gQuestIconDungeonBossKeyTex"
+  },
+  {
+    "id": 117,
+    "key": "compass",
+    "name": "Compass",
+    "displayLists": [
+      "objects/object_gi_compass/gGiCompassDL",
+      "objects/object_gi_compass/gGiCompassGlassDL"
+    ],
+    "icon": "textures/icon_item_24_static/gQuestIconDungeonCompassTex"
+  },
+  {
+    "id": 118,
+    "key": "dungeon_map",
+    "name": "Dungeon Map",
+    "displayLists": [
+      "objects/object_gi_map/gGiDungeonMapDL"
+    ],
+    "icon": "textures/icon_item_24_static/gQuestIconDungeonMapTex"
+  },
+  {
+    "id": 119,
+    "key": "key_small",
+    "name": "Key Small",
+    "displayLists": [
+      "objects/object_gi_key/gGiSmallKeyDL"
+    ],
+    "icon": "textures/icon_item_24_static/gQuestIconSmallKeyTex"
+  },
+  {
+    "id": 120,
+    "key": "magic_small",
+    "name": "Magic Small",
+    "displayLists": [
+      "objects/object_gi_magicpot/gGiMagicJarSmallDL"
+    ],
+    "icon": "textures/icon_item_24_static/gQuestIconMagicJarSmallTex"
+  },
+  {
+    "id": 121,
+    "key": "magic_large",
+    "name": "Magic Large",
+    "displayLists": [
+      "objects/object_gi_magicpot/gGiMagicJarLargeDL"
+    ],
+    "icon": "textures/icon_item_24_static/gQuestIconMagicJarBigTex"
+  },
+  {
+    "id": 122,
+    "key": "heart_piece_2",
+    "name": "Heart Piece 2",
+    "displayLists": [],
+    "icon": "textures/icon_item_static/gHeartPieceIcon1Tex"
+  },
+  {
+    "id": 123,
+    "key": "single_magic",
+    "name": "Single Magic",
+    "displayLists": [],
+    "icon": "textures/icon_item_static/gHeartPieceIcon2Tex"
+  },
+  {
+    "id": 124,
+    "key": "double_magic",
+    "name": "Double Magic",
+    "displayLists": [],
+    "icon": "textures/icon_item_static/gHeartPieceIcon3Tex"
+  },
+  {
+    "id": 125,
+    "key": "double_defense",
+    "name": "Double Defense",
+    "displayLists": [],
+    "icon": "textures/parameter_static/gOcarinaBtnIconCUpTex"
+  },
+  {
+    "id": 130,
+    "key": "milk",
+    "name": "Milk",
+    "displayLists": [
+      "objects/object_gi_milk/gGiMilkBottleContentsDL",
+      "objects/object_gi_milk/gGiMilkBottleDL"
+    ],
+    "icon": "textures/icon_item_static/gRocsFeatherTex"
+  },
+  {
+    "id": 131,
+    "key": "heart",
+    "name": "Heart",
+    "displayLists": [
+      "objects/object_gi_heart/gGiRecoveryHeartDL"
+    ],
+    "icon": ""
+  },
+  {
+    "id": 132,
+    "key": "rupee_green",
+    "name": "Rupee Green",
+    "displayLists": [
+      "objects/object_gi_rupy/gGiGreenRupeeInnerColorDL",
+      "objects/object_gi_rupy/gGiRupeeInnerDL",
+      "objects/object_gi_rupy/gGiGreenRupeeOuterColorDL",
+      "objects/object_gi_rupy/gGiRupeeOuterDL"
+    ],
+    "icon": ""
+  },
+  {
+    "id": 133,
+    "key": "rupee_blue",
+    "name": "Rupee Blue",
+    "displayLists": [
+      "objects/object_gi_rupy/gGiBlueRupeeInnerColorDL",
+      "objects/object_gi_rupy/gGiRupeeInnerDL",
+      "objects/object_gi_rupy/gGiBlueRupeeOuterColorDL",
+      "objects/object_gi_rupy/gGiRupeeOuterDL"
+    ],
+    "icon": ""
+  },
+  {
+    "id": 134,
+    "key": "rupee_red",
+    "name": "Rupee Red",
+    "displayLists": [
+      "objects/object_gi_rupy/gGiRedRupeeInnerColorDL",
+      "objects/object_gi_rupy/gGiRupeeInnerDL",
+      "objects/object_gi_rupy/gGiRedRupeeOuterColorDL",
+      "objects/object_gi_rupy/gGiRupeeOuterDL"
+    ],
+    "icon": ""
+  },
+  {
+    "id": 135,
+    "key": "rupee_purple",
+    "name": "Rupee Purple",
+    "displayLists": [
+      "objects/object_gi_rupy/gGiPurpleRupeeInnerColorDL",
+      "objects/object_gi_rupy/gGiRupeeInnerDL",
+      "objects/object_gi_rupy/gGiPurpleRupeeOuterColorDL",
+      "objects/object_gi_rupy/gGiRupeeOuterDL"
+    ],
+    "icon": ""
+  },
+  {
+    "id": 136,
+    "key": "rupee_gold",
+    "name": "Rupee Gold",
+    "displayLists": [
+      "objects/object_gi_rupy/gGiGoldRupeeInnerColorDL",
+      "objects/object_gi_rupy/gGiRupeeInnerDL",
+      "objects/object_gi_rupy/gGiGoldRupeeOuterColorDL",
+      "objects/object_gi_rupy/gGiRupeeOuterDL"
+    ],
+    "icon": ""
+  },
+  {
+    "id": 138,
+    "key": "sticks_5",
+    "name": "Sticks 5",
+    "displayLists": [
+      "objects/object_gi_stick/gGiStickDL"
+    ],
+    "icon": ""
+  },
+  {
+    "id": 139,
+    "key": "sticks_10",
+    "name": "Sticks 10",
+    "displayLists": [
+      "objects/object_gi_stick/gGiStickDL"
+    ],
+    "icon": ""
+  },
+  {
+    "id": 140,
+    "key": "nuts_5",
+    "name": "Nuts 5",
+    "displayLists": [
+      "objects/object_gi_nuts/gGiNutDL"
+    ],
+    "icon": ""
+  },
+  {
+    "id": 141,
+    "key": "nuts_10",
+    "name": "Nuts 10",
+    "displayLists": [
+      "objects/object_gi_nuts/gGiNutDL"
+    ],
+    "icon": ""
+  },
+  {
+    "id": 142,
+    "key": "bombs_5",
+    "name": "Bombs 5",
+    "displayLists": [
+      "objects/object_gi_bomb_1/gGiBombDL"
+    ],
+    "icon": ""
+  },
+  {
+    "id": 143,
+    "key": "bombs_10",
+    "name": "Bombs 10",
+    "displayLists": [
+      "objects/object_gi_bomb_1/gGiBombDL"
+    ],
+    "icon": ""
+  },
+  {
+    "id": 144,
+    "key": "bombs_20",
+    "name": "Bombs 20",
+    "displayLists": [
+      "objects/object_gi_bomb_1/gGiBombDL"
+    ],
+    "icon": ""
+  },
+  {
+    "id": 145,
+    "key": "bombs_30",
+    "name": "Bombs 30",
+    "displayLists": [
+      "objects/object_gi_bomb_1/gGiBombDL"
+    ],
+    "icon": ""
+  },
+  {
+    "id": 146,
+    "key": "arrows_small",
+    "name": "Arrows Small",
+    "displayLists": [
+      "objects/object_gi_arrow/gGiArrowSmallDL"
+    ],
+    "icon": ""
+  },
+  {
+    "id": 147,
+    "key": "arrows_medium",
+    "name": "Arrows Medium",
+    "displayLists": [
+      "objects/object_gi_arrow/gGiArrowMediumDL"
+    ],
+    "icon": ""
+  },
+  {
+    "id": 148,
+    "key": "arrows_large",
+    "name": "Arrows Large",
+    "displayLists": [
+      "objects/object_gi_arrow/gGiArrowLargeDL"
+    ],
+    "icon": ""
+  },
+  {
+    "id": 149,
+    "key": "seeds_30",
+    "name": "Seeds 30",
+    "displayLists": [
+      "objects/object_gi_seed/gGiSeedDL"
+    ],
+    "icon": ""
+  },
+  {
+    "id": 150,
+    "key": "bombchus_5",
+    "name": "Bombchus 5",
+    "displayLists": [
+      "objects/object_gi_bomb_2/gGiBombchuDL"
+    ],
+    "icon": ""
+  },
+  {
+    "id": 151,
+    "key": "bombchus_20",
+    "name": "Bombchus 20",
+    "displayLists": [
+      "objects/object_gi_bomb_2/gGiBombchuDL"
+    ],
+    "icon": ""
+  },
+  {
+    "id": 152,
+    "key": "stick_upgrade_20",
+    "name": "Stick Upgrade 20",
+    "displayLists": [
+      "objects/object_gi_stick/gGiStickDL"
+    ],
+    "icon": ""
+  },
+  {
+    "id": 153,
+    "key": "stick_upgrade_30",
+    "name": "Stick Upgrade 30",
+    "displayLists": [
+      "objects/object_gi_stick/gGiStickDL"
+    ],
+    "icon": ""
+  },
+  {
+    "id": 154,
+    "key": "nut_upgrade_30",
+    "name": "Nut Upgrade 30",
+    "displayLists": [
+      "objects/object_gi_nuts/gGiNutDL"
+    ],
+    "icon": ""
+  },
+  {
+    "id": 155,
+    "key": "nut_upgrade_40",
+    "name": "Nut Upgrade 40",
+    "displayLists": [
+      "objects/object_gi_nuts/gGiNutDL"
+    ],
+    "icon": ""
+  }
+]

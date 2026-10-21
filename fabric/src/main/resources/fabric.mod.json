@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "sohcraft",
+  "version": "${version}",
+  "name": "SoHCraft",
+  "description": "Experimental Minecraft bridge for Ship of Harkinian 9.2.3.",
+  "authors": [
+    "SoHCraft contributors",
+    "chasmlol (original SkyCraft)"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "main": [
+      "dev.sohcraft.SoHCraft"
+    ],
+    "client": [
+      "dev.sohcraft.client.SoHCraftClient"
+    ],
+    "modmenu": [
+      "dev.sohcraft.client.item.SoHCraftModMenu"
+    ]
+  },
+  "mixins": [
+    "sohcraft.mixins.json",
+    {
+      "config": "sohcraft.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "e4mc": ">=6.2.3",
+    "modmenu": ">=21.0.0"
+  }
+}

@@ -1,0 +1,8 @@
+fabric/.gradle/
+fabric/build/
+fabric/run/
+Game/
+bin/
+*.zip
+*.log
+__pycache__/
