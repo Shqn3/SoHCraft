@@ -1,5 +1,7 @@
-# SoHCraft 0.3.0 - experimental Windows integration
+# SoHCraft 0.3.1 - experimental Windows integration
 
+
+Version 0.3.1 fixes two bugs. Zelda's pause menu is no longer covered by Steve's held item and the Minecraft hotbar. In online co-op the time of day now follows vanilla rules again: it stands still in the Market, houses and dungeons and runs in the field. Sun's Song works and changes the time for every player. Each player's game runs the normal Zelda clock and the host's server shares it (see "Time of day" below). Native, server and Fabric must update together, and every player needs 0.3.1; a 0.3.0 player is told to update when joining.
 
 Version 0.3.0 replaces Anchor with **online co-op built on ShipwrightOnline and its Story Co-op mode (ocarina-coop)**. `/sohcraft host` now gives a choice of **Story Co-op** (one shared playthrough: items, songs, story flags, cutscenes and time travel together) or **MMO** (everyone keeps their own save in a shared, live world). Enemies, bosses and many other actors are now synchronized between players. The native game is rebuilt on the ocarina-coop source (a newer Ship of Harkinian 9.2.3 development build), uses bridge protocol 38, and only offers OpenGL. Native and Fabric must update together, and every player needs 0.3.0.
 
@@ -107,11 +109,11 @@ Send **SoHCraft-Windows.zip**, then have your friend extract the entire ZIP and 
 
 “Prism not found” means the configured executable is unavailable on that PC. Prism is installed separately. A copied installed `Game/sohcraft-launch.json` can contain paths from the sender's PC. Rerunning Setup.cmd on a matching Game installation repairs those paths without recopying saves. Portable Prism is detected from its executable/data markers; custom locations can be entered. [Folders > Launcher Root](https://prismlauncher.org/wiki/getting-started/data-location/) in Prism opens the correct data directory. [Automatic Java detection/download](https://prismlauncher.org/wiki/getting-started/installing-java/) can be enabled in Prism's Settings > Java.
 
-Share the distributable ZIP rather than your installed Game folder or Prism data. Personal game assets, saves, worlds, Minecraft files and account credentials are excluded. Native/Fabric 0.3.0 use protocol 38; update both together.
+Share the distributable ZIP rather than your installed Game folder or Prism data. Personal game assets, saves, worlds, Minecraft files and account credentials are excluded. Native/Fabric 0.3.1 use protocol 38; update both together.
 
 ## Online co-op: Story Co-op or MMO
 
-Every player runs **SoHCraft 0.3.0, Minecraft Java 26.3/Fabric, and their own Zelda assets** (Setup.cmd copies `oot.o2r` from their own SoH 9.2.3). The managed Prism package includes the supplied, verified **e4mc 6.2.3+modern** JAR. The host uses Prism's already selected, authenticated Minecraft account.
+Every player runs **SoHCraft 0.3.1, Minecraft Java 26.3/Fabric, and their own Zelda assets** (Setup.cmd copies `oot.o2r` from their own SoH 9.2.3). The managed Prism package includes the supplied, verified **e4mc 6.2.3+modern** JAR. The host uses Prism's already selected, authenticated Minecraft account.
 
 1. Load a normal Zelda file and start your SoHCraft game as usual. Press **T** in Minecraft mode and enter **/sohcraft host** (Story Co-op) or **/sohcraft host mmo**. Minecraft opens the mirror world to LAN with authentication enabled; e4mc posts a domain in chat.
 2. Give your friend that domain. In their running SoHCraft game they press **T** and enter **/join domain.e4mc.link** (or **/sohcraft join <address>**).
@@ -124,9 +126,13 @@ Every player runs **SoHCraft 0.3.0, Minecraft Java 26.3/Fabric, and their own Ze
 
 **MMO** keeps everyone's own save and progress. The world is still live and shared: enemies, bosses, chests opened by your party, small keys and the time of day. Dungeons reset ten minutes after everyone leaves.
 
+**Time of day** (both modes). Every player's game keeps the vanilla clock. Time stands still in the Market, houses, shops and dungeons; it runs in the field, twice as fast at night, and pauses in menus, text and cutscenes. The host's server shares the clock of whichever player is furthest ahead, so someone waiting in a shop or a menu doesn't hold back the others. A player in a place where time stands still keeps their own time there and picks up the shared time when they leave. Playing **Sun's Song** speeds up time in the field, or switches day and night in places where time stands still, and the new time applies to everyone. In areas where time runs and the people change between day and night (Kakariko, for example), ShipwrightOnline reloads the area when day turns to night (or back) so everyone sees the same people and enemies.
+
 In both modes Minecraft players, placed blocks, ordinary Minecraft items and Minecraft entities share the host's world as before. Steve players are drawn by Minecraft; their native Link copy is hidden. Players using **F8 Zelda/Link control** appear to the others as ShipwrightOnline's animated Link.
 
 **Co-op uses separate saves.** Load a normal Zelda file before hosting/joining. On first use your loaded progress seeds the co-op branch under `Game/CoopSaves/<host-key>/<quest-type>-<seed>/fileN.sav`; your normal `Game/Save` files are never written. **Restart SoH before returning to your solo save or loading a different Zelda file/quest.** Guests must use the same quest type (normal/MQ/randomizer) and, for randomizer, the identical seed/settings.
+
+What was verified for 0.3.1: a new two-client scenario checks frozen Market time, picking up the shared time on the way out, and Sun's Song from the field and from the Market. All of ocarina-coop's scenarios still pass on this build (see TESTING.md).
 
 What was verified for 0.3.0: two real game clients on this build pass ocarina-coop's own two-player test scenarios (connection, party, Story Co-op items, story flags and time travel together), and a live host and guest, each with its own Minecraft, form a Story Co-op party through the Minecraft relay, switch to MMO and back, and the server saves and stops when the host's game closes. A session between two PCs over e4mc, every dungeon and boss, and randomizer seeds have not been played through yet.
 

@@ -1,3 +1,14 @@
+# Verification of 0.3.1 — vanilla time of day in online co-op, pause menu above Minecraft
+
+- **Time of day.** ShipwrightOnline ran one server clock that moved everywhere except Lon Lon Ranch, and it blocked the game's own clock. As a result, time passed in the Market, houses and dungeons, and Sun's Song couldn't speed it up. Now each game runs the vanilla clock and reports it about once a second while time flows where the player is. The server (`CLIENT_PACKET_WORLD_TIME`) shares whichever clock is furthest ahead (within half a day), answers players who fall behind with the shared time, and applies Sun's Song and other time changes (`nextDayTime`) to everyone. A player where time stands still keeps their own time. When they enter a scene where time runs, the shared time is applied before its day/night layer is chosen; the scene and spawn-room time settings decide this. The server's `daySpeed`/`nightSpeed` are ignored, and a fresh server takes the first player's time. The online version is now `SOHC000301`, and a 0.3.0 Minecraft guest is told to update.
+- **Pause menu.** Zelda's pause menu draws before the overlay list, so Steve's held item and the hotbar covered it. The Minecraft overlay is no longer attached while `pauseCtx.state` is set. Minecraft screens (F3, Esc menu) still draw on top. Not yet checked visually with Minecraft linked; the draw-order cause and the fix are in `z_play.c`'s `Play_DrawOverlayElements` and `MinecraftOverlay::Attach`.
+- New two-client scenario **time_vanilla 23/23**:
+  - In the Market, time stands still (noon before and after 600 frames) while it runs in Hyrule Field. Leaving the Market picks up the shared time (within 20 units).
+  - Sun's Song in the field makes it night for both players (within 50 units).
+  - Sun's Song in the Market reloads the night Market and makes it night in the field too.
+- Existing scenarios on this build, OpenGL: **time_field 65/65** (including a server preset to night that every player is behind), **coop_features 28/28, smoke 32/32, flags 30/30, items 36/36, single player 7/7, time travel 55/55**.
+- Friend installer **15/15** on the new ZIP. Installed into the user's Game and the three Prism instances: the **653 protected files** are unchanged, and `shipofharkinian.json` is byte-identical to its pre-install copy. Replaced files are in `work/online-install-backup/game-update-20261022-151630`.
+
 # Verification of 0.3.0 — ShipwrightOnline / Story Co-op replaces Anchor
 
 - Native rebuilt on **ocarina-coop 6818a6568** (ShipwrightOnline 1.1 + Story Co-op) with ShipwrightOnline **c4695837** (private dungeons fix), LLVM-MinGW portability fixes, OOTServer `--loopback`/`--stop-on-stdin-eof`, and the SoHCraft adapter (all in `patches/`). Anchor's session, rings and dummy players are removed. Bridge protocol **38**; native and Fabric must update together.

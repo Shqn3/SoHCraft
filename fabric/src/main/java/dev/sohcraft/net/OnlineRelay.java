@@ -27,7 +27,7 @@ public final class OnlineRelay {
     }
     /** Server to each player: their role in the session (0 ends it). */
     public record Session(int role,String key,int mode) implements CustomPacketPayload {
-        public static final Type<Session> TYPE=new Type<>(Identifier.fromNamespaceAndPath(SoHCraft.MOD_ID,"online_session"));
+        public static final Type<Session> TYPE=new Type<>(Identifier.fromNamespaceAndPath(SoHCraft.MOD_ID,"online_session_031"));
         public static final StreamCodec<RegistryFriendlyByteBuf,Session> CODEC=StreamCodec.of((b,p)->{b.writeInt(p.role);b.writeUtf(p.key,36);b.writeInt(p.mode);},
             b->new Session(b.readInt(),b.readUtf(36),b.readInt()));
         public Type<Session> type(){return TYPE;}
@@ -93,7 +93,7 @@ public final class OnlineRelay {
     }
     private static void configure(ServerPlayer player){
         if(!ServerPlayNetworking.canSend(player,Session.TYPE)){
-            player.connection.disconnect(Component.literal("This SoHCraft world uses online co-op; update to SoHCraft 0.3.0."));return;
+            player.connection.disconnect(Component.literal("This SoHCraft world uses online co-op; update to SoHCraft 0.3.1."));return;
         }
         ServerPlayNetworking.send(player,new Session(player.getUUID().equals(host)?Proto.COOP_HOST:Proto.COOP_GUEST,key,mode));
     }

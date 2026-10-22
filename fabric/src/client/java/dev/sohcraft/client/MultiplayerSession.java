@@ -47,7 +47,7 @@ public final class MultiplayerSession {
         server.setUsesAuthentication(true);
         boolean ok=server.publishServer(MinecraftServer.MultiplayerScope.LAN,false,net.minecraft.util.HttpUtil.getAvailablePort());
         if(ok)OnlineClient.host(mode);
-        say(ok?"World shared for online co-op ("+OnlineProtocol.describe(mode)+"); e4mc will show the address. Friends need SoHCraft 0.3.0 and their own SoH.":"Minecraft could not open the LAN server.");
+        say(ok?"World shared for online co-op ("+OnlineProtocol.describe(mode)+"); e4mc will show the address. Friends need SoHCraft 0.3.1 and their own SoH.":"Minecraft could not open the LAN server.");
     }
     private static void tunnelCommand(String action){
         var mc=Minecraft.getInstance();var server=mc.getSingleplayerServer();

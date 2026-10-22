@@ -633,6 +633,8 @@ public:
     void Hide() { gSPEndDisplayList(commands.data()); }
     void Reset() { Hide();ready=false; }
     void Attach(PlayState* play) {
+        // Zelda's pause menu draws below the overlay list: Steve's held item and hotbar would cover it.
+        if(play->pauseCtx.state||play->pauseCtx.debugState) return;
         gSPDisplayList(play->state.gfxCtx->overlay.p++,commands.data());
     }
     void Present() {
@@ -1639,7 +1641,7 @@ void Register() {
     gi->RegisterGameHook<GameInteractor::OnPlayDestroy>([](){hookRecovery.Reset();hookRecoveryPlayer=nullptr;hookClickPending=false;itemNeedsActivation=false;itemActionActive=false;climbingMirror.Release(nullptr);ResetVault();world=~0u;driving=false;nativePlayer=false;Release();renderer.Clear();skyMatrices.Clear();blockCollision.Clear(gPlayState);minecraftOverlay.Reset();});
     gi->RegisterGameHook<GameInteractor::OnActorDestroy>([](void* actor){actorIds.erase(static_cast<Actor*>(actor));});
     Ship::Context::GetRawInstance()->GetWindow()->GetGui()->AddGuiWindow(std::make_shared<Overlay>());
-    SPDLOG_INFO("SoHCraft 0.3.0 Minecraft bridge with ShipwrightOnline co-op ready");
+    SPDLOG_INFO("SoHCraft 0.3.1 Minecraft bridge with ShipwrightOnline co-op ready");
 }
 static RegisterShipInitFunc init(Register);
 }
