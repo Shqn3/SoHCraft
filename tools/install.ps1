@@ -35,11 +35,12 @@ if (Test-Path -LiteralPath $configPath) {
     $gameConfig = Get-Content -Raw -LiteralPath $configPath | ConvertFrom-Json
     if (!$gameConfig.Window) { $gameConfig | Add-Member -NotePropertyName Window -NotePropertyValue ([pscustomobject]@{}) }
     if (!$gameConfig.Window.Backend) { $gameConfig.Window | Add-Member -NotePropertyName Backend -NotePropertyValue ([pscustomobject]@{}) }
-    $gameConfig.Window.Backend | Add-Member -NotePropertyName Id -NotePropertyValue 1 -Force
+    # SoHCraft 0.3.0's libultraship numbers backends DX11 1, OpenGL 2 (9.2.3 used OpenGL 1). Only OpenGL is built.
+    $gameConfig.Window.Backend | Add-Member -NotePropertyName Id -NotePropertyValue 2 -Force
     $gameConfig.Window.Backend | Add-Member -NotePropertyName Name -NotePropertyValue 'OpenGL' -Force
     $gameConfig | ConvertTo-Json -Depth 50 | Set-Content -LiteralPath $configPath -Encoding UTF8
 } else {
-    '{"Window":{"Backend":{"Id":1,"Name":"OpenGL"}}}' | Set-Content -LiteralPath $configPath -Encoding UTF8
+    '{"Window":{"Backend":{"Id":2,"Name":"OpenGL"}}}' | Set-Content -LiteralPath $configPath -Encoding UTF8
 }
 # Existing asset mods are deliberately left to the user to add to this experimental build.
 Get-ChildItem -LiteralPath (Join-Path $packageRoot 'bin') -File | Where-Object { $_.Extension -in '.exe', '.dll' } |
