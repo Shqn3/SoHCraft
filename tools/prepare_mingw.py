@@ -1,4 +1,4 @@
-"""Optional portability fixes for building upstream 9.2.3 with LLVM-MinGW."""
+"""Optional portability fixes for building the ocarina-coop/ShipwrightOnline base with LLVM-MinGW."""
 from pathlib import Path
 import argparse
 
@@ -22,8 +22,11 @@ replace('libultraship/cmake/dependencies/common.cmake',
     'file(DOWNLOAD "https://github.com/nothings/stb/raw/0bc88af4de5fb022db643c2d8e549a0927749354/stb_image.h" "${STB_DIR}/stb_image.h")\nfile(WRITE "${STB_DIR}/stb_impl.c" "#define STB_IMAGE_IMPLEMENTATION\\n#include \\"stb_image.h\\"")',
     'if(NOT EXISTS "${STB_DIR}/stb_image.h")\n    file(DOWNLOAD "https://github.com/nothings/stb/raw/0bc88af4de5fb022db643c2d8e549a0927749354/stb_image.h" "${STB_DIR}/stb_image.h")\nendif()\nif(NOT EXISTS "${STB_DIR}/stb_impl.c")\n    file(WRITE "${STB_DIR}/stb_impl.c" "#define STB_IMAGE_IMPLEMENTATION\\n#include \\"stb_image.h\\"")\nendif()')
 
-replace('CMakeLists.txt', 'if (CMAKE_SYSTEM_NAME STREQUAL "Windows")\n    include(CMake/automate-vcpkg.cmake)',
-        'if (CMAKE_SYSTEM_NAME STREQUAL "Windows" AND NOT SOHCRAFT_PREINSTALLED_VCPKG)\n    include(CMake/automate-vcpkg.cmake)')
+# The ShipwrightOnline base detects ARM64 before vcpkg; guard only the vcpkg part.
+replace('CMakeLists.txt', '    include(CMake/automate-vcpkg.cmake)\n',
+        '    if(NOT SOHCRAFT_PREINSTALLED_VCPKG)\n    include(CMake/automate-vcpkg.cmake)\n')
+replace('CMakeLists.txt', '        set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT Embedded)\n    endif()\nendif()',
+        '        set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT Embedded)\n    endif()\n    endif()\nendif()')
 replace('soh/CMakeLists.txt', 'INSTALL(FILES $<TARGET_PDB_FILE:soh> DESTINATION ./debug COMPONENT ship)',
         'if(MSVC)\nINSTALL(FILES $<TARGET_PDB_FILE:soh> DESTINATION ./debug COMPONENT ship)\nendif()')
 for relative, header in {
@@ -36,6 +39,8 @@ for relative, header in {
     'ZAPDTR/ZAPD/Utils/StringHelper.cpp': '<cstdlib>',
     'soh/soh/Enhancements/speechsynthesizer/SAPISpeechSynthesizer.cpp': '<windows.h>',
     'soh/soh/Extractor/portable-file-dialogs.h': '<functional>',
+    'soh/soh/OTRAudio.h': '<atomic>',
+    'soh/soh/ShipUtils.cpp': '<bit>',
 }.items():
     path = root / relative
     text = path.read_text(encoding='utf-8')
@@ -58,6 +63,15 @@ path = root / 'libultraship/src/fast/backends/gfx_sdl2.cpp'
 text = path.read_text(encoding='utf-8')
 if '#define WM_GETDPISCALEDSIZE 0x02E4' not in text:
     path.write_text('#ifndef WM_GETDPISCALEDSIZE\n#define WM_GETDPISCALEDSIZE 0x02E4\n#endif\n' + text, encoding='utf-8')
+# The DirectX 11 backend crashes in LLVM-MinGW builds (seen in 0.2.x and again on this base). Offer only OpenGL,
+# so any saved backend id (this libultraship renumbered them: DX11 1, OpenGL 2) falls back to OpenGL.
+replace('libultraship/src/fast/Fast3dWindow.cpp', '#ifdef _WIN32\n    AddAvailableWindowBackend(WindowBackend::FAST3D_DXGI_DX11);',
+        '#if defined(_WIN32) && !defined(__MINGW32__)\n    AddAvailableWindowBackend(WindowBackend::FAST3D_DXGI_DX11);')
+# MinGW links SDL2main through libultraship; give ZAPD the SDL_main its Windows entry point calls.
+path = root / 'ZAPDTR/ZAPD/ExecutableMain.cpp'
+text = path.read_text(encoding='utf-8')
+if 'int SDL_main(' not in text:
+    path.write_text(text + '\n#ifdef __MINGW32__\nextern "C" int SDL_main(int argc, char* argv[]) {\n    return zapd_report(argc, argv, nullptr, nullptr);\n}\n#endif\n', encoding='utf-8')
 print('Applied optional LLVM-MinGW portability fixes')
 path = root / 'soh/src/buffers/heaps.c'
 text = path.read_text(encoding='utf-8')

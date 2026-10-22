@@ -1,0 +1,16 @@
+SoHCraft 0.3.0 is built on these community projects:
+
+- ShipwrightOnline by lukegrahamSydney
+  https://github.com/lukegrahamSydney/ShipwrightOnline
+  The online netcode, OOTServer, enemy/boss/actor synchronisation, parties and skins.
+
+- ocarina-coop (Story Co-op) by cranebeaker
+  https://github.com/cranebeaker/ocarina-coop
+  The Story Co-op party mode: shared progress, team save, cutscenes and time travel together.
+
+- Ship of Harkinian by HarbourMasters
+  https://github.com/HarbourMasters/Shipwright
+
+At the time of this release neither ShipwrightOnline nor ocarina-coop published a license file.
+Their code is included here, unmodified apart from the SoHCraft patches in patches/, with credit to
+their authors. If you redistribute SoHCraft, check with those authors first.

@@ -6,6 +6,8 @@ extern "C" {
 void SoHCraft_Present(void);
 int SoHCraft_IsDriving(void);
 int SoHCraft_InCoopSave(void);
+// ShipwrightOnline puppets of remote players that Minecraft already draws as Steve.
+int SoHCraft_HidesRemotePlayer(const char* nickname);
 // Ignore only original static surfaces removed by this world's terrain mask.
 int SoHCraft_TerrainDug(void* poly,void* vertices,float x,float y,float z);
 // Optional Minecraft setting permits Market's original no-scream actors to freeze Steve.

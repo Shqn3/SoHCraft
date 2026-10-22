@@ -13,7 +13,7 @@
 namespace sohcraft::proto
 {
 	inline constexpr std::uint32_t kMagic = 0x43484F53;  // "SKYC"
-	inline constexpr std::uint32_t kVersion = 37;
+	inline constexpr std::uint32_t kVersion = 38;
 	inline constexpr wchar_t       kMappingName[] = L"Local\\SoHCraft_v1";
 
 	// 1 Minecraft block == 70 Skyrim units (Skyrim player ~128 units tall, MC player 1.8 blocks).
@@ -67,16 +67,35 @@ namespace sohcraft::proto
     // Triangle storage is declared below ColTri; reserve an append-only mapping region.
     inline constexpr std::uint64_t kPlatformBytes = 0x40 + kMaxPlatforms*80 + kMaxPlatformTris*40;
 	inline constexpr std::uint64_t kOffCoopControl = kOffPlatforms + kPlatformBytes;
-    inline constexpr std::uint64_t kAnchorRingBytes = 1ull << 20;
-    inline constexpr std::uint64_t kOffAnchorToMc = kOffCoopControl + 128;
-    inline constexpr std::uint64_t kOffAnchorToSoh = kOffAnchorToMc + kAnchorRingBytes;
-    inline constexpr std::uint64_t kMappingBytes = kOffAnchorToSoh + kAnchorRingBytes;
+    inline constexpr std::uint64_t kOffCoopStatus = kOffCoopControl + 64;
+    inline constexpr std::uint64_t kOffCoopPlayers = kOffCoopControl + 128;
+    inline constexpr std::uint64_t kMappingBytes = kOffCoopControl + 1024;
+    // ShipwrightOnline session, written by Minecraft. role: 0 none, 1 host, 2 guest.
+    // A host's port is 0: SoH starts OOTServer itself and reports the port in CoopStatus.
+    // A guest's port is the local Minecraft relay that tunnels to the host's OOTServer.
+    enum : std::uint32_t { kCoopNone = 0, kCoopHost = 1, kCoopGuest = 2 };
+    enum : std::uint32_t { kCoopStory = 1, kCoopMmo = 2 };
     struct CoopControl {
-        std::uint32_t seq, role, clientId, epoch;
+        std::uint32_t seq, role, port, epoch;
         char key[40];
-        std::uint32_t nonce, reserved;
+        std::uint32_t mode, reserved;
     };
     static_assert(sizeof(CoopControl)==64);
+    // Written by SoH. state: 0 idle, 1 waiting for a loaded save, 2 in the party, 3 failed, 4 connecting.
+    enum : std::uint32_t { kCoopIdle = 0, kCoopWaitingForSave = 1, kCoopInParty = 2, kCoopFailed = 3, kCoopConnecting = 4 };
+    struct CoopStatus {
+        std::uint32_t seq, epoch, state, serverPort;
+        std::uint32_t reserved[12];
+    };
+    static_assert(sizeof(CoopStatus)==64);
+    // Written by Minecraft: this player's online nickname and the remote players Minecraft draws as Steve.
+    inline constexpr unsigned kMaxCoopNames = 16, kCoopNameBytes = 32;
+    struct CoopPlayers {
+        std::uint32_t seq, steveCount;
+        char self[kCoopNameBytes];
+        char steve[kMaxCoopNames][kCoopNameBytes];
+    };
+    static_assert(sizeof(CoopPlayers) == 8 + 32 + 16 * 32);
 
 	// ---- header @0x0 ------------------------------------------------------------------------
 	struct Header

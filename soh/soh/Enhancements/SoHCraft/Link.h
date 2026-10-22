@@ -46,9 +46,8 @@ namespace sohcraft
 		void WriteActorBodies(const proto::ActorBody* records, std::uint32_t count);
         void WritePlatforms(const proto::Platforms& snapshot);
         bool ReadCoopControl(proto::CoopControl& out) const;
-        void WriteCoopStatus(std::uint32_t epoch,std::uint32_t state);
-        bool WriteAnchor(std::string_view packet);
-        bool ReadAnchor(std::string& packet);
+        bool ReadCoopPlayers(proto::CoopPlayers& out) const;
+        void WriteCoopStatus(std::uint32_t epoch,std::uint32_t state,std::uint32_t serverPort);
 		// Event ring (consumer, main thread). Returns false when empty.
 		bool PopEvent(proto::McEvent& a_out);
 		// World entities + block outline (seqlock read, render thread).

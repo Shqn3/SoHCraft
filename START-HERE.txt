@@ -1,9 +1,10 @@
-SoHCraft 0.2.48 - Windows friend setup
+SoHCraft 0.3.0 - Windows friend setup
 ====================================
 
-Send SoHCraft-Windows.zip. The native game, Fabric mod, Fabric API, e4mc,
-Mod Menu, Placeholder API, runtime DLLs and setup scripts are included. Each player uses their own
-Prism Launcher, Minecraft account and extracted SoH 9.2.3 game assets.
+Send SoHCraft-Windows.zip. The native game, its soh.o2r, the OOTServer co-op
+server, Fabric mod, Fabric API, e4mc, Mod Menu, Placeholder API, runtime DLLs
+and setup scripts are included. Each player uses their own Prism Launcher,
+Minecraft account and Zelda game data extracted by their own SoH 9.2.3.
 
 1. Install the x86-64 Windows Prism Launcher and open it once:
    https://prismlauncher.org/download/windows/
@@ -12,7 +13,7 @@ Prism Launcher, Minecraft account and extracted SoH 9.2.3 game assets.
    "Auto-download Mojang Java". Minecraft 26.3 uses Java 25.
 
 2. Prepare your own working Ship of Harkinian 9.2.3 installation.
-   It must contain soh.o2r and oot.o2r (or oot.otr).
+   Start it once so it extracts your ROM; it must contain oot.o2r (or oot.otr).
 
 3. Extract the ENTIRE SoHCraft-Windows.zip into a new writable folder,
    for example Documents\SoHCraft. Open the extracted SoHCraft folder.
@@ -32,47 +33,54 @@ Prism Launcher, Minecraft account and extracted SoH 9.2.3 game assets.
    Adult Steve can mount Epona with G from her side: W/S ride/brake, A/D steer,
    Space spur, G dismount when stopped, F5 camera. Native horse unlock rules apply.
 
+This build uses OpenGL only (its DirectX 11 renderer is left out).
+
 Prism not found?
 ----------------
 Prism is installed separately; sending soh.exe alone is insufficient.
 A copied Game\sohcraft-launch.json can contain another PC's paths.
 Run Setup.cmd on YOUR PC to replace those launcher paths with yours.
-Setup can be rerun on a matching Game installation without recopying saves.
+Setup can be rerun on an existing Game installation without recopying saves.
 If Prism has moved or you move this extracted folder, rerun Setup.cmd.
 
 Advanced configuration (run PowerShell from the extracted SoHCraft folder):
   powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\configure-prism.ps1 -LauncherPath "C:\path\to\prismlauncher.exe" -DataDirectory "C:\path\to\PrismData" -GameDirectory ".\Game"
 
 Keep both games closed during installation. The installer creates a separate
-Game folder and copies assets/settings/saves from your chosen SoH source.
-Your original installation is preserved. Existing managed Minecraft worlds,
-settings and other mods are kept; replaced SoHCraft/e4mc mods are backed up.
-An unrelated instance or Game directory is not overwritten.
+Game folder and copies your oot.o2r, settings and saves from your chosen SoH
+source. Your original installation is preserved. Existing managed Minecraft
+worlds, settings and other mods are kept; replaced SoHCraft/e4mc mods are
+backed up. An unrelated instance or Game directory is not overwritten.
 
 Updating an older SoHCraft installation
 --------------------------------------
-Close both games. Merge this package's extracted SoHCraft contents into your
-existing SoHCraft folder, keeping its Game folder. Copy ONLY these four files
-from bin into Game, replacing their old versions:
-  soh.exe, libc++.dll, libunwind.dll, libwinpthread-1.dll
-Run Setup.cmd afterward to update the managed Minecraft mod. Once the native
-executable matches, setup repairs launcher paths without importing saves again.
-Keep Game\Save, Game\CoopSaves, your worlds and settings in place.
+Close both games. Extract this package over your existing SoHCraft folder,
+keeping its Game folder, then double-click Setup.cmd. Setup updates the game
+files in Game (backing up the old ones in Game\update-backups) and the
+Minecraft mod. Game\Save, Game\CoopSaves, your oot.o2r, worlds and settings
+stay in place.
 
 Multiplayer
 -----------
-Both PCs must finish setup, use SoHCraft 0.2.48 on both sides, and run their
-own SoH game. In Minecraft chat (T), the host enters /sohcraft host and sends
-the e4mc domain shown in chat. The guest enters /join <that address>.
-Use the same quest type and, for randomizer, the identical seed/settings.
-Anchor starts automatically and gives guests the host's Zelda progress.
-Current age, scene and normal/MQ layout still select where players meet.
-/sohcraft status shows the domain; /leave leaves; /sohcraft stop stops sharing.
-Minecraft players/builds/items and Anchor Zelda items/progress are shared.
+Every player must finish setup, use SoHCraft 0.3.0, and run their own SoH game.
+Load a normal Zelda save first. In Minecraft chat (T) the host enters one of:
+  /sohcraft host        Story Co-op: one shared playthrough. Items, songs,
+                        story flags and dungeon progress are shared, story
+                        cutscenes play together, and the Master Sword waits
+                        for everyone before the party travels in time.
+  /sohcraft host mmo    MMO: everyone keeps their own save in a shared live
+                        world (enemies, bosses, party chests and keys).
+The host sends the e4mc domain shown in chat; the guest enters /join <address>.
+Chat says "Online co-op ready" once you are in the party. Running the host
+command again with the other mode switches without anyone reconnecting.
+Enemies and bosses are shared. The co-op server runs on the host's PC and
+needs no port forwarding; the Story Co-op team save is kept there too
+(Game\OOTServer\data). Use the same quest type and, for randomizer, the
+identical seed/settings. /sohcraft status shows the domain and mode;
+/leave leaves; /sohcraft stop stops sharing.
 Co-op files live under Game\CoopSaves, preserving normal Game\Save files.
-Keep the same host and local Zelda file slot to resume your co-op branch.
+Keep the same host to resume your co-op branch.
 Restart SoH after leaving co-op to return to solo saves or switch Zelda files.
-Enemies/boss combat and native scene transitions still run on each PC.
 
 The package contains no ROM, extracted Zelda assets, Minecraft game files,
 personal saves, worlds or account credentials. Share the ZIP, not your entire

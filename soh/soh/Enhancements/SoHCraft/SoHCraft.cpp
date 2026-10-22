@@ -32,11 +32,15 @@
 #include "CameraPolicy.h"
 #include "CameraRelativeMatrices.h"
 #include "AutoLauncher.h"
-#include "AnchorSession.h"
+#include "CoopSession.h"
+#include "soh/Enhancements/AutoTest/AutoTest.h"
 #include "soh/ShipInit.hpp"
 #include "soh/Enhancements/game-interactor/GameInteractor.h"
 #include "soh/ResourceManagerHelpers.h"
 #include "soh/OTRGlobals.h"
+#include <ship/Context.h>
+#include <ship/controller/controldeck/ControlDeck.h>
+#include "soh/Enhancements/randomizer/SeedContext.h"
 #include "fast/Fast3dWindow.h"
 #include <array>
 #include <set>
@@ -375,13 +379,13 @@ bool Scripted() {
     if (!InGame()) return true;
     return NativeText() || Vaulting() || EnemyMovement() || Riding() || Traversing() || ItemSequence() || gPlayState->pauseCtx.state != 0 || gPlayState->transitionTrigger != 0 ||
            gPlayState->csCtx.state != 0 || Player_InBlockingCsMode(gPlayState,GET_PLAYER(gPlayState)) ||
-           Ship::Context::GetInstance()->GetWindow()->GetGui()->GetMenuOrMenubarVisible();
+           Ship::Context::GetRawInstance()->GetWindow()->GetGui()->GetMenuOrMenubarVisible();
 }
 bool NativeSequence() {
     if(!InGame() || !CVarGetInteger(Enabled,0) || !Link::Get().McAlive()) return false;
     auto* p=GET_PLAYER(gPlayState);
     return !gPlayState->pauseCtx.state && !gPlayState->transitionTrigger &&
-        !Ship::Context::GetInstance()->GetWindow()->GetGui()->GetMenuOrMenubarVisible() &&
+        !Ship::Context::GetRawInstance()->GetWindow()->GetGui()->GetMenuOrMenubarVisible() &&
         (NativeText() || Vaulting() || EnemyMovement() || Riding() || Traversing() || ItemSequence() || gPlayState->csCtx.state || Player_InBlockingCsMode(gPlayState,p));
 }
 bool NativeActionAvailable() {
@@ -444,7 +448,7 @@ bool UsesMinecraftHud() { return MinecraftPresentation() && !NativeView(); }
 void Release() {
     Link::Get().PushInput(proto::kInReleaseAll,0);
     std::fill(std::begin(lastKeys),std::end(lastKeys),false);
-    auto ctx = Ship::Context::GetInstance();
+    auto ctx = Ship::Context::GetRawInstance();
     ctx->GetControlDeck()->UnblockGameInput(InputBlocker);
     ctx->GetWindow()->SetMouseCapture(false);
     CVarSetInteger("gMods.SoHCraft.InputCaptured",0);
@@ -634,7 +638,7 @@ public:
     void Present() {
         Hide();
         if(!InGame()||!ShowMinecraftOverlay()) return;
-        auto fast=std::dynamic_pointer_cast<Fast::Fast3dWindow>(Ship::Context::GetInstance()->GetWindow());
+        auto fast=std::dynamic_pointer_cast<Fast::Fast3dWindow>(Ship::Context::GetRawInstance()->GetWindow());
         auto intp=fast?fast->GetInterpreterWeak().lock():nullptr;
         if(!intp) return;
         auto* api=intp->GetCurrentRenderingAPI();if(!api) return;
@@ -697,7 +701,7 @@ void Frame() {
     if(!link.Valid()) return;
     link.Heartbeat();
     autoLauncher.Tick(link.McAlive());
-    TickAnchorSession(link);
+    TickCoopSession(link);
     bool foreground=Foreground();
     int inputFrame=ImGui::GetFrameCount();
     bool newInputFrame=inputFrame!=lastInputFrame;
@@ -756,7 +760,7 @@ void Frame() {
     bool j=foreground && (::GetAsyncKeyState('J')&0x8000);
     if(((j&&!inventoryKey)||(uiPressed&128))&&InGame()&&CVarGetInteger(Enabled,0)&&link.McAlive()
         &&!gPlayState->transitionTrigger&&!gPlayState->csCtx.state&&(!NativeText()||gPlayState->pauseCtx.state)
-        &&!Ship::Context::GetInstance()->GetWindow()->GetGui()->GetMenuOrMenubarVisible()&&!(mc.flags&proto::kMcScreenOpen)) {
+        &&!Ship::Context::GetRawInstance()->GetWindow()->GetGui()->GetMenuOrMenubarVisible()&&!(mc.flags&proto::kMcScreenOpen)) {
         pausePending=true;SPDLOG_INFO("SoHCraft: native inventory toggle requested (pause={})",gPlayState->pauseCtx.state);
     }
     inventoryKey=j;
@@ -812,7 +816,7 @@ void Frame() {
     }
     bool nativeInput=InGame() && foreground && CVarGetInteger(Enabled,0) && link.McAlive()
         && !gPlayState->pauseCtx.state && !gPlayState->transitionTrigger
-        && !Ship::Context::GetInstance()->GetWindow()->GetGui()->GetMenuOrMenubarVisible()
+        && !Ship::Context::GetRawInstance()->GetWindow()->GetGui()->GetMenuOrMenubarVisible()
         && (!(mc.flags&proto::kMcScreenOpen) || NativeText());
     bool right=(::GetAsyncKeyState(VK_RBUTTON)&0x8000)!=0;
     bool carriedExplosive=nativeInput && !NativeSequence() && HeldExplosive(*GET_PLAYER(gPlayState));
@@ -845,10 +849,10 @@ void Frame() {
         static ULONGLONG lastCollision=0;
         auto now=::GetTickCount64();
         if(now-lastCollision>=50) { if(!pendingClear) {StreamPlatforms();StreamCollision(p);}Water(p);lastCollision=now; }
-        auto window=Ship::Context::GetInstance()->GetWindow();
+        auto window=Ship::Context::GetRawInstance()->GetWindow();
         bool mcScreen=(mc.flags&proto::kMcScreenOpen)!=0;
         if(driving || Vaulting() || (nativeInput && (ItemAiming()||EnemyMovement()||RidingView()))) {
-            Ship::Context::GetInstance()->GetControlDeck()->BlockGameInput(InputBlocker);
+            Ship::Context::GetRawInstance()->GetControlDeck()->BlockGameInput(InputBlocker);
             window->SetMouseCapture(!mcScreen);
             if(!mcScreen) {
                 auto delta=window->GetMouseDelta();
@@ -1012,7 +1016,7 @@ void Frame() {
                 level=1;spinWeapon=event.weapon;BeginSpin(event.weapon);
                 auto* effect=LiveSpin()?reinterpret_cast<EnMThunder*>(spinEffect):nullptr;
                 if(event.flags>=2 && effect && gSaveContext.isMagicAcquired && gSaveContext.magic>=2 &&
-                    (gSaveContext.magicState==MAGIC_STATE_IDLE || effect->unk_1CA))level=event.flags;
+                    (gSaveContext.magicState==MAGIC_STATE_IDLE || effect->isUsingMagic))level=event.flags;
                 spinHeld=false;spinRelease=true;spinTicks=level>=3?40:level==2?20:0;
                 // Charged native spins use EnMThunder's expanding, original collider.
                 // The uncharged slash has no magic actor collider in the base game.
@@ -1155,7 +1159,7 @@ void TickVault() {
         ResetVault();return;
     }
     if(!Foreground() || gPlayState->pauseCtx.state ||
-       Ship::Context::GetInstance()->GetWindow()->GetGui()->GetMenuOrMenubarVisible() ||
+       Ship::Context::GetRawInstance()->GetWindow()->GetGui()->GetMenuOrMenubarVisible() ||
        (mc.flags&proto::kMcScreenOpen))return;
     NativeVault next=vault;next.Advance(std::min(seconds,0.05));
     if(!VaultBodyClear(next.Position(),VaultHeight(),VaultRadius())) {
@@ -1277,7 +1281,7 @@ void ApplyPlayerInput(Input* input) {
     if(!input || !InGame() || !Foreground() || !CVarGetInteger(Enabled,0)
         || !Link::Get().McAlive() || (mc.flags&proto::kMcScreenOpen)
         || gPlayState->pauseCtx.state || gPlayState->transitionTrigger
-        || Ship::Context::GetInstance()->GetWindow()->GetGui()->GetMenuOrMenubarVisible()) {
+        || Ship::Context::GetRawInstance()->GetWindow()->GetGui()->GetMenuOrMenubarVisible()) {
         grabLatch.Reset();traversalKeys.Reset();RestoreShield();itemNeedsActivation=false;hookClickPending=false;toolLockDown=false;return;
     }
     auto* player=GET_PLAYER(gPlayState);
@@ -1375,7 +1379,7 @@ void ApplyDialogueInput(PlayState* play) {
     if(play && InGame() && Foreground() && CVarGetInteger(Enabled,0) && Link::Get().McAlive()) {
         auto& input=play->state.input[0];
         if(RidingView() && !play->pauseCtx.state && !(mc.flags&proto::kMcScreenOpen)
-            && !Ship::Context::GetInstance()->GetWindow()->GetGui()->GetMenuOrMenubarVisible()) {
+            && !Ship::Context::GetRawInstance()->GetWindow()->GetGui()->GetMenuOrMenubarVisible()) {
             horseInput.Apply(input,mc.flags,actionPending,CVarGetInteger("gEnhancements.MirroredWorld",0));
         }
         if(pausePending){input.cur.button|=BTN_START;input.press.button|=BTN_START;pausePending=false;}
@@ -1579,7 +1583,7 @@ public:
     void DrawElement() override {}
     void Draw() override {
         if(!InGame()) return;
-        auto fast=std::dynamic_pointer_cast<Fast::Fast3dWindow>(Ship::Context::GetInstance()->GetWindow());
+        auto fast=std::dynamic_pointer_cast<Fast::Fast3dWindow>(Ship::Context::GetRawInstance()->GetWindow());
         if(!fast) return;
         auto intp=fast->GetInterpreterWeak().lock();if(!intp) return;
         auto& rect=intp->mGameWindowViewport;
@@ -1611,6 +1615,7 @@ void Register() {
     teleport=static_cast<unsigned>(::GetTickCount64());
     sharedHealth.session=teleport;
     autoLauncher.Begin();
+    if(AutoTest::IsEnabled()) autoLauncher.Disable("Automatic Minecraft launch disabled in test mode");
     CVarSetInteger("gMods.SoHCraft.InputCaptured",0);
     CVarSetInteger("gMods.SoHCraft.VaultPressed",0);
     CVarSetInteger("gMods.SoHCraft.NativeUiPressed",0);
@@ -1633,8 +1638,8 @@ void Register() {
     gi->RegisterGameHook<GameInteractor::OnSceneInit>([](int16_t){hookRecovery.Reset();hookRecoveryPlayer=nullptr;hookClickPending=false;itemNeedsActivation=false;itemActionActive=false;climbingMirror.Release(nullptr);ResetVault();world=~0u;driving=false;nativePlayer=false;Release();blockCollision.ResetPackets();minecraftOverlay.Reset();});
     gi->RegisterGameHook<GameInteractor::OnPlayDestroy>([](){hookRecovery.Reset();hookRecoveryPlayer=nullptr;hookClickPending=false;itemNeedsActivation=false;itemActionActive=false;climbingMirror.Release(nullptr);ResetVault();world=~0u;driving=false;nativePlayer=false;Release();renderer.Clear();skyMatrices.Clear();blockCollision.Clear(gPlayState);minecraftOverlay.Reset();});
     gi->RegisterGameHook<GameInteractor::OnActorDestroy>([](void* actor){actorIds.erase(static_cast<Actor*>(actor));});
-    Ship::Context::GetInstance()->GetWindow()->GetGui()->AddGuiWindow(std::make_shared<Overlay>());
-    SPDLOG_INFO("SoHCraft 0.2.47 Minecraft e4mc multiplayer and per-player Zelda bridge ready; automatic Prism launch enabled");
+    Ship::Context::GetRawInstance()->GetWindow()->GetGui()->AddGuiWindow(std::make_shared<Overlay>());
+    SPDLOG_INFO("SoHCraft 0.3.0 Minecraft bridge with ShipwrightOnline co-op ready");
 }
 static RegisterShipInitFunc init(Register);
 }

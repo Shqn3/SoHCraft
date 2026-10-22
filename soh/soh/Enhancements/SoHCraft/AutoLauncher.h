@@ -106,6 +106,8 @@ inline DWORD Start(const fs::path& executable,const std::vector<std::wstring>& a
 class AutoLauncher {
 public:
     void Begin() { directory=launch::GameDirectory();started=::GetTickCount64(); }
+    // Scripted test runs (ocarina-coop --coop-test) must never start the player's own Prism.
+    void Disable(const char* reason) { attempted=true;state=reason; }
     void Tick(bool connected) {
         if(connected) {
             if(state!="Minecraft connected") {state="Minecraft connected";Log(state);}

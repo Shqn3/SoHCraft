@@ -1,5 +1,4 @@
 #include "Link.h"
-#include "AnchorRing.h"
 
 #include <sddl.h>
 #include <atomic>
@@ -429,16 +428,22 @@ namespace sohcraft
 }
 
 namespace sohcraft {
-bool Link::ReadCoopControl(proto::CoopControl& out) const {
-    if(!base_)return false;auto* p=At<proto::CoopControl>(proto::kOffCoopControl);
-    for(int i=0;i<3;++i){auto seq=std::atomic_ref(p->seq).load(std::memory_order_acquire);if(seq&1)continue;
+namespace {
+// Seqlock snapshot of a Minecraft-written block whose first field is its sequence number.
+template<class T> bool ReadSeq(const T* p,T& out) {
+    for(int i=0;i<3;++i){auto seq=std::atomic_ref(const_cast<T*>(p)->seq).load(std::memory_order_acquire);if(seq&1)continue;
         std::memcpy(&out,p,sizeof(out));std::atomic_thread_fence(std::memory_order_acquire);
-        if(std::atomic_ref(p->seq).load(std::memory_order_acquire)==seq)return true;}return false;
+        if(std::atomic_ref(const_cast<T*>(p)->seq).load(std::memory_order_acquire)==seq)return true;}return false;
 }
-void Link::WriteCoopStatus(std::uint32_t epoch,std::uint32_t state){
-    auto* p=At<std::uint32_t>(proto::kOffCoopControl+64);auto seq=std::atomic_ref(p[0]);
-    seq.fetch_add(1,std::memory_order_acq_rel);p[1]=epoch;p[2]=state;seq.fetch_add(1,std::memory_order_release);
 }
-bool Link::WriteAnchor(std::string_view packet){return base_&&WriteAnchorRing(base_+proto::kOffAnchorToMc,proto::kAnchorRingBytes,packet);}
-bool Link::ReadAnchor(std::string& packet){return base_&&ReadAnchorRing(base_+proto::kOffAnchorToSoh,proto::kAnchorRingBytes,packet);}
+bool Link::ReadCoopControl(proto::CoopControl& out) const {
+    return base_&&ReadSeq(At<proto::CoopControl>(proto::kOffCoopControl),out);
+}
+bool Link::ReadCoopPlayers(proto::CoopPlayers& out) const {
+    return base_&&ReadSeq(At<proto::CoopPlayers>(proto::kOffCoopPlayers),out);
+}
+void Link::WriteCoopStatus(std::uint32_t epoch,std::uint32_t state,std::uint32_t serverPort){
+    if(!base_)return;auto* p=At<proto::CoopStatus>(proto::kOffCoopStatus);auto seq=std::atomic_ref(p->seq);
+    seq.fetch_add(1,std::memory_order_acq_rel);p->epoch=epoch;p->state=state;p->serverPort=serverPort;seq.fetch_add(1,std::memory_order_release);
+}
 }

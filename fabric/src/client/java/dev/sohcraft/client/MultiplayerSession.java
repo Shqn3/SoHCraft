@@ -80,7 +80,7 @@ public final class MultiplayerSession {
         var mc=Minecraft.getInstance();var server=mc.getSingleplayerServer();
         if(server==null){say("Joined "+MirrorWorld.friendAddress(mc)+". Online co-op: "+(OnlineClient.role()==0?"waiting for the host.":OnlineProtocol.describe(OnlineClient.mode())+"; enemies and bosses are shared, Zelda saves use Game/CoopSaves."));return;}
         if(!server.isPublished()){say("Solo. Type /sohcraft host to share using e4mc.");return;}
-        say("LAN shared; "+server.getPlayerList().getPlayerCount()+" player(s). "+(domain==null?"Waiting for an e4mc address; check its chat messages.":"Friends can /join "+domain));
+        say("LAN shared; "+server.getPlayerList().getPlayerCount()+" player(s). "+(OnlineClient.role()==Proto.COOP_HOST?"Online co-op: "+OnlineProtocol.describe(OnlineClient.mode())+". ":"")+(domain==null?"Waiting for an e4mc address; check its chat messages.":"Friends can /join "+domain));
         if(domain!=null)mc.gui.hud.getChat().addClientSystemMessage(Component.literal("Copy address: "+domain)
             .withStyle(style->style.withClickEvent(new net.minecraft.network.chat.ClickEvent.CopyToClipboard(domain))));
     }

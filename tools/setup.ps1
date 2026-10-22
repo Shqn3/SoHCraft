@@ -19,7 +19,7 @@ function Read-SetupPath {
     return [Environment]::ExpandEnvironmentVariables($answer.Trim().Trim('"'))
 }
 
-Write-Host 'SoHCraft 0.2.48 - Windows setup'
+Write-Host 'SoHCraft 0.3.0 - Windows setup'
 Write-Host 'Close both games before setup. Open Prism once and sign in with your own Minecraft account.'
 Write-Host 'Prism download: https://prismlauncher.org/download/windows/'
 foreach ($relative in @('bin/soh.exe', 'SoHCraft-Prism.zip', 'tools/install.ps1', 'tools/configure-prism.ps1')) {
@@ -61,22 +61,26 @@ if (Test-Path -LiteralPath $instancePath) {
 }
 
 if (Test-Path -LiteralPath $gameDirectory) {
-    # Rerunning setup repairs copied launcher paths without importing saves again.
-    # Refuse to replace an unrelated or different-version native installation.
-    $existingExe = Join-Path $gameDirectory 'soh.exe'
-    $packagedExe = Join-Path $packageRoot 'bin/soh.exe'
-    if (!(Test-Path -LiteralPath $existingExe -PathType Leaf) -or
-        (Get-SoHCraftFileHash -LiteralPath $existingExe) -ne (Get-SoHCraftFileHash -LiteralPath $packagedExe)) {
-        throw 'Game already exists and is not this packaged SoHCraft build. Extract this ZIP into a new folder, or follow the README update instructions. Existing files have not been replaced.'
+    # Rerunning setup repairs launcher paths and updates an older SoHCraft Game without importing saves again.
+    # Refuse to touch a folder that is not a SoHCraft installation.
+    . (Join-Path $PSScriptRoot 'native-files.ps1')
+    if (!(Test-Path -LiteralPath (Join-Path $gameDirectory 'soh.exe') -PathType Leaf) -or
+        !(Test-Path -LiteralPath (Join-Path $gameDirectory 'sohcraft-launch.json') -PathType Leaf)) {
+        throw 'Game already exists and is not a SoHCraft installation. Extract this ZIP into a new folder. Existing files have not been replaced.'
     }
-    if (!(Test-Path -LiteralPath (Join-Path $gameDirectory 'soh.o2r') -PathType Leaf) -or
-        (!(Test-Path -LiteralPath (Join-Path $gameDirectory 'oot.o2r') -PathType Leaf) -and
-         !(Test-Path -LiteralPath (Join-Path $gameDirectory 'oot.otr') -PathType Leaf))) {
+    if (!(Test-Path -LiteralPath (Join-Path $gameDirectory 'oot.o2r') -PathType Leaf) -and
+        !(Test-Path -LiteralPath (Join-Path $gameDirectory 'oot.otr') -PathType Leaf)) {
         throw 'Game is missing its extracted Zelda assets. Extract this ZIP into a new folder and run Setup.cmd using your own complete SoH 9.2.3 installation.'
     }
-    Write-Host 'Using the existing matching Game installation; repairing its Prism configuration.'
-    foreach ($dll in (Get-ChildItem -LiteralPath (Join-Path $packageRoot 'bin') -Filter '*.dll' -File)) {
-        Copy-Item -LiteralPath $dll.FullName -Destination $gameDirectory -Force
+    $packagedExe = Join-Path $packageRoot 'bin/soh.exe'
+    if ((Get-SoHCraftFileHash -LiteralPath (Join-Path $gameDirectory 'soh.exe')) -eq (Get-SoHCraftFileHash -LiteralPath $packagedExe)) {
+        Write-Host 'Using the existing matching Game installation; repairing its files and Prism configuration.'
+        Install-SoHCraftNativeFiles -PackageRoot $packageRoot -GameDirectory $gameDirectory
+    } else {
+        $backup = Join-Path $gameDirectory ('update-backups/' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+        Write-Host 'Updating the existing SoHCraft Game installation. Saves, co-op saves and your Zelda assets are kept.'
+        Write-Host "Replaced game files are backed up in $backup"
+        Install-SoHCraftNativeFiles -PackageRoot $packageRoot -GameDirectory $gameDirectory -BackupDirectory $backup
     }
 } else {
     if (!$SourceGame) {
@@ -91,4 +95,4 @@ Write-Host ''
 Write-Host 'Setup complete. Open Play.cmd (or Game\soh.exe) to start both games.'
 Write-Host 'On the first launch, let Prism download Minecraft/Fabric and Java 25; finish any Prism prompts yourself.'
 Write-Host 'Load a Zelda save, close the SoH menu, and wait for Minecraft terrain. F8 changes control modes.'
-Write-Host 'Multiplayer: host uses /sohcraft host; friend uses /join <the e4mc address> in Minecraft chat.'
+Write-Host 'Multiplayer: host uses /sohcraft host (or /sohcraft host mmo); friend uses /join <the e4mc address> in Minecraft chat.'

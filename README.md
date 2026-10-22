@@ -1,11 +1,13 @@
-# SoHCraft 0.2.48 - experimental Windows integration
+# SoHCraft 0.3.0 - experimental Windows integration
 
+
+Version 0.3.0 replaces Anchor with **online co-op built on ShipwrightOnline and its Story Co-op mode (ocarina-coop)**. `/sohcraft host` now gives a choice of **Story Co-op** (one shared playthrough: items, songs, story flags, cutscenes and time travel together) or **MMO** (everyone keeps their own save in a shared, live world). Enemies, bosses and many other actors are now synchronized between players. The native game is rebuilt on the ocarina-coop source (a newer Ship of Harkinian 9.2.3 development build), uses bridge protocol 38, and only offers OpenGL. Native and Fabric must update together, and every player needs 0.3.0.
 
 Version 0.2.48 removes the free Minecraft starter and builder kits: Steve now starts with an empty inventory and no armor. Only the Minecraft mod changed; the native game is the same as 0.2.48 and still uses protocol 37.
 
 Version 0.2.47 fixes water/web fall protection and burning-stick web contact, repairs Minecraft spawn eggs on Zelda terrain, and uses the original Zelda charge/spin effects. Native and Fabric use protocol 37 and must update together.
 
-SoHCraft connects a real Minecraft Java client to Ship of Harkinian 9.2.3. It adapts chasmlol's MIT-licensed SkyCraft Fabric mod and shared-memory protocol, with a new SoH adapter and native block renderer.
+SoHCraft connects a real Minecraft Java client to Ship of Harkinian (the ocarina-coop/ShipwrightOnline build of SoH 9.2.3). It adapts chasmlol's MIT-licensed SkyCraft Fabric mod and shared-memory protocol, with a new SoH adapter and native block renderer.
 
 
 
@@ -26,12 +28,6 @@ Original Zelda water and floor webs absorb falls, including landing on the subme
 Spawn eggs work on original Zelda terrain. Spawned Minecraft mobs use its exact collision and wait during terrain loading. Natural random spawning remains disabled in the mirror world.
 
 Hold and release **R** with an equipped Zelda sword for the charge/spin attack. The original Zelda actor supplies the charge glow, spin, sounds, lighting, hitbox and magic cost. Changing items cancels charging. Charged reach follows the original sword; Minecraft mobs can also be hit. The key can be changed in Minecraft Controls.
-
-## Multiplayer NPC progression
-
-Host and guest run the same original Zelda dialogue and equipment checks. Equip the Kokiri Sword and Deku Shield through **J > Equipment** to show them to Mido. When either teammate opens Mido's path, an already-loaded Mido in the other game also walks aside. His post-Deku conversation closes after his walking animation and returns control to Steve.
-
-Incoming shared save/flag/item updates wait in order while your local dialogue, item exchange, pause menu, scene transition or cutscene owns progression. Player poses and session membership continue updating. Team synchronization still runs and saves to the separate co-op folder; routine “Save updated from team” popups are suppressed. Restart both games after updating both PCs.
 
 ## Mining original Zelda terrain
 
@@ -61,7 +57,7 @@ Support resets Zelda's fall-distance tracking while active; a fall after hover e
 
 Use **G** to pick up a Zelda Cucco. While carrying it, Steve falls at OoT's original slow descent rate and lands without fall damage. Jumping upward and horizontal steering retain their Minecraft controls. **G** releases/throws the Cucco through Zelda's normal carry controls; normal falling resumes immediately, and the remaining fall can cause Zelda fall damage.
 
-The effect follows the actual live, player-parented native Cucco. It does not come from selecting the Pocket Cucco trade item or holding another carried object, and it does not leave a Minecraft potion effect behind. Link's original controls retain their native behavior. Both local and server movement use the carrier's own bridge state, including multiplayer guests. Friends should update to 0.2.48 too.
+The effect follows the actual live, player-parented native Cucco. It does not come from selecting the Pocket Cucco trade item or holding another carried object, and it does not leave a Minecraft potion effect behind. Link's original controls retain their native behavior. Both local and server movement use the carrier's own bridge state, including multiplayer guests. Friends should update to the same version too.
 
 ## Steve during native actions and cinematics
 
@@ -107,33 +103,34 @@ Mining placed Minecraft blocks now shows the normal progressive crack texture in
 
 ## Sending SoHCraft to a friend
 
-Send **SoHCraft-Windows.zip**, then have your friend extract the entire ZIP and follow **START-HERE.txt**. They install/open [Prism Launcher for Windows](https://prismlauncher.org/download/windows/), sign in with their own Minecraft Java account, and prepare their own working SoH 9.2.3 assets. Double-click **Setup.cmd** in the extracted SoHCraft folder. The wizard asks for their Prism executable/data folder and source SoH folder, creates a separate `Game` installation and writes launcher paths for their PC. **Play.cmd** starts it afterward. The package contains the native executable, runtime DLLs, SoHCraft mod, Fabric API, e4mc, Mod Menu 21.0.0 and Placeholder API 3.2.0+26.3; Prism downloads Minecraft/Fabric/Java on the first launch.
+Send **SoHCraft-Windows.zip**, then have your friend extract the entire ZIP and follow **START-HERE.txt**. They install/open [Prism Launcher for Windows](https://prismlauncher.org/download/windows/), sign in with their own Minecraft Java account, and prepare their own working SoH 9.2.3 assets. Double-click **Setup.cmd** in the extracted SoHCraft folder. The wizard asks for their Prism executable/data folder and source SoH folder, creates a separate `Game` installation and writes launcher paths for their PC. **Play.cmd** starts it afterward. The package contains the native executable, runtime DLLs, this build's `soh.o2r` and extractor assets, OOTServer, the SoHCraft mod, Fabric API, e4mc, Mod Menu 21.0.0 and Placeholder API 3.2.0+26.3; Prism downloads Minecraft/Fabric/Java on the first launch.
 
 “Prism not found” means the configured executable is unavailable on that PC. Prism is installed separately. A copied installed `Game/sohcraft-launch.json` can contain paths from the sender's PC. Rerunning Setup.cmd on a matching Game installation repairs those paths without recopying saves. Portable Prism is detected from its executable/data markers; custom locations can be entered. [Folders > Launcher Root](https://prismlauncher.org/wiki/getting-started/data-location/) in Prism opens the correct data directory. [Automatic Java detection/download](https://prismlauncher.org/wiki/getting-started/installing-java/) can be enabled in Prism's Settings > Java.
 
-Share the distributable ZIP rather than your installed Game folder or Prism data. Personal game assets, saves, worlds, Minecraft files and account credentials are excluded. Native/Fabric 0.2.48 use protocol 37; update both together.
+Share the distributable ZIP rather than your installed Game folder or Prism data. Personal game assets, saves, worlds, Minecraft files and account credentials are excluded. Native/Fabric 0.3.0 use protocol 38; update both together.
 
-## Multiplayer with e4mc
+## Online co-op: Story Co-op or MMO
 
-Both players run **SoHCraft 0.2.48, Minecraft Java 26.3/Fabric, and their own SoH 9.2.3** with their own local game assets. The managed Prism package includes the supplied, verified **e4mc 6.2.3+modern** JAR. The host uses Prism's already selected, authenticated Minecraft account.
+Every player runs **SoHCraft 0.3.0, Minecraft Java 26.3/Fabric, and their own Zelda assets** (Setup.cmd copies `oot.o2r` from their own SoH 9.2.3). The managed Prism package includes the supplied, verified **e4mc 6.2.3+modern** JAR. The host uses Prism's already selected, authenticated Minecraft account.
 
-1. Start your custom SoHCraft game as usual. Press **T** in Minecraft mode and enter **/sohcraft host**. Minecraft opens the mirror world to LAN with authentication enabled; e4mc posts a domain in chat.
+1. Load a normal Zelda file and start your SoHCraft game as usual. Press **T** in Minecraft mode and enter **/sohcraft host** (Story Co-op) or **/sohcraft host mmo**. Minecraft opens the mirror world to LAN with authentication enabled; e4mc posts a domain in chat.
 2. Give your friend that domain. In their running SoHCraft game they press **T** and enter **/join domain.e4mc.link** (or **/sohcraft join <address>**).
-3. **/sohcraft status** shows the sharing state and a clickable copy of your current domain. **/leave** returns a guest to their own mirror world. **/sohcraft stop** stops internet sharing; LAN access continues until the host leaves the world. **/sohcraft host** starts a new tunnel if LAN is already open.
+3. Chat reports each step: starting the server and party, joining the host's party, then **Online co-op ready**. **/sohcraft status** shows the sharing state, the mode and a clickable copy of your domain. **/leave** returns a guest to their own mirror world. **/sohcraft stop** stops internet sharing; LAN access continues until the host leaves the world.
+4. To change mode while hosting, enter **/sohcraft host story** or **/sohcraft host mmo** again. The party switches without a new tunnel and without anyone reconnecting.
 
-Minecraft players, placed blocks, ordinary Minecraft items and Minecraft entities share the host's world. **SoH Anchor now shares Zelda items, chest/switch/event flags, dungeon items and keys, bean counts, and supported randomizer check/discovery progress through the same Minecraft connection.** Hosting/joining starts Anchor automatically; there is no second server address, public Anchor room or manual team setup. The host supplies the initial progress snapshot. Hearts/damage, local equipped buttons, bottle contents and ongoing enemy/boss simulation retain Anchor's local behavior. Native enemy hitboxes and weapon events still belong to their player's connection.
+**How it connects.** The host's game starts `Game/OOTServer/OOTServer.exe` (the ShipwrightOnline server) on a free local port and connects to it. It accepts connections from the host's own PC only, so there is no firewall prompt and nothing is exposed on the network. Each guest's Minecraft opens a local relay port for their game and carries its connection through the same authenticated Minecraft connection to the host, so there is still no second address, port forwarding or public server. The host's game creates the party and invites everyone who joins; guests accept automatically. Online nicknames are Minecraft usernames. The server stops cleanly (and saves) when the host's game closes, even after a crash.
 
-SoHCraft shares vanilla Spiritual Stones, all six medallions, all twelve songs and the Master Sword through the original Anchor item handlers, in addition to ordinary Zelda items. Host and guest rewards reach each player's Zelda inventory; the Minecraft hotbar still mirrors the equipped loadout. Missing vanilla Spiritual Stones are repaired when the co-op save already records use of the corresponding completed dungeon blue warp. Randomizer rewards retain their actual seed logic and are never inferred from vanilla dungeon completion.
+**Story Co-op** (the default) is one shared playthrough: weapons, items, songs, medallions, stones, heart containers and pieces, magic, upgrades, story flags, Gold Skulltulas, map progress and dungeon keys, switches, chests and cleared rooms. Story cutscenes play for everyone in the same area, and pulling the Master Sword waits until every player has pulled it, then the whole party travels in time. Rupees, ammo, health, bottle contents and the adult trade chain stay per player. The team save lives on the host's PC in `Game/OOTServer/data/story`; keep hosting from the same PC and Minecraft instance to resume it.
 
-Players using **F8 Zelda/Link control** now retain Link's native body and send his live position, equipment and skeleton animation to the others. They can see Steve players rendered from Minecraft, and Steve players can see animated native Link players. Changing control mode changes the remote representation without drawing both bodies. Players must share the matching native area, age and normal/MQ layout; stale or disconnected Link poses expire. Pose traffic is coalesced separately from progression so it cannot fill the reward queue or cause continual autosaves.
+**MMO** keeps everyone's own save and progress. The world is still live and shared: enemies, bosses, chests opened by your party, small keys and the time of day. Dungeons reset ten minutes after everyone leaves.
 
-**Co-op uses separate saves.** Load a normal Zelda file before hosting/joining. On first use, the host's loaded progress seeds the co-op branch; guests receive that progress. Files are saved under `Game/CoopSaves/<host-key>/<quest-type>-<seed>/fileN.sav`. Your normal `Game/Save` files are preserved. The host's managed Minecraft `config/sohcraft-coop-key.txt` keeps a stable identifier so reopening the same session resumes its co-op branch. Each player stores a local copy; keep the same host and local Zelda file slot when resuming. The initial host sync can replace divergent guest co-op progress.
+In both modes Minecraft players, placed blocks, ordinary Minecraft items and Minecraft entities share the host's world as before. Steve players are drawn by Minecraft; their native Link copy is hidden. Players using **F8 Zelda/Link control** appear to the others as ShipwrightOnline's animated Link.
 
-**Restart SoH before returning to your solo save or loading a different Zelda file/quest.** After /leave or disconnect, SoH keeps saving to the isolated co-op branch for the rest of that process. Restarting restores normal Save-folder loading. Guests must use the same quest type (normal/MQ/randomizer) and, for randomizer, the identical seed/settings on both PCs. A mismatch blocks progress sharing and displays a message.
+**Co-op uses separate saves.** Load a normal Zelda file before hosting/joining. On first use your loaded progress seeds the co-op branch under `Game/CoopSaves/<host-key>/<quest-type>-<seed>/fileN.sav`; your normal `Game/Save` files are never written. **Restart SoH before returning to your solo save or loading a different Zelda file/quest.** Guests must use the same quest type (normal/MQ/randomizer) and, for randomizer, the identical seed/settings.
 
-Guests are moved to the host's initial native entrance/room/age when that entrance supports it. Zelda save-slot numbers no longer split the co-op build area; current age, scene and normal/MQ layout still do. Later native transitions run independently, so meet again in the matching area. Anchor deliberately keeps the Water Temple's water levels and Forest Temple elevator local. This is shared progression rather than a single synchronized enemy simulation. Every dungeon, randomizer entrance, boss, disconnect conflict and high-latency guest platform combination has not been played through.
+What was verified for 0.3.0: two real game clients on this build pass ocarina-coop's own two-player test scenarios (connection, party, Story Co-op items, story flags and time travel together), and a live host and guest, each with its own Minecraft, form a Story Co-op party through the Minecraft relay, switch to MMO and back, and the server saves and stops when the host's game closes. A session between two PCs over e4mc, every dungeon and boss, and randomizer seeds have not been played through yet.
 
-Guest joins and native scene changes now use a server-authorized Minecraft teleport. Steve stays held until the host acknowledges the destination, Minecraft receives its chunks, and the current native terrain is ready. This prevents the guest from walking a huge distance through unloaded Minecraft chunks during the join. Use matching 0.2.48 installations on both PCs. Native/Fabric protocol 37 components must be updated together.
+Guest joins and native scene changes use a server-authorized Minecraft teleport. Steve stays held until the host acknowledges the destination, Minecraft receives its chunks, and the current native terrain is ready.
 
 A failed connection returns you to your own world without repeatedly retrying a saved join address. Join URLs are checked before leaving your current world. Normal worlds, saves, settings, accounts and other mods are preserved by the managed installer. e4mc opens sharing only when you host or use Minecraft's Open to LAN; merely launching the game does not publish it. Guests do not generally need e4mc for its tunnel, but they do need SoHCraft and their own SoH for this integration.
 
@@ -232,7 +229,7 @@ Run `tools/configure-prism.ps1` once to create or update the managed Prism insta
 
 
 
-Close both games. Replace the custom SoHCraft installation's `soh.exe` and runtime DLLs with their files from `bin`, then run `tools/configure-prism.ps1` to install `sohcraft-0.2.48.jar` and enable automatic startup. The script preserves your instance's worlds and moves old SoHCraft mod JARs into a backup folder. Version 0.2.48 uses protocol 37; update both the native executable and Minecraft mod together. Your original SoH installation stays untouched.
+Close both games. Extract the new SoHCraft-Windows.zip over your existing SoHCraft folder (keep its `Game` folder) and double-click **Setup.cmd**. Setup recognizes the older SoHCraft `Game`, backs up every game file it replaces into `Game/update-backups/<date-time>`, installs the new executable, runtime DLLs, `soh.o2r`, extractor `assets` and `OOTServer`, selects OpenGL, and installs `sohcraft-0.3.0.jar` into the Prism instance (older SoHCraft JARs move to the instance's backup folder). Saves, co-op saves, your extracted `oot.o2r`, worlds and settings are kept. Version 0.3.0 uses protocol 38; update the native game and Minecraft mod together, and every co-op player needs 0.3.0. Your original SoH installation stays untouched.
 
 Version 0.2.4 adds **Space to vault** while Minecraft controls Steve. Crouch close to a ledge, face it and press Space (as of 0.2.18). The game uses Link's actual young/adult ledge classification and reach, and checks the path, full standing headroom and supported landing before starting. Steve rises, moves across the lip and settles on top, briefly using his scaled crouching pose. The Minecraft camera follows him in ordinary scenes; fixed OoT cameras retain their original view. Movement returns to Minecraft at the final position. Crouching is required to start a vault and retains the same native child/adult height reach. Link stays hidden throughout the vault, including its teleport handoff. Crouch keeps ordinary edge protection; Space performs a normal Minecraft jump when no eligible vault is found. This covers grounded ledge vaults; airborne ledge catching remains a separate feature.
 
@@ -332,7 +329,7 @@ Changes in 0.1.1 cover native block texture materials, animated sprite updates, 
 
 |---|---|
 
-| Ship of Harkinian | 9.2.3, commit `cb71e22a79bc5d1f688fa881795bbd93094895fc` |
+| Ship of Harkinian | ocarina-coop `6818a6568` (ShipwrightOnline 1.1 + Story Co-op, SoH 9.2.3 development base) with ShipwrightOnline `c4695837` |
 
 | Minecraft Java | 26.3 â€” same version as the referenced SkyCraft checkout |
 
@@ -350,7 +347,7 @@ Changes in 0.1.1 cover native block texture materials, animated sprite updates, 
 
 
 
-1. For a new installation, extract `SoHCraft-Windows.zip` and double-click `Setup.cmd`; follow `START-HERE.txt`. For command-line setup, run `tools/install.ps1 -SourceGame "C:\path\to\your\SoH 9.2.3"` to create a separate SoH installation. The default destination is `SoHCraft/Game`. It copies your extracted game assets/settings/saves and installs the custom executable. It refuses to overwrite an existing destination.
+1. For a new installation, extract `SoHCraft-Windows.zip` and double-click `Setup.cmd`; follow `START-HERE.txt`. For command-line setup, run `tools/install.ps1 -SourceGame "C:\path\to\your\SoH 9.2.3"` to create a separate SoH installation. The default destination is `SoHCraft/Game`. It copies your extracted `oot.o2r`, controller mappings, settings and saves, and installs this build's executable, `soh.o2r`, extractor assets and OOTServer. It refuses to overwrite an existing destination.
 
 2. Setup.cmd runs `tools/configure-prism.ps1` for you. With command-line installation, run it yourself. It creates the SoHCraft instance in Prism automatically. You can also manually import `SoHCraft-Prism.zip`; pass that instance folder name with `-InstanceId` when configuring automatic startup. For custom/portable setups, pass `-LauncherPath` and optionally `-DataDirectory`. Minecraft 26.3's Prism metadata selects Java 25.
 
@@ -500,9 +497,9 @@ To raise display FPS, set **SoH Settings â†’ Graphics â†’ Current FPS*
 
 - The separate lightweight export path for arrows, shadows, block cracks and block-selection outlines is not implemented yet. Dropped and thrown items use the captured model path instead.
 
-- Experimental e4mc Minecraft multiplayer is supported with per-player native state. Anchor shares Zelda progress through separate co-op saves; native enemy simulations remain local. See the multiplayer section and TESTING.md.
+- Experimental online co-op (ShipwrightOnline, Story Co-op or MMO) runs through the e4mc Minecraft connection with separate co-op saves. A session between two PCs, every dungeon/boss and randomizer seeds have not been played through yet. See the online co-op section and TESTING.md.
 
-- This compiled build requires OpenGL. Its DirectX backend crashed during startup in testing; the installer selects OpenGL in the copied configuration.
+- This compiled build only includes OpenGL; its DirectX 11 backend crashes with the LLVM-MinGW toolchain, so it is left out and any saved backend falls back to OpenGL.
 
 - Transparent triangles use native blending; complex transparency ordering remains approximate. Sprites larger than 32Ã—32 are resampled for the native texture budget. Resource packs, shaders, mirrored-world enhancements, and other game mods have not been validated.
 
@@ -536,29 +533,21 @@ For Fabric, use Java 25+ and run `fabric/gradlew.bat build`; the mod is generate
 
 
 
-Clone Shipwright at 9.2.3, initialize its submodules, and run:
-
-
+Clone ocarina-coop at the base commit, initialize its submodules, and apply the SoHCraft patch series from `patches/` (the ShipwrightOnline private-dungeons fix, LLVM-MinGW portability fixes, OOTServer's `--loopback`/`--stop-on-stdin-eof` options, and the SoHCraft adapter):
 
 ```powershell
-
-git clone --branch 9.2.3 --recurse-submodules https://github.com/HarbourMasters/Shipwright.git Shipwright
-
-python tools/apply.py Shipwright
-
+git clone https://github.com/cranebeaker/ocarina-coop.git SoHCraftOnline
+git -C SoHCraftOnline checkout -b sohcraft 6818a6568
+git -C SoHCraftOnline submodule update --init --recursive
+git -C SoHCraftOnline am (Get-ChildItem patches/*.patch | Sort-Object Name).FullName
+python tools/prepare_mingw.py SoHCraftOnline
 ```
 
+`tools/prepare_mingw.py` applies the remaining submodule portability fixes (libultraship, ZAPD, OTRExporter) for LLVM-MinGW, including leaving out the DirectX 11 backend. The included binary uses LLVM-MinGW 20260922, CMake 3.31.10, Ninja and prebuilt `x64-mingw-static` vcpkg dependencies. Configure with `SOHCRAFT_PREINSTALLED_VCPKG=ON`, `USE_AUTO_VCPKG=OFF`, the vcpkg toolchain, matching `VCPKG_TARGET_TRIPLET` / `VCPKG_HOST_TRIPLET`, and `BUILD_REMOTE_CONTROL=OFF`; build the `soh` and `GenerateSohOtr` targets. Build OOTServer from `server/` with the same compiler. The native adapter sources are also copied to `soh/soh/Enhancements/SoHCraft` for reading.
 
+ocarina-coop's two-client test harness runs against this build: `python tools/coop-test/run.py --build-dir <x64/Release> --server <OOTServer.exe> --work <scratch> --o2r <your oot.o2r>` (OpenGL by default).
 
-Then build using Shipwright's Windows build instructions and a C++ toolchain. `apply.py` checks the exact upstream commit and patches only the adapter's insertion points and native GUI input handling.
-
-
-
-The included binary uses LLVM-MinGW 20260922 and CMake 3.31.10, Ninja, and prebuilt `x64-mingw-static` vcpkg dependencies. `tools/prepare_mingw.py` records the small upstream portability fixes required by that toolchain. Configure with `SOHCRAFT_PREINSTALLED_VCPKG=ON`, `USE_AUTO_VCPKG=OFF`, the vcpkg toolchain, and matching `VCPKG_TARGET_TRIPLET` / `VCPKG_HOST_TRIPLET`. Use `BUILD_REMOTE_CONTROL=OFF`.
-
-
-
-Native transport tests are in `tests/native_tests.cpp`. Compile with C++20, include the adapter directory, compile `Link.cpp`, and link `advapi32`. They run without a ROM or Minecraft. Fabric's inherited triangle and ray collision tests run during its build.
+Native transport tests are in `tests/native_tests.cpp` and the co-op bridge layout tests in `tests/native_coop_tests.cpp`. Compile with C++20, include the adapter directory, compile `Link.cpp`, and link `advapi32`. They run without a ROM or Minecraft. Fabric's inherited triangle and ray collision tests run during its build.
 
 
 
@@ -568,7 +557,11 @@ Native transport tests are in `tests/native_tests.cpp`. Compile with C++20, incl
 
 - [SkyCraft by chasmlol](https://github.com/chasmlol/SkyCraft): the Fabric implementation and native transport/protocol derive from its MIT-licensed source. Its original copyright notice is retained in `LICENSE-SkyCraft.txt` and `fabric/LICENSE`.
 
-- [Shipwright / Harbour Masters](https://github.com/HarbourMasters/Shipwright/tree/9.2.3): the native game and hooks. Component notices are in `licenses/`.
+- [Shipwright / Harbour Masters](https://github.com/HarbourMasters/Shipwright): the native game and hooks. Component notices are in `licenses/`.
+
+- [ShipwrightOnline by lukegrahamSydney](https://github.com/lukegrahamSydney/ShipwrightOnline): the online netcode, OOTServer, actor/enemy/boss synchronization and parties.
+
+- [ocarina-coop by cranebeaker](https://github.com/cranebeaker/ocarina-coop): Story Co-op (shared progress, team save, cutscenes and time travel together). Neither project published a license file at the time of this release; see `licenses/ShipwrightOnline-ocarina-coop.txt` and check with their authors before redistributing.
 
 - [Fabric API](https://github.com/FabricMC/fabric): distributed with its original bundled license.
 
