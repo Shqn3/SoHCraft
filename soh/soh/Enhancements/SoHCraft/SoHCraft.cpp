@@ -858,7 +858,10 @@ void Frame() {
             window->SetMouseCapture(!mcScreen);
             if(!mcScreen) {
                 auto delta=window->GetMouseDelta();
-                yaw+=delta.x*0.12f; pitch=std::clamp(pitch+delta.y*0.12f,-89.9f,89.9f);
+                // Minecraft's own mouse curve and sensitivity option (MouseHandler.turnPlayer, Entity.turn).
+                float s=std::isfinite(mc.sensitivity)?std::clamp(mc.sensitivity,0.0f,1.0f):0.5f;
+                float f=s*0.6f+0.2f,degrees=f*f*f*8.0f*0.15f;
+                yaw+=delta.x*degrees; pitch=std::clamp(pitch+delta.y*degrees,-89.9f,89.9f);
                 yaw=std::remainder(yaw,360.0f);
             }
         }
@@ -1641,7 +1644,7 @@ void Register() {
     gi->RegisterGameHook<GameInteractor::OnPlayDestroy>([](){hookRecovery.Reset();hookRecoveryPlayer=nullptr;hookClickPending=false;itemNeedsActivation=false;itemActionActive=false;climbingMirror.Release(nullptr);ResetVault();world=~0u;driving=false;nativePlayer=false;Release();renderer.Clear();skyMatrices.Clear();blockCollision.Clear(gPlayState);minecraftOverlay.Reset();});
     gi->RegisterGameHook<GameInteractor::OnActorDestroy>([](void* actor){actorIds.erase(static_cast<Actor*>(actor));});
     Ship::Context::GetRawInstance()->GetWindow()->GetGui()->AddGuiWindow(std::make_shared<Overlay>());
-    SPDLOG_INFO("SoHCraft 0.3.1 Minecraft bridge with ShipwrightOnline co-op ready");
+    SPDLOG_INFO("SoHCraft 0.3.2 Minecraft bridge with ShipwrightOnline co-op ready");
 }
 static RegisterShipInitFunc init(Register);
 }

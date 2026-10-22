@@ -5,6 +5,7 @@ namespace sohcraft {
 class Link;
 // Drives the ShipwrightOnline session that Minecraft's /sohcraft host and /join select.
 void TickCoopSession(Link& link);
+// True while a co-op session is active (shared Minecraft world mapping; saves stay in Game/Save).
 bool InCoopSave();
 // Returns by value; SaveManager can call this from its background save thread.
 std::filesystem::path SaveDirectory();

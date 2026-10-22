@@ -3,14 +3,15 @@
 #include "soh/OTRGlobals.h"
 #include <ship/Context.h>
 #include "soh/Enhancements/randomizer/SeedContext.h"
+#include <atomic>
 #include <mutex>
 namespace sohcraft {
-namespace {std::mutex savePathMutex;std::filesystem::path coopSavePath;}
+namespace {std::atomic<bool> coopActive{false};}
+// Co-op plays the normal save slots (Game/Save); 0.3.1 and earlier copied them into Game/CoopSaves.
 std::filesystem::path SaveDirectory() {
-    std::lock_guard lock(savePathMutex);
-    return coopSavePath.empty()?std::filesystem::path(Ship::Context::GetPathRelativeToAppDirectory("Save")):coopSavePath;
+    return std::filesystem::path(Ship::Context::GetPathRelativeToAppDirectory("Save"));
 }
-bool InCoopSave(){std::lock_guard lock(savePathMutex);return !coopSavePath.empty();}
+bool InCoopSave(){return coopActive;}
 }
 extern "C" int SoHCraft_InCoopSave(void){return sohcraft::InCoopSave();}
 #ifdef _WIN32
@@ -151,34 +152,13 @@ void StopSession(){
     _putenv_s("OOT_SERVER","");
     hostServer.Stop();
     SaveCoop();
+    coopActive=false;
     active={};invited.clear();state=proto::kCoopIdle;
-    // SaveDirectory deliberately stays isolated until SoH restarts. Returning to
-    // a solo Minecraft world must never write the co-op context to a solo file.
 }
-// Each co-op branch keeps its own copies of the save slots, so solo files are never written.
-void UseCoopSaves(const std::string& key){
+// Co-op plays the loaded save slot; Story Co-op progress is written into it like solo progress.
+void UseCoopSaves(){
     SaveManager::Instance->ThreadPoolWait();
-    auto seed=IS_RANDO?Rando::Context::GetInstance()->GetSeed():0;
-    auto branch=std::to_string(int(gSaveContext.ship.quest.id))+"-"+std::to_string(seed);
-    auto folder=launch::GameDirectory()/"CoopSaves"/key/branch;
-    auto slot=gSaveContext.fileNum;
-    bool existing=std::filesystem::exists(folder/("file"+std::to_string(slot+1)+".sav"));
-    std::filesystem::create_directories(folder);
-    for(const char* name:{"file1.sav","file2.sav","file3.sav","global.sav"}){
-        auto original=launch::GameDirectory()/"Save"/name,copy=folder/name;
-        if(std::string(name)=="file"+std::to_string(slot+1)+".sav")continue;
-        if(std::filesystem::exists(original)&&!std::filesystem::exists(copy))std::filesystem::copy_file(original,copy);
-    }
-    bool changed;
-    {std::lock_guard lock(savePathMutex);changed=coopSavePath!=folder;coopSavePath=folder;}
-    // Existing files are loaded through the original save loader; new branches
-    // start with the currently loaded local save, entirely inside CoopSaves.
-    if(changed&&existing){SaveManager::Instance->LoadFile(slot);gSaveContext.fileNum=slot;
-        if(gPlayState->sceneNum>=0&&gPlayState->sceneNum<124){auto& flags=gSaveContext.sceneFlags[gPlayState->sceneNum];
-            gPlayState->actorCtx.flags.chest=flags.chest;gPlayState->actorCtx.flags.swch=flags.swch;
-            gPlayState->actorCtx.flags.clear=flags.clear;gPlayState->actorCtx.flags.collect=flags.collect;}
-        gPlayState->nextEntranceIndex=gSaveContext.entranceIndex;gPlayState->transitionTrigger=TRANS_TRIGGER_START;
-        gPlayState->transitionType=TRANS_TYPE_INSTANT;}
+    coopActive=true;
     SaveCoop();
 }
 // The team save on the host's server is keyed by the admin nickname and this code (max 32 characters).
@@ -188,7 +168,7 @@ std::string StoryCode(const std::string& key){
 }
 void BeginSession(const proto::CoopControl& control,const std::string& key){
     StopSession();
-    UseCoopSaves(key);
+    UseCoopSaves();
     if(!nickname.empty())CVarSetString("gZeldaOnline.Nickname",nickname.c_str());
     std::uint32_t port=control.port;
     if(control.role==proto::kCoopHost){hostServer.Start();port=hostServer.Port();}
@@ -197,7 +177,6 @@ void BeginSession(const proto::CoopControl& control,const std::string& key){
     active={key,control.role,control.port,control.epoch,control.mode};
     invited.clear();lastPartyRequest=lastSettingsRequest=0;state=proto::kCoopConnecting;
     Online::C()->Connect();
-    Notification::Emit({.message="Online co-op uses a separate save. Restart SoH to return to solo saves."});
 }
 void DriveParty(){
     if(!Online::Connected()){state=proto::kCoopConnecting;return;}

@@ -113,14 +113,16 @@ public final class OnlineClient {
         }
         if(status.state()!=lastState){lastState=status.state();
             say(switch(status.state()){
-                case Proto.COOP_IN_PARTY->"Online co-op ready: "+OnlineProtocol.describe(mode)+". Zelda saves use Game/CoopSaves; restart SoH to return to solo saves.";
+                case Proto.COOP_IN_PARTY->"Online co-op ready: "+OnlineProtocol.describe(mode)+". Progress is saved to your normal Zelda save.";
                 case Proto.COOP_CONNECTING->role==Proto.COOP_HOST?"Online co-op: starting the server and party...":"Online co-op: joining the host's party...";
-                case Proto.COOP_FAILED->"Online co-op could not start. Check the SoH log; your solo saves are preserved.";
+                case Proto.COOP_FAILED->"Online co-op could not start. Check the SoH log.";
                 default->"Online co-op: load a Zelda save to start.";
             });
         }
         var sky=SkyClient.sky();
-        boolean steve=!sky.nativePlayer();int world=sky.worldId;
+        // Climbing, the ocarina and cutscenes still show Steve (Minecraft follows Link there, as on this screen);
+        // only F8 Link control shows this player to the others as ShipwrightOnline's Link.
+        boolean steve=(sky.flags&Proto.SKY_LINK_CONTROL)==0;int world=sky.worldId;
         if(++viewTicks>=20||steve!=lastSteve||world!=lastWorld){
             viewTicks=0;lastSteve=steve;lastWorld=world;
             if(ClientPlayNetworking.canSend(OnlineRelay.View.TYPE))ClientPlayNetworking.send(new OnlineRelay.View(steve,world));

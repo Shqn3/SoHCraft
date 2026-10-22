@@ -1,3 +1,17 @@
+# Verification of 0.3.2 — co-op fixes from play
+
+- **Steve during native actions.** Each Minecraft client now reports "Link" to the others only under F8 Link control (`SKY_LINK_CONTROL`). Before, every native sequence (climbing, ocarina, cutscenes) switched the player to ShipwrightOnline's Link for everyone else, although their own screen kept Steve.
+- **Shadow and name tag.** A hidden Steve puppet skipped limb drawing, so its feet shadow stayed where Link was last drawn. Its `feetPos` now follow the puppet (1/8 block either side). The online name tag is removed while a player is drawn as Steve and comes back in Link mode.
+- **Sun's Song where time stands still.** Server time updates carry flags (1 take now, 2 jump) and the scene of a jump. Players in that same frozen scene fade and reload at the new time, as the song does there. New two-client stage **suns_song_market_both**: both players end in the night Market.
+- **Mouse sensitivity.** Native mouse look uses Minecraft's `sensitivity` option (already in `McState`) with Minecraft's curve: `(s·0.6+0.2)³·8·0.15` degrees per count. It was a fixed 0.12.
+- **Saves.** Co-op no longer redirects to `Game/CoopSaves`; the loaded slot in `Game/Save` is played and saved. The "in co-op" state that shares the Minecraft world mapping remains and ends when the session stops. Existing `Game/CoopSaves` folders are left alone.
+- **Blue warp crash.**
+  - What crashed: the user's log shows `func_800304DC` (Actor_InitContext) dereferencing a missing player after the Forest Temple blue warp, which story-skip sends to `ENTR_KOKIRI_FOREST_12`.
+  - Not reproduced: the redirect replayed solo, online, with the shared time known, and with two players in the boss room (scenario **blue_warp_forest 11/11**) always arrives in Kokiri Forest.
+  - Guard: if Link is still missing after the spawn entry, the game logs scene, entrance, layer, spawn, entry and object state (`SoHCraft: Link did not spawn`) and spawns him directly.
+- **Not changed:** the Forest Temple elevator. ShipwrightOnline has a controller for it, but its author disabled it in 1.1. The vanilla elevator moves according to the local player's room (2 or 17) and riding state, so one player's game can't simply lead it for everyone.
+- Two-client scenarios on this build: **time_vanilla 31/31, blue_warp_forest 11/11, time_field 65/65, coop_features 28/28, smoke 32/32, flags 30/30, items 36/36, single player 7/7, time travel 55/55**. Fabric build and tests pass.
+
 # Verification of 0.3.1 — vanilla time of day in online co-op, pause menu above Minecraft
 
 - **Time of day.** ShipwrightOnline ran one server clock that moved everywhere except Lon Lon Ranch, and it blocked the game's own clock. As a result, time passed in the Market, houses and dungeons, and Sun's Song couldn't speed it up. Now each game runs the vanilla clock and reports it about once a second while time flows where the player is. The server (`CLIENT_PACKET_WORLD_TIME`) shares whichever clock is furthest ahead (within half a day), answers players who fall behind with the shared time, and applies Sun's Song and other time changes (`nextDayTime`) to everyone. A player where time stands still keeps their own time. When they enter a scene where time runs, the shared time is applied before its day/night layer is chosen; the scene and spawn-room time settings decide this. The server's `daySpeed`/`nightSpeed` are ignored, and a fresh server takes the first player's time. The online version is now `SOHC000301`, and a 0.3.0 Minecraft guest is told to update.

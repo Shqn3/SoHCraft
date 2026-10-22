@@ -1,5 +1,15 @@
-# SoHCraft 0.3.1 - experimental Windows integration
+# SoHCraft 0.3.2 - experimental Windows integration
 
+
+Version 0.3.2 fixes bugs found playing online co-op:
+- Other players stay Steve while they climb, play the ocarina or watch a cutscene. Only F8 Link control shows a player as Link to the others.
+- A Steve player's shadow follows them, and their online name tag is gone (Link-mode players keep theirs above Link's head).
+- Sun's Song played where time stands still (the Market, for example) also switches day and night for other players in the same place.
+- Minecraft's mouse sensitivity slider now applies.
+- Co-op plays your normal save files in `Game/Save`; nothing goes to `Game/CoopSaves` any more.
+- If Link fails to spawn when an area loads, the game spawns him and logs why instead of crashing. This happened once after the Forest Temple blue warp and couldn't be reproduced.
+
+Every player needs 0.3.2.
 
 Version 0.3.1 fixes two bugs. Zelda's pause menu is no longer covered by Steve's held item and the Minecraft hotbar. In online co-op the time of day now follows vanilla rules again: it stands still in the Market, houses and dungeons and runs in the field. Sun's Song works and changes the time for every player. Each player's game runs the normal Zelda clock and the host's server shares it (see "Time of day" below). Native, server and Fabric must update together, and every player needs 0.3.1; a 0.3.0 player is told to update when joining.
 
@@ -109,11 +119,11 @@ Send **SoHCraft-Windows.zip**, then have your friend extract the entire ZIP and 
 
 “Prism not found” means the configured executable is unavailable on that PC. Prism is installed separately. A copied installed `Game/sohcraft-launch.json` can contain paths from the sender's PC. Rerunning Setup.cmd on a matching Game installation repairs those paths without recopying saves. Portable Prism is detected from its executable/data markers; custom locations can be entered. [Folders > Launcher Root](https://prismlauncher.org/wiki/getting-started/data-location/) in Prism opens the correct data directory. [Automatic Java detection/download](https://prismlauncher.org/wiki/getting-started/installing-java/) can be enabled in Prism's Settings > Java.
 
-Share the distributable ZIP rather than your installed Game folder or Prism data. Personal game assets, saves, worlds, Minecraft files and account credentials are excluded. Native/Fabric 0.3.1 use protocol 38; update both together.
+Share the distributable ZIP rather than your installed Game folder or Prism data. Personal game assets, saves, worlds, Minecraft files and account credentials are excluded. Native/Fabric 0.3.2 use protocol 38; update both together.
 
 ## Online co-op: Story Co-op or MMO
 
-Every player runs **SoHCraft 0.3.1, Minecraft Java 26.3/Fabric, and their own Zelda assets** (Setup.cmd copies `oot.o2r` from their own SoH 9.2.3). The managed Prism package includes the supplied, verified **e4mc 6.2.3+modern** JAR. The host uses Prism's already selected, authenticated Minecraft account.
+Every player runs **SoHCraft 0.3.2, Minecraft Java 26.3/Fabric, and their own Zelda assets** (Setup.cmd copies `oot.o2r` from their own SoH 9.2.3). The managed Prism package includes the supplied, verified **e4mc 6.2.3+modern** JAR. The host uses Prism's already selected, authenticated Minecraft account.
 
 1. Load a normal Zelda file and start your SoHCraft game as usual. Press **T** in Minecraft mode and enter **/sohcraft host** (Story Co-op) or **/sohcraft host mmo**. Minecraft opens the mirror world to LAN with authentication enabled; e4mc posts a domain in chat.
 2. Give your friend that domain. In their running SoHCraft game they press **T** and enter **/join domain.e4mc.link** (or **/sohcraft join <address>**).
@@ -126,11 +136,11 @@ Every player runs **SoHCraft 0.3.1, Minecraft Java 26.3/Fabric, and their own Ze
 
 **MMO** keeps everyone's own save and progress. The world is still live and shared: enemies, bosses, chests opened by your party, small keys and the time of day. Dungeons reset ten minutes after everyone leaves.
 
-**Time of day** (both modes). Every player's game keeps the vanilla clock. Time stands still in the Market, houses, shops and dungeons; it runs in the field, twice as fast at night, and pauses in menus, text and cutscenes. The host's server shares the clock of whichever player is furthest ahead, so someone waiting in a shop or a menu doesn't hold back the others. A player in a place where time stands still keeps their own time there and picks up the shared time when they leave. Playing **Sun's Song** speeds up time in the field, or switches day and night in places where time stands still, and the new time applies to everyone. In areas where time runs and the people change between day and night (Kakariko, for example), ShipwrightOnline reloads the area when day turns to night (or back) so everyone sees the same people and enemies.
+**Time of day** (both modes). Every player's game keeps the vanilla clock. Time stands still in the Market, houses, shops and dungeons; it runs in the field, twice as fast at night, and pauses in menus, text and cutscenes. The host's server shares the clock of whichever player is furthest ahead, so someone waiting in a shop or a menu doesn't hold back the others. A player in a place where time stands still keeps their own time there and picks up the shared time when they leave. Playing **Sun's Song** speeds up time in the field, or switches day and night in places where time stands still. The new time applies to everyone; players in that same frozen place also see day and night switch, the way the song does there. In areas where time runs and the people change between day and night (Kakariko, for example), ShipwrightOnline reloads the area when day turns to night (or back) so everyone sees the same people and enemies.
 
-In both modes Minecraft players, placed blocks, ordinary Minecraft items and Minecraft entities share the host's world as before. Steve players are drawn by Minecraft; their native Link copy is hidden. Players using **F8 Zelda/Link control** appear to the others as ShipwrightOnline's animated Link.
+In both modes Minecraft players, placed blocks, ordinary Minecraft items and Minecraft entities share the host's world as before. Steve players are drawn by Minecraft, also while they climb, play the ocarina or watch a cutscene; their native Link copy and its online name tag are hidden. Players using **F8 Zelda/Link control** appear to the others as ShipwrightOnline's animated Link with their name above them.
 
-**Co-op uses separate saves.** Load a normal Zelda file before hosting/joining. On first use your loaded progress seeds the co-op branch under `Game/CoopSaves/<host-key>/<quest-type>-<seed>/fileN.sav`; your normal `Game/Save` files are never written. **Restart SoH before returning to your solo save or loading a different Zelda file/quest.** Guests must use the same quest type (normal/MQ/randomizer) and, for randomizer, the identical seed/settings.
+**Co-op plays your normal save.** Load a Zelda file before hosting or joining. Co-op progress, including shared Story Co-op progress, is saved into that file in `Game/Save` just like solo play. Versions 0.3.0 and 0.3.1 kept co-op copies in `Game/CoopSaves`; that folder is left untouched. Guests must use the same quest type (normal/MQ/randomizer) and, for randomizer, the identical seed/settings.
 
 What was verified for 0.3.1: a new two-client scenario checks frozen Market time, picking up the shared time on the way out, and Sun's Song from the field and from the Market. All of ocarina-coop's scenarios still pass on this build (see TESTING.md).
 

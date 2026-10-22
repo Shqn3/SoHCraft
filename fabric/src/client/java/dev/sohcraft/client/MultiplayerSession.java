@@ -47,7 +47,7 @@ public final class MultiplayerSession {
         server.setUsesAuthentication(true);
         boolean ok=server.publishServer(MinecraftServer.MultiplayerScope.LAN,false,net.minecraft.util.HttpUtil.getAvailablePort());
         if(ok)OnlineClient.host(mode);
-        say(ok?"World shared for online co-op ("+OnlineProtocol.describe(mode)+"); e4mc will show the address. Friends need SoHCraft 0.3.1 and their own SoH.":"Minecraft could not open the LAN server.");
+        say(ok?"World shared for online co-op ("+OnlineProtocol.describe(mode)+"); e4mc will show the address. Friends need SoHCraft 0.3.2 and their own SoH.":"Minecraft could not open the LAN server.");
     }
     private static void tunnelCommand(String action){
         var mc=Minecraft.getInstance();var server=mc.getSingleplayerServer();
@@ -78,7 +78,7 @@ public final class MultiplayerSession {
     }
     public static void status(){
         var mc=Minecraft.getInstance();var server=mc.getSingleplayerServer();
-        if(server==null){say("Joined "+MirrorWorld.friendAddress(mc)+". Online co-op: "+(OnlineClient.role()==0?"waiting for the host.":OnlineProtocol.describe(OnlineClient.mode())+"; enemies and bosses are shared, Zelda saves use Game/CoopSaves."));return;}
+        if(server==null){say("Joined "+MirrorWorld.friendAddress(mc)+". Online co-op: "+(OnlineClient.role()==0?"waiting for the host.":OnlineProtocol.describe(OnlineClient.mode())+"; enemies and bosses are shared."));return;}
         if(!server.isPublished()){say("Solo. Type /sohcraft host to share using e4mc.");return;}
         say("LAN shared; "+server.getPlayerList().getPlayerCount()+" player(s). "+(OnlineClient.role()==Proto.COOP_HOST?"Online co-op: "+OnlineProtocol.describe(OnlineClient.mode())+". ":"")+(domain==null?"Waiting for an e4mc address; check its chat messages.":"Friends can /join "+domain));
         if(domain!=null)mc.gui.hud.getChat().addClientSystemMessage(Component.literal("Copy address: "+domain)
