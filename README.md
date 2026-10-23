@@ -592,7 +592,7 @@ Native transport tests are in `tests/native_tests.cpp` and the co-op bridge layo
 
 - [ShipwrightOnline by lukegrahamSydney](https://github.com/lukegrahamSydney/ShipwrightOnline): the online netcode, OOTServer, actor/enemy/boss synchronization and parties.
 
-- [ocarina-coop by cranebeaker](https://github.com/cranebeaker/ocarina-coop): Story Co-op (shared progress, team save, cutscenes and time travel together). Neither project published a license file at the time of this release; see `licenses/ShipwrightOnline-ocarina-coop.txt` and check with their authors before redistributing.
+- [ocarina-coop by cranebeaker](https://github.com/cranebeaker/ocarina-coop): Story Co-op (shared progress, team save, cutscenes and time travel together). Neither project published a license file at the time of this release; see `licenses/ShipwrightOnline-ocarina-coop.txt`
 
 - [Fabric API](https://github.com/FabricMC/fabric): distributed with its original bundled license.
 
