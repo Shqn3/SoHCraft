@@ -1,5 +1,7 @@
-# SoHCraft 0.3.2 - experimental Windows integration
+# SoHCraft 0.3.3 - experimental Windows integration
 
+
+Version 0.3.3 shares the Forest Temple elevator in online co-op: every player sees it at the same height, and anyone can ride it or call it to their floor. Each game still runs the elevator itself and tells the others when it starts moving, so a player is never left unable to use it. Every player needs 0.3.3.
 
 Version 0.3.2 fixes bugs found playing online co-op:
 - Other players stay Steve while they climb, play the ocarina or watch a cutscene. Only F8 Link control shows a player as Link to the others.
@@ -119,11 +121,11 @@ Send **SoHCraft-Windows.zip**, then have your friend extract the entire ZIP and 
 
 “Prism not found” means the configured executable is unavailable on that PC. Prism is installed separately. A copied installed `Game/sohcraft-launch.json` can contain paths from the sender's PC. Rerunning Setup.cmd on a matching Game installation repairs those paths without recopying saves. Portable Prism is detected from its executable/data markers; custom locations can be entered. [Folders > Launcher Root](https://prismlauncher.org/wiki/getting-started/data-location/) in Prism opens the correct data directory. [Automatic Java detection/download](https://prismlauncher.org/wiki/getting-started/installing-java/) can be enabled in Prism's Settings > Java.
 
-Share the distributable ZIP rather than your installed Game folder or Prism data. Personal game assets, saves, worlds, Minecraft files and account credentials are excluded. Native/Fabric 0.3.2 use protocol 38; update both together.
+Share the distributable ZIP rather than your installed Game folder or Prism data. Personal game assets, saves, worlds, Minecraft files and account credentials are excluded. Native/Fabric 0.3.3 use protocol 38; update both together.
 
 ## Online co-op: Story Co-op or MMO
 
-Every player runs **SoHCraft 0.3.2, Minecraft Java 26.3/Fabric, and their own Zelda assets** (Setup.cmd copies `oot.o2r` from their own SoH 9.2.3). The managed Prism package includes the supplied, verified **e4mc 6.2.3+modern** JAR. The host uses Prism's already selected, authenticated Minecraft account.
+Every player runs **SoHCraft 0.3.3, Minecraft Java 26.3/Fabric, and their own Zelda assets** (Setup.cmd copies `oot.o2r` from their own SoH 9.2.3). The managed Prism package includes the supplied, verified **e4mc 6.2.3+modern** JAR. The host uses Prism's already selected, authenticated Minecraft account.
 
 1. Load a normal Zelda file and start your SoHCraft game as usual. Press **T** in Minecraft mode and enter **/sohcraft host** (Story Co-op) or **/sohcraft host mmo**. Minecraft opens the mirror world to LAN with authentication enabled; e4mc posts a domain in chat.
 2. Give your friend that domain. In their running SoHCraft game they press **T** and enter **/join domain.e4mc.link** (or **/sohcraft join <address>**).

@@ -1,3 +1,10 @@
+# Verification of 0.3.3 — shared Forest Temple elevator
+
+- The vanilla elevator decides each move from the local player (stepping on it, room 2 or 17, the switch). As ShipwrightOnline's leader/puppet actor, a player on the puppet side could never ride it, which is why upstream disabled its controller. Now every game runs its own elevator and sends the moves it starts as the `mori_elev` scene trigger, and the others start the same move from the same height.
+- Moves are ordered by a sequence number (ties go to the lower player id). A game that loads the elevator later asks for its state. A vanilla "call to my floor" waits while another player is at the elevator, so it does not bounce between two players on different floors.
+- New two-client scenario **forest_elevator 28/28**: ride down, call it back, the other player rides it, and a late join sees the current height. **smoke, flags, items, time_vanilla and time travel** still pass on that build. After the 0.3.3 version bump, forest_elevator and smoke were rerun on the release build.
+- Online version `SOHC000303`; a 0.3.2 Minecraft guest is told to update.
+
 # Verification of 0.3.2 — co-op fixes from play
 
 - **Steve during native actions.** Each Minecraft client now reports "Link" to the others only under F8 Link control (`SKY_LINK_CONTROL`). Before, every native sequence (climbing, ocarina, cutscenes) switched the player to ShipwrightOnline's Link for everyone else, although their own screen kept Steve.

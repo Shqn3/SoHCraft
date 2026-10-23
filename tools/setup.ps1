@@ -19,7 +19,7 @@ function Read-SetupPath {
     return [Environment]::ExpandEnvironmentVariables($answer.Trim().Trim('"'))
 }
 
-Write-Host 'SoHCraft 0.3.2 - Windows setup'
+Write-Host 'SoHCraft 0.3.3 - Windows setup'
 Write-Host 'Close both games before setup. Open Prism once and sign in with your own Minecraft account.'
 Write-Host 'Prism download: https://prismlauncher.org/download/windows/'
 foreach ($relative in @('bin/soh.exe', 'SoHCraft-Prism.zip', 'tools/install.ps1', 'tools/configure-prism.ps1')) {

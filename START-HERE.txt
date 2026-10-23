@@ -1,4 +1,4 @@
-SoHCraft 0.3.2 - Windows friend setup
+SoHCraft 0.3.3 - Windows friend setup
 ====================================
 
 Send SoHCraft-Windows.zip. The native game, its soh.o2r, the OOTServer co-op
@@ -62,7 +62,7 @@ stay in place.
 
 Multiplayer
 -----------
-Every player must finish setup, use SoHCraft 0.3.2, and run their own SoH game.
+Every player must finish setup, use SoHCraft 0.3.3, and run their own SoH game.
 Load a normal Zelda save first. In Minecraft chat (T) the host enters one of:
   /sohcraft host        Story Co-op: one shared playthrough. Items, songs,
                         story flags and dungeon progress are shared, story
