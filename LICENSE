@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 SoHCraft contributors
+Copyright (c) 2026 Shqn3 and SoHCraft contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -20,5 +20,26 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+-------------------------------------------------------------------------------
+What this license covers
+
+This license applies only to SoHCraft's own work: the Minecraft mod (fabric/),
+the SoHCraft bridge in soh/soh/Enhancements/SoHCraft/, the setup and build
+scripts (tools/, Setup.cmd, Play.cmd), the tests (tests/) and the
+documentation, together with the SoHCraft additions in patches/.
+
+It does not cover, and grants no rights to, anything owned by others:
+
+- Ship of Harkinian (HarbourMasters), ShipwrightOnline (Luke Graham) and
+  ocarina-coop (cranebeaker). The patches in patches/ apply to their source
+  and quote parts of it. Patch 0001 is Luke Graham's own commit.
+  ShipwrightOnline and ocarina-coop publish no license; see
+  licenses/ShipwrightOnline-ocarina-coop.txt.
+- The Legend of Zelda: Ocarina of Time and its assets, which belong to
+  Nintendo. None are included; every player extracts them from their own ROM.
+- Minecraft, which belongs to Mojang Studios / Microsoft.
+- The third-party libraries and Minecraft mods in dependencies/ and in the
+  release packages, which keep the licenses in licenses/.
+
 SkyCraft-derived files also retain the original license and copyright notice
-in LICENSE-SkyCraft.txt. Third-party components retain their respective licenses.
+in LICENSE-SkyCraft.txt.

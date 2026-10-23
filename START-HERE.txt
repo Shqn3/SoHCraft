@@ -1,6 +1,10 @@
 SoHCraft 0.3.5 - Windows friend setup
 ====================================
 
+Unofficial fan project, not affiliated with Nintendo, Mojang/Microsoft or
+HarbourMasters. No Nintendo game files are included: you need your own legally
+obtained Ocarina of Time ROM and your own Minecraft Java account.
+
 Send SoHCraft-Windows.zip. The native game, its soh.o2r, the OOTServer co-op
 server, Fabric mod, Fabric API, e4mc, Mod Menu, Placeholder API, runtime DLLs
 and setup scripts are included. Each player uses their own Prism Launcher,

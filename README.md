@@ -1,5 +1,14 @@
 # SoHCraft 0.3.5 - experimental Windows integration
 
+> **Disclaimer.** SoHCraft is an unofficial fan project. It is not affiliated with, endorsed by or sponsored by Nintendo, Mojang Studios, Microsoft or HarbourMasters.
+>
+> *The Legend of Zelda: Ocarina of Time* is © Nintendo. *Minecraft* is © Mojang Studios / Microsoft. Ship of Harkinian belongs to HarbourMasters, ShipwrightOnline to Luke Graham and ocarina-coop to cranebeaker.
+>
+> **No Nintendo game files are included.** Each player needs their own legally obtained copy of Ocarina of Time: Ship of Harkinian extracts `oot.o2r` from your own ROM, and SoHCraft's setup copies it from your own SoH installation. Each player also needs their own Minecraft Java account.
+>
+> SoHCraft's own code is under the MIT license (see [LICENSE](LICENSE)); everything else keeps its own terms.
+>
+> Use at your own risk. Back up your saves and worlds.
 
 Version 0.3.5 adds footstep sounds for Steve on Zelda terrain. He uses Link's own stepping sounds for the ground under him (grass, dirt, stone, wood, sand, shallow water, and iron boots), one per Minecraft stride: quieter when sneaking, louder when sprinting. On blocks placed in Minecraft, Minecraft's own step sounds play instead. Only the game changed; players on 0.3.3 and 0.3.4 can still play online together.
 
