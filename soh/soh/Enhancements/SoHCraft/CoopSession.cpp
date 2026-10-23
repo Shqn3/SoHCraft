@@ -25,6 +25,7 @@ extern "C" int SoHCraft_InCoopSave(void){return sohcraft::InCoopSave();}
 #include "soh/Enhancements/game-interactor/GameInteractor.h"
 #include "soh/Notification/Notification.h"
 #include <winsock2.h>
+#include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <map>
@@ -161,10 +162,14 @@ void UseCoopSaves(){
     coopActive=true;
     SaveCoop();
 }
-// The team save on the host's server is keyed by the admin nickname and this code (max 32 characters).
+// The team save on the host's server is keyed by the admin nickname and this code (max 32 characters):
+// the host's key plus the creation time of the Zelda file the host loaded. A new or recreated file starts
+// a new team; loading the same file again continues its team (0.3.3 and earlier used the key alone).
 std::string StoryCode(const std::string& key){
-    std::string code;for(char c:key)if(c!='-'&&code.size()<32)code+=c;
-    return code;
+    std::string code;for(char c:key)if(c!='-'&&code.size()<16)code+=c;
+    char created[17];
+    std::snprintf(created,sizeof(created),"%016llx",(unsigned long long)gSaveContext.ship.stats.fileCreatedAt);
+    return code+created;
 }
 void BeginSession(const proto::CoopControl& control,const std::string& key){
     StopSession();

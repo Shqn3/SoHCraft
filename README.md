@@ -1,5 +1,7 @@
-# SoHCraft 0.3.3 - experimental Windows integration
+# SoHCraft 0.3.4 - experimental Windows integration
 
+
+Version 0.3.4 ties the Story Co-op team save to the Zelda file the host loads. Before, the team save was named after the host's co-op key alone, so a brand-new file hosted on the same PC got the old team's items and progress merged back in. Now a new (or deleted and recreated) file starts a fresh team, and loading the same file again continues its team. Only the host's game changed; players on 0.3.3 can still join.
 
 Version 0.3.3 shares the Forest Temple elevator in online co-op: every player sees it at the same height, and anyone can ride it or call it to their floor. Each game still runs the elevator itself and tells the others when it starts moving, so a player is never left unable to use it. Every player needs 0.3.3.
 
@@ -121,11 +123,11 @@ Send **SoHCraft-Windows.zip**, then have your friend extract the entire ZIP and 
 
 “Prism not found” means the configured executable is unavailable on that PC. Prism is installed separately. A copied installed `Game/sohcraft-launch.json` can contain paths from the sender's PC. Rerunning Setup.cmd on a matching Game installation repairs those paths without recopying saves. Portable Prism is detected from its executable/data markers; custom locations can be entered. [Folders > Launcher Root](https://prismlauncher.org/wiki/getting-started/data-location/) in Prism opens the correct data directory. [Automatic Java detection/download](https://prismlauncher.org/wiki/getting-started/installing-java/) can be enabled in Prism's Settings > Java.
 
-Share the distributable ZIP rather than your installed Game folder or Prism data. Personal game assets, saves, worlds, Minecraft files and account credentials are excluded. Native/Fabric 0.3.3 use protocol 38; update both together.
+Share the distributable ZIP rather than your installed Game folder or Prism data. Personal game assets, saves, worlds, Minecraft files and account credentials are excluded. Native/Fabric 0.3.4 use protocol 38; update both together.
 
 ## Online co-op: Story Co-op or MMO
 
-Every player runs **SoHCraft 0.3.3, Minecraft Java 26.3/Fabric, and their own Zelda assets** (Setup.cmd copies `oot.o2r` from their own SoH 9.2.3). The managed Prism package includes the supplied, verified **e4mc 6.2.3+modern** JAR. The host uses Prism's already selected, authenticated Minecraft account.
+Every player runs **SoHCraft 0.3.3 or newer, Minecraft Java 26.3/Fabric, and their own Zelda assets** (Setup.cmd copies `oot.o2r` from their own SoH 9.2.3). The managed Prism package includes the supplied, verified **e4mc 6.2.3+modern** JAR. The host uses Prism's already selected, authenticated Minecraft account.
 
 1. Load a normal Zelda file and start your SoHCraft game as usual. Press **T** in Minecraft mode and enter **/sohcraft host** (Story Co-op) or **/sohcraft host mmo**. Minecraft opens the mirror world to LAN with authentication enabled; e4mc posts a domain in chat.
 2. Give your friend that domain. In their running SoHCraft game they press **T** and enter **/join domain.e4mc.link** (or **/sohcraft join <address>**).
@@ -142,7 +144,7 @@ Every player runs **SoHCraft 0.3.3, Minecraft Java 26.3/Fabric, and their own Ze
 
 In both modes Minecraft players, placed blocks, ordinary Minecraft items and Minecraft entities share the host's world as before. Steve players are drawn by Minecraft, also while they climb, play the ocarina or watch a cutscene; their native Link copy and its online name tag are hidden. Players using **F8 Zelda/Link control** appear to the others as ShipwrightOnline's animated Link with their name above them.
 
-**Co-op plays your normal save.** Load a Zelda file before hosting or joining. Co-op progress, including shared Story Co-op progress, is saved into that file in `Game/Save` just like solo play. Versions 0.3.0 and 0.3.1 kept co-op copies in `Game/CoopSaves`; that folder is left untouched. Guests must use the same quest type (normal/MQ/randomizer) and, for randomizer, the identical seed/settings.
+**Co-op plays your normal save.** Load a Zelda file before hosting or joining. Co-op progress, including shared Story Co-op progress, is saved into that file in `Game/Save` just like solo play. The host's Story Co-op team save belongs to the file the host loaded: a new file starts a new team. Versions 0.3.0 and 0.3.1 kept co-op copies in `Game/CoopSaves`; that folder is left untouched. Guests must use the same quest type (normal/MQ/randomizer) and, for randomizer, the identical seed/settings.
 
 What was verified for 0.3.1: a new two-client scenario checks frozen Market time, picking up the shared time on the way out, and Sun's Song from the field and from the Market. All of ocarina-coop's scenarios still pass on this build (see TESTING.md).
 

@@ -93,7 +93,7 @@ public final class OnlineRelay {
     }
     private static void configure(ServerPlayer player){
         if(!ServerPlayNetworking.canSend(player,Session.TYPE)){
-            player.connection.disconnect(Component.literal("This SoHCraft world uses online co-op; update to SoHCraft 0.3.3."));return;
+            player.connection.disconnect(Component.literal("This SoHCraft world uses online co-op; update to SoHCraft 0.3.3 or newer."));return;
         }
         ServerPlayNetworking.send(player,new Session(player.getUUID().equals(host)?Proto.COOP_HOST:Proto.COOP_GUEST,key,mode));
     }

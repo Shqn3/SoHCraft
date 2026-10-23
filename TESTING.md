@@ -1,3 +1,9 @@
+# Verification of 0.3.4 — Story Co-op team save per Zelda file
+
+- The team save on the host's server is named after the admin nickname and the party's story code. The code was the host's co-op key alone (`config/sohcraft-coop-key.txt`, which never changes), so every file the host ever used shared one team. A user who deleted all their saves got the old items back on hosting: the server log shows `Story Co-op: loaded team save player_f599...-85a52d32.bin`.
+- The code is now 16 characters of the key plus the loaded file's `fileCreatedAt` (16 hex digits), 32 characters in all. A new file gets a new team; the same file resumes its team. Once a party has a code, the server keeps it (upstream rule), so loading a different file mid-session keeps the current team until the next session.
+- Only `CoopSession.cpp` (`StoryCode`) changed; the server, protocol and online version (`SOHC000303`) are unchanged, so 0.3.3 guests can still join. The native build and the Fabric build and tests pass. Not replayed live: hosting with two Minecraft clients (the two-client harness creates its own parties and does not exercise this path).
+
 # Verification of 0.3.3 — shared Forest Temple elevator
 
 - The vanilla elevator decides each move from the local player (stepping on it, room 2 or 17, the switch). As ShipwrightOnline's leader/puppet actor, a player on the puppet side could never ride it, which is why upstream disabled its controller. Now every game runs its own elevator and sends the moves it starts as the `mori_elev` scene trigger, and the others start the same move from the same height.

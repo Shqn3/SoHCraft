@@ -1,4 +1,4 @@
-SoHCraft 0.3.3 - Windows friend setup
+SoHCraft 0.3.4 - Windows friend setup
 ====================================
 
 Send SoHCraft-Windows.zip. The native game, its soh.o2r, the OOTServer co-op
@@ -62,7 +62,7 @@ stay in place.
 
 Multiplayer
 -----------
-Every player must finish setup, use SoHCraft 0.3.3, and run their own SoH game.
+Every player must finish setup, use SoHCraft 0.3.3 or newer, and run their own SoH game.
 Load a normal Zelda save first. In Minecraft chat (T) the host enters one of:
   /sohcraft host        Story Co-op: one shared playthrough. Items, songs,
                         story flags and dungeon progress are shared, story
@@ -83,8 +83,9 @@ needs no port forwarding; the Story Co-op team save is kept there too
 (Game\OOTServer\data). Use the same quest type and, for randomizer, the
 identical seed/settings. /sohcraft status shows the domain and mode;
 /leave leaves; /sohcraft stop stops sharing.
-Co-op progress is saved into the Zelda file you loaded (Game\Save). Keep the
-same host to resume a Story Co-op team save.
+Co-op progress is saved into the Zelda file you loaded (Game\Save). The host's
+Story Co-op team save belongs to the file the host loaded: host from the same
+file to resume it, or from a new file to start over.
 
 The package contains no ROM, extracted Zelda assets, Minecraft game files,
 personal saves, worlds or account credentials. Share the ZIP, not your entire
