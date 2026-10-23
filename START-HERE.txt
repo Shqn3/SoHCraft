@@ -1,4 +1,4 @@
-SoHCraft 0.3.4 - Windows friend setup
+SoHCraft 0.3.5 - Windows friend setup
 ====================================
 
 Send SoHCraft-Windows.zip. The native game, its soh.o2r, the OOTServer co-op

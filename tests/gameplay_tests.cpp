@@ -5,6 +5,7 @@
 #include "NativeCucco.h"
 #include "NativeBoots.h"
 #include "FallMotion.h"
+#include "Footsteps.h"
 #include "NativeTraversal.h"
 #include "NativeVault.h"
 #include "VaultJumpInput.h"
@@ -255,6 +256,21 @@ int main() {
     fall.Tick(200,true,false);assert(fall.distance==300); // The fall starts when leaving a vine.
     fall.Reset();fall.Tick(-500,true,false);assert(fall.distance==0 && !fall.landed);
     fall.Tick(NAN,false,false);assert(!fall.initialized);
+    {
+        FootstepCadence steps;int count=0;
+        assert(!steps.Tick(0,0,true,true)); // the first sample only sets the position
+        for(int i=1;i<=105;i++) count+=steps.Tick(i*0.2,0,true,true); // 21 blocks of walking
+        assert(count==12); // one step per 1/0.6 block, as Minecraft's move distance
+        count=0;for(int i=0;i<20;i++) count+=steps.Tick(21,0,true,true);assert(count==0); // standing still
+        assert(!steps.Tick(22.5,0,false,true)); // airborne: distance counts, no step yet
+        assert(!steps.Tick(22.6,0,false,true));
+        assert(steps.Tick(22.7,0,true,true)); // landing after a stride steps at once
+        assert(!steps.Tick(41,0,true,true)); // a teleport never steps
+        assert(steps.travelled==0);
+        assert(!steps.Tick(42,0,true,false) && steps.travelled==0); // swimming/riding/native control: no steps
+        steps.Tick(NAN,0,true,true);assert(!steps.initialized);
+        assert(FootstepSpeed(true,false)>FootstepSpeed(false,false) && FootstepSpeed(false,false)>FootstepSpeed(false,true));
+    }
     NativeGrabLatch grab;assert(grab.Tick(true,false));assert(grab.Tick(true,false));
     assert(!grab.Tick(true,true));assert(!grab.Tick(true,false));assert(!grab.Tick(false,false));
     assert(grab.Tick(true,false));grab.Reset();assert(!grab.held);

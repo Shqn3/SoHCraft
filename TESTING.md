@@ -1,3 +1,12 @@
+# Verification of 0.3.5 — Steve's footsteps
+
+- Steve had no footsteps on Zelda terrain: Link's walk animation (which plays the steps) does not run while Minecraft moves him, and Minecraft finds no block under him there.
+- Each Zelda tick, `FootstepCadence` (`Footsteps.h`) adds up Steve's horizontal movement from Minecraft's latest tick position. Every 1/0.6 block, Minecraft's own step distance, it plays `Player_PlaySteppingSfx` when Minecraft reports him on the ground. That function picks Link's stepping sound for the floor: `floorSfxOffset` covers surface type and shallow water, and iron boots have their own sound.
+- Speed for volume and pitch: 3 sneaking, 6 walking, 9 sprinting.
+- No steps while swimming, flying, climbing, dead, riding Epona, under native control or after a teleport. Steps are also skipped on placed-block collision, where Minecraft plays its own.
+- Gameplay unit tests pass, with new cadence cases: stride count, standing still, airborne distance stepping on landing, teleport, non-walking states, invalid input. Two-client **smoke 32/32** and **single player 7/7** pass on this build.
+- Not heard live: the harness has no Minecraft link, so it never drives Steve. Other players do not hear your Steve footsteps; ShipwrightOnline does not relay them.
+
 # Verification of 0.3.4 — Story Co-op team save per Zelda file
 
 - The team save on the host's server is named after the admin nickname and the party's story code. The code was the host's co-op key alone (`config/sohcraft-coop-key.txt`, which never changes), so every file the host ever used shared one team. A user who deleted all their saves got the old items back on hosting: the server log shows `Story Co-op: loaded team save player_f599...-85a52d32.bin`.

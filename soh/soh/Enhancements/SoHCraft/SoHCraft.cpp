@@ -7,6 +7,7 @@
 #include "fast/interpreter.h"
 #include "BlockRenderer.h"
 #include "BlockCollision.h"
+#include "Footsteps.h"
 #include "ActorBodies.h"
 #include "PlayerAttachment.h"
 #include "SharedHealth.h"
@@ -62,6 +63,7 @@ s32 CollisionCheck_SetATvsAC(PlayState*,Collider*,ColliderInfo*,Vec3f*,Collider*
 s32 func_80843E64(PlayState*,Player*);
 s8 Player_ItemToItemAction(s32);
 s32 Player_UpperAction_ChangeHeldItem(Player*,PlayState*);
+void Player_PlaySteppingSfx(Player*,f32);
 s32 func_808350A4(PlayState*,Player*);
 void Player_UseItem(PlayState*,Player*,s32);
 void Player_Action_80850AEC(Player*,PlayState*);
@@ -1266,6 +1268,19 @@ void BeforeCollision() {
         std::rotate(ctx.colAC,ctx.colAC+ctx.colACCount-1,ctx.colAC+ctx.colACCount);
     CollisionCheck_SetAT(gPlayState,&ctx,&player->shieldQuad.base);
 }
+FootstepCadence footsteps;
+// Link's stepping sound for the ground under Steve (grass, stone, wood, sand, shallow water, iron boots),
+// one per Minecraft stride. Minecraft plays its own steps on placed blocks.
+void Footsteps(PlayState* play,Player* player) {
+    bool counts=driving && !Scripted() && !Riding()
+        && !(mc.flags&(proto::kMcSwimming|proto::kMcFlying|proto::kMcClimbing|proto::kMcDead));
+    s32 floorId=player->actor.floorBgId;
+    bool placedBlock=floorId!=BGCHECK_SCENE && floorId>=0 && floorId<BG_ACTOR_MAX
+        && blockCollision.Owns(play->colCtx.dyna.bgActors[floorId].actor);
+    bool ground=(mc.flags&proto::kMcOnGround) && player->actor.floorPoly && !placedBlock;
+    if(footsteps.Tick(mc.curX,mc.curZ,ground,counts))
+        Player_PlaySteppingSfx(player,FootstepSpeed(mc.flags&proto::kMcSprinting,mc.flags&proto::kMcSneaking));
+}
 void BeforePlayer() {
     if(LiveSpin()) {auto* p=GET_PLAYER(gPlayState);p->stateFlags1&=~PLAYER_STATE1_CHARGING_SPIN_ATTACK;p->stateFlags2&=~PLAYER_STATE2_SPIN_ATTACKING;}
     if(driving && InGame() && !Scripted()) enemyAwareness.Sample(Feet(),mc.flags);
@@ -1278,6 +1293,8 @@ void BeforePlayer() {
             (mc.flags&(proto::kMcClimbing|proto::kMcSwimming|proto::kMcFlying|proto::kMcInWater))!=0 || NativeWaterContact(feet) || HeldCucco(*GET_PLAYER(gPlayState))
             || MinecraftHoverSupport(*GET_PLAYER(gPlayState),mc.flags));
     }
+    if(InGame()) Footsteps(gPlayState,GET_PLAYER(gPlayState));
+    else footsteps.Reset();
     Puppet();
     BeginUnderwaterPickup();
     UpdateHeldStick();
@@ -1644,7 +1661,7 @@ void Register() {
     gi->RegisterGameHook<GameInteractor::OnPlayDestroy>([](){hookRecovery.Reset();hookRecoveryPlayer=nullptr;hookClickPending=false;itemNeedsActivation=false;itemActionActive=false;climbingMirror.Release(nullptr);ResetVault();world=~0u;driving=false;nativePlayer=false;Release();renderer.Clear();skyMatrices.Clear();blockCollision.Clear(gPlayState);minecraftOverlay.Reset();});
     gi->RegisterGameHook<GameInteractor::OnActorDestroy>([](void* actor){actorIds.erase(static_cast<Actor*>(actor));});
     Ship::Context::GetRawInstance()->GetWindow()->GetGui()->AddGuiWindow(std::make_shared<Overlay>());
-    SPDLOG_INFO("SoHCraft 0.3.4 Minecraft bridge with ShipwrightOnline co-op ready");
+    SPDLOG_INFO("SoHCraft 0.3.5 Minecraft bridge with ShipwrightOnline co-op ready");
 }
 static RegisterShipInitFunc init(Register);
 }

@@ -1,5 +1,7 @@
-# SoHCraft 0.3.4 - experimental Windows integration
+# SoHCraft 0.3.5 - experimental Windows integration
 
+
+Version 0.3.5 adds footstep sounds for Steve on Zelda terrain. He uses Link's own stepping sounds for the ground under him (grass, dirt, stone, wood, sand, shallow water, and iron boots), one per Minecraft stride: quieter when sneaking, louder when sprinting. On blocks placed in Minecraft, Minecraft's own step sounds play instead. Only the game changed; players on 0.3.3 and 0.3.4 can still play online together.
 
 Version 0.3.4 ties the Story Co-op team save to the Zelda file the host loads. Before, the team save was named after the host's co-op key alone, so a brand-new file hosted on the same PC got the old team's items and progress merged back in. Now a new (or deleted and recreated) file starts a fresh team, and loading the same file again continues its team. Only the host's game changed; players on 0.3.3 can still join.
 
@@ -123,7 +125,7 @@ Send **SoHCraft-Windows.zip**, then have your friend extract the entire ZIP and 
 
 “Prism not found” means the configured executable is unavailable on that PC. Prism is installed separately. A copied installed `Game/sohcraft-launch.json` can contain paths from the sender's PC. Rerunning Setup.cmd on a matching Game installation repairs those paths without recopying saves. Portable Prism is detected from its executable/data markers; custom locations can be entered. [Folders > Launcher Root](https://prismlauncher.org/wiki/getting-started/data-location/) in Prism opens the correct data directory. [Automatic Java detection/download](https://prismlauncher.org/wiki/getting-started/installing-java/) can be enabled in Prism's Settings > Java.
 
-Share the distributable ZIP rather than your installed Game folder or Prism data. Personal game assets, saves, worlds, Minecraft files and account credentials are excluded. Native/Fabric 0.3.4 use protocol 38; update both together.
+Share the distributable ZIP rather than your installed Game folder or Prism data. Personal game assets, saves, worlds, Minecraft files and account credentials are excluded. Native/Fabric 0.3.5 use protocol 38; update both together.
 
 ## Online co-op: Story Co-op or MMO
 
