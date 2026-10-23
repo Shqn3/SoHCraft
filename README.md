@@ -10,6 +10,8 @@
 >
 > Use at your own risk. Back up your saves and worlds.
 
+**Getting SoHCraft.** This repository has the Minecraft mod, the setup scripts, the tests and the documentation. The modified game and co-op server are built from the `sohcraft` branch of [Shqn3/ocarina-coop](https://github.com/Shqn3/ocarina-coop/tree/sohcraft); see [Build from source](#build-from-source). Public releases contain only the Minecraft mod. The ready-to-play `SoHCraft-Windows.zip` described below includes builds of Ship of Harkinian, ShipwrightOnline and ocarina-coop code, so it is not published here.
+
 Version 0.3.5 adds footstep sounds for Steve on Zelda terrain. He uses Link's own stepping sounds for the ground under him (grass, dirt, stone, wood, sand, shallow water, and iron boots), one per Minecraft stride: quieter when sneaking, louder when sprinting. On blocks placed in Minecraft, Minecraft's own step sounds play instead. Only the game changed; players on 0.3.3 and 0.3.4 can still play online together.
 
 Version 0.3.4 ties the Story Co-op team save to the Zelda file the host loads. Before, the team save was named after the host's co-op key alone, so a brand-new file hosted on the same PC got the old team's items and progress merged back in. Now a new (or deleted and recreated) file starts a fresh team, and loading the same file again continues its team. Only the host's game changed; players on 0.3.3 can still join.
@@ -564,13 +566,11 @@ For Fabric, use Java 25+ and run `fabric/gradlew.bat build`; the mod is generate
 
 
 
-Clone ocarina-coop at the base commit, initialize its submodules, and apply the SoHCraft patch series from `patches/` (the ShipwrightOnline private-dungeons fix, LLVM-MinGW portability fixes, OOTServer's `--loopback`/`--stop-on-stdin-eof` options, and the SoHCraft adapter):
+The game side lives in the `sohcraft` branch of [Shqn3/ocarina-coop](https://github.com/Shqn3/ocarina-coop/tree/sohcraft), a GitHub fork of [cranebeaker/ocarina-coop](https://github.com/cranebeaker/ocarina-coop), which is in turn a fork of [ShipwrightOnline](https://github.com/lukegrahamSydney/ShipwrightOnline). The branch holds the SoHCraft adapter, the time-of-day, elevator and footstep changes, the ShipwrightOnline private-dungeons fix, LLVM-MinGW portability fixes, and OOTServer's `--loopback`/`--stop-on-stdin-eof` options. That code stays in the fork, under its authors' terms; this repository holds only SoHCraft's own files.
 
 ```powershell
-git clone https://github.com/cranebeaker/ocarina-coop.git SoHCraftOnline
-git -C SoHCraftOnline checkout -b sohcraft 6818a6568
+git clone --branch sohcraft https://github.com/Shqn3/ocarina-coop.git SoHCraftOnline
 git -C SoHCraftOnline submodule update --init --recursive
-git -C SoHCraftOnline am (Get-ChildItem patches/*.patch | Sort-Object Name).FullName
 python tools/prepare_mingw.py SoHCraftOnline
 ```
 

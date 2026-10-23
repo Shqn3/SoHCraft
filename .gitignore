@@ -6,3 +6,4 @@ bin/
 *.zip
 *.log
 __pycache__/
+patches/

@@ -26,13 +26,13 @@ What this license covers
 This license applies only to SoHCraft's own work: the Minecraft mod (fabric/),
 the SoHCraft bridge in soh/soh/Enhancements/SoHCraft/, the setup and build
 scripts (tools/, Setup.cmd, Play.cmd), the tests (tests/) and the
-documentation, together with the SoHCraft additions in patches/.
+documentation.
 
 It does not cover, and grants no rights to, anything owned by others:
 
 - Ship of Harkinian (HarbourMasters), ShipwrightOnline (Luke Graham) and
-  ocarina-coop (cranebeaker). The patches in patches/ apply to their source
-  and quote parts of it. Patch 0001 is Luke Graham's own commit.
+  ocarina-coop (cranebeaker). SoHCraft's game-side changes to their code live
+  in a GitHub fork of ocarina-coop (branch sohcraft), not in this repository.
   ShipwrightOnline and ocarina-coop publish no license; see
   licenses/ShipwrightOnline-ocarina-coop.txt.
 - The Legend of Zelda: Ocarina of Time and its assets, which belong to
