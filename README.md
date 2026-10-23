@@ -10,7 +10,7 @@
 >
 > Use at your own risk. Back up your saves and worlds.
 
-**Getting SoHCraft.** This repository has the Minecraft mod, the setup scripts, the tests and the documentation. The modified game and co-op server are built from the `sohcraft` branch of [Shqn3/ocarina-coop](https://github.com/Shqn3/ocarina-coop/tree/sohcraft); see [Build from source](#build-from-source). Public releases contain only the Minecraft mod. The ready-to-play `SoHCraft-Windows.zip` described below includes builds of Ship of Harkinian, ShipwrightOnline and ocarina-coop code, so it is not published here.
+**Getting SoHCraft.** Download `SoHCraft-Windows.zip` from the [latest release](https://github.com/Shqn3/SoHCraft/releases/latest) and follow `START-HERE.txt` inside it. The zip contains the game, the co-op server, the Minecraft mod and setup; you still need your own Ship of Harkinian 9.2.3 installation with your own ROM, Prism Launcher and a Minecraft account. The game and co-op server in the zip are built from Ship of Harkinian, ShipwrightOnline and ocarina-coop code; their source with SoHCraft's changes is the `sohcraft` branch of [Shqn3/ocarina-coop](https://github.com/Shqn3/ocarina-coop/tree/sohcraft) (see [Build from source](#build-from-source)). This repository has the Minecraft mod, the setup scripts, the tests and the documentation.
 
 Version 0.3.5 adds footstep sounds for Steve on Zelda terrain. He uses Link's own stepping sounds for the ground under him (grass, dirt, stone, wood, sand, shallow water, and iron boots), one per Minecraft stride: quieter when sneaking, louder when sprinting. On blocks placed in Minecraft, Minecraft's own step sounds play instead. Only the game changed; players on 0.3.3 and 0.3.4 can still play online together.
 
