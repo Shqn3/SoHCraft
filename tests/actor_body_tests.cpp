@@ -72,6 +72,28 @@ int main() {
     elements[0].info.ocElemFlags=0;NativeActorRecords(ctx,{0,0,0},0,ids,next,&bodies);assert(bodies.size()==1);
     joint.base.ocFlags1|=OC1_NO_PUSH;NativeActorRecords(ctx,{0,0,0},0,ids,next,&bodies);assert(bodies.empty());
     ctx.colOCCount=ctx.colACCount=0;NativeActorRecords(ctx,{0,0,0},0,ids,next,&bodies);assert(bodies.empty());
+    // Resting rocks, boulders, pots and bushes push Link through OC, so they are bodies too.
+    static Actor rock{};rock.id=ACTOR_EN_ISHI;rock.category=ACTORCAT_PROP;rock.update=Update;
+    rock.colChkInfo.mass=MASS_IMMOVABLE;
+    ColliderCylinder stone{};stone.base.actor=&rock;stone.base.shape=COLSHAPE_CYLINDER;
+    stone.base.ocFlags1=OC1_ON|OC1_TYPE_ALL;stone.info.ocElemFlags=OCELEM_ON;
+    stone.base.acFlags=AC_ON|AC_HARD|AC_TYPE_PLAYER;stone.info.bumperFlags=BUMP_ON;
+    stone.dim.radius=10;stone.dim.height=18;stone.dim.yShift=-2;stone.dim.pos={40,2,80};
+    ctx.colOCCount=1;ctx.colOC[0]=&stone.base;ctx.colACCount=1;ctx.colAC[0]=&stone.base;
+    records=NativeActorRecords(ctx,{0,0,0},0,ids,next,&bodies);
+    assert(NativeSolidProp(&rock) && NativeSolidActor(&rock) && !NativeBodyActor(&rock));
+    assert(bodies.size()==1 && bodies[0].x==1 && bodies[0].z==2 && bodies[0].y==0 && bodies[0].radius==0.25f && bodies[0].height==0.45f);
+    assert(records.size()==1 && (records[0].flags&proto::kActorSolid) && (records[0].flags&proto::kActorAttackable));
+    assert(!(records[0].flags&proto::kActorHostile));
+    // Carried, thrown, light or non-prop actors are not walls.
+    rock.parent=&npc;NativeActorRecords(ctx,{0,0,0},0,ids,next,&bodies);assert(bodies.empty());
+    rock.parent=nullptr;rock.speedXZ=12;NativeActorRecords(ctx,{0,0,0},0,ids,next,&bodies);assert(bodies.empty());
+    rock.speedXZ=0;rock.velocity.y=-6;NativeActorRecords(ctx,{0,0,0},0,ids,next,&bodies);assert(bodies.empty());
+    rock.velocity.y=0;rock.colChkInfo.mass=50;NativeActorRecords(ctx,{0,0,0},0,ids,next,&bodies);assert(bodies.empty());
+    rock.colChkInfo.mass=MASS_IMMOVABLE;rock.category=ACTORCAT_EXPLOSIVE;assert(!NativeSolidActor(&rock));
+    NativeActorRecords(ctx,{0,0,0},0,ids,next,&bodies);assert(bodies.empty());
+    rock.category=ACTORCAT_PROP;NativeActorRecords(ctx,{0,0,0},0,ids,next,&bodies);assert(bodies.size()==1);
+    std::cout<<"PASS: resting immovable props (rocks, boulders, pots, bushes) are solid bodies; carried, thrown, falling, movable and explosive actors are not\n";
     std::cout<<"PASS: Club Moblin movement keeps the exact 45-unit native radius, shields/hurtboxes remain combat-only, joint bodies stay separate and removal clears physical bodies\n";
     std::cout<<"PASS: Gold Skulltulas remain attackable despite NPC scheduling; friendly NPCs are protected; NPC bodies are solid without attack targets, enemies have independent body/hit flags, non-pushing/disabled/dead colliders are excluded, body centers and dimensions use native collision data\n";
 }

@@ -8,6 +8,8 @@ import dev.sohcraft.world.SkyDigBlast;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.item.PrimedTnt;
+import net.minecraft.world.entity.vehicle.minecart.MinecartTNT;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.ExplosionDamageCalculator;
@@ -24,7 +26,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * Minecraft explosions in SoH's world: they blow SoH's ground and rock apart like blocks
- * (SkyDigBlast), and SoH feels them (loose objects are thrown and people knocked away).
+ * (SkyDigBlast). TNT also sets off an original Zelda bomb blast in SoH at the same spot.
  */
 @Mixin(ServerExplosion.class)
 public abstract class ServerExplosionMixin {
@@ -71,6 +73,9 @@ public abstract class ServerExplosionMixin {
 		}
 		ServerExplosion self = (ServerExplosion) (Object) this;
 		var center = self.center();
-		SkyLink.pushEvent(Proto.EV_EXPLOSION, 0, (float) center.x, (float) center.y, (float) center.z, self.radius(), 0);
+		var source = self.getDirectSourceEntity();
+		// TNT (lit blocks and TNT minecarts) also goes off as an original Zelda bomb.
+		int flags = source instanceof PrimedTnt || source instanceof MinecartTNT ? Proto.EXPLOSION_ZELDA_BOMB : 0;
+		SkyLink.pushEvent(Proto.EV_EXPLOSION, 0, (float) center.x, (float) center.y, (float) center.z, self.radius(), flags);
 	}
 }

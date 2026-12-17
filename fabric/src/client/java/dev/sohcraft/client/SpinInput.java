@@ -17,7 +17,7 @@ public final class SpinInput {
     private static boolean requireRelease;
     private static int ticks;
     private SpinInput() {}
-    public static void init() {key=KeyMappingHelper.registerKeyMapping(new KeyMapping("key.sohcraft.spin",InputConstants.Type.KEYBOARD,21,KeyMapping.Category.GAMEPLAY));}
+    public static void init() {key=KeyMappingHelper.registerKeyMapping(new KeyMapping("key.sohcraft.spin",InputConstants.Type.KEYBOARD,21,SoHCraftKeys.CATEGORY));}
     public static void tick(Minecraft mc) {
         boolean available=SkyClient.linked()&&mc.player!=null&&mc.gui.screen()==null&&!mc.player.isUsingItem()
             &&(SkyClient.sky().flags&(Proto.SKY_NATIVE_PLAYER|Proto.SKY_MENU_OPEN|Proto.SKY_LOADING))==0

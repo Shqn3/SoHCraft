@@ -3,6 +3,7 @@
 #include "Protocol.h"
 #include <z64.h>
 #include <algorithm>
+#include <cmath>
 #include <cstdio>
 #include <map>
 #include <unordered_map>
@@ -10,6 +11,16 @@
 namespace sohcraft {
 inline bool NativeBodyActor(const Actor* actor) {
     return actor && actor->update && (actor->category==ACTORCAT_NPC || actor->category==ACTORCAT_ENEMY || actor->category==ACTORCAT_BOSS);
+}
+// Rocks, boulders, pots, bushes, signs, gossip stones and similar props stop Link
+// through OoT's OC push, not through scene collision. Only resting ones count:
+// a carried prop has a parent, and a thrown one is still moving.
+inline bool NativeSolidProp(const Actor* actor) {
+    return actor && actor->update && actor->category==ACTORCAT_PROP && actor->colChkInfo.mass==MASS_IMMOVABLE
+        && !actor->parent && std::abs(actor->speedXZ)<1.0f && std::abs(actor->velocity.y)<1.0f;
+}
+inline bool NativeSolidActor(const Actor* actor) {
+    return NativeBodyActor(actor) || NativeSolidProp(actor);
 }
 // Gold Skulltulas intentionally remain NPCs in Zelda's actor scheduling.
 // Their native hostile flag and active damage colliders still make them enemies.
@@ -52,7 +63,7 @@ inline std::vector<proto::ActorRecord> NativeActorRecords(const CollisionCheckCo
     std::map<Actor*,Target> bounds;
     if(bodies) bodies->clear();
     auto add=[&](Collider* c,bool solid) {
-        if(!c || !c->actor || !c->actor->update || (solid && !NativeBodyActor(c->actor))) return;
+        if(!c || !c->actor || !c->actor->update || (solid && !NativeSolidActor(c->actor))) return;
         if(solid && (!(c->ocFlags1&OC1_ON) || !(c->ocFlags1&OC1_TYPE_PLAYER) || (c->ocFlags1&OC1_NO_PUSH))) return;
         // Zelda only implements OC movement overlap for cylinders and joint spheres.
         if(solid && c->shape!=COLSHAPE_CYLINDER && c->shape!=COLSHAPE_JNTSPH) return;

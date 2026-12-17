@@ -151,5 +151,10 @@
   "item.sohcraft.stick_upgrade_30": "Stick Upgrade 30",
   "item.sohcraft.nut_upgrade_30": "Nut Upgrade 30",
   "item.sohcraft.nut_upgrade_40": "Nut Upgrade 40",
-  "key.sohcraft.spin": "Charge spin attack"
+  "key.sohcraft.spin": "Charge spin attack",
+  "key.category.sohcraft.controls": "SoHCraft",
+  "key.sohcraft.interact": "Zelda interact / pick up / talk",
+  "key.sohcraft.inventory": "Link's inventory",
+  "key.sohcraft.toggle_control": "Switch Zelda / Minecraft control",
+  "key.sohcraft.minecraft_menu": "Minecraft pause menu"
 }

@@ -96,6 +96,12 @@ public final class Proto {
 	public static final int EV_HIT_ACTOR = 1;
 	public static final int EV_PLAYER_DIED = 2;
 	public static final int EV_EXPLOSION = 3;
+	/** EV_EXPLOSION flags: TNT also sets off an original Zelda bomb blast at its centre. */
+	public static final int EXPLOSION_ZELDA_BOMB = 1;
+	/** Minecraft Controls -> SoH: formId = KEY_*, flags = (type << 16) | code, KEY_UNBOUND when unbound. */
+	public static final int EV_KEY_BINDINGS = 14;
+	public static final int KEY_INTERACT = 0, KEY_INVENTORY = 1, KEY_TOGGLE_CONTROL = 2, KEY_MINECRAFT_MENU = 3, KEY_ACTION_COUNT = 4;
+	public static final int KEY_UNBOUND = 0xFFFFFFFF;
 	public static final int EV_ARROW_STUCK = 4;
 	public static final int EV_SKILL_USE = 5;
     public static final int EV_NATIVE_INTERACT = 6;

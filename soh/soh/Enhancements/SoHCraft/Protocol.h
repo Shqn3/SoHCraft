@@ -358,12 +358,30 @@ namespace sohcraft::proto
         kEvNativeInventory = 10, // open Link's actual pause inventory while Minecraft owns control
 		kEvHitActor = 1,    // formId, a = MC damage (after MC's own modifiers), b/c = knockback dir x/z (MC), d = knockback strength
 		kEvPlayerDied = 2,  // the Minecraft player died: kill the Skyrim player
-		kEvExplosion = 3,   // a Minecraft explosion (TNT, creeper, ...): a/b/c = centre (MC coords), d = radius (blocks)
+		kEvExplosion = 3,   // a Minecraft explosion (TNT, creeper, ...): a/b/c = centre (MC coords), d = radius (blocks),
+		                    // flags = ExplosionFlags
+        kEvKeyBindings = 14, // Minecraft Controls: formId = KeyAction, flags = (type << 16) | code (MC/SDL), 0xFFFFFFFF unbound
 		kEvArrowStuck = 4,  // an arrow stuck in a Skyrim actor: formId, a/b/c = where it hit (MC coords), d = flight yaw,
 		                    // flags = flight pitch (float bits), weapon = arrow texture (0 plain, 1 tipped, 2 spectral)
 		kEvSkillUse = 5,    // the player used a Skyrim skill in Minecraft: formId = Skyrim skill (ActorValue: 9 Block,
 		                    // 10 Smithing, 11 Heavy Armor, 12 Light Armor), a = uses (as Skyrim's AdvanceSkill counts them)
 	};
+
+	enum ExplosionFlags : std::uint32_t
+	{
+		kExplosionZeldaBomb = 1u << 0, // TNT: also set off an original Zelda bomb blast there
+	};
+
+	// Rebindable SoHCraft controls (Minecraft Controls > Key Binds > SoHCraft).
+	enum KeyAction : std::uint32_t
+	{
+		kKeyInteract = 0,      // G: Zelda interactions, pick up, talk, cancel ocarina
+		kKeyInventory = 1,     // J: Link's inventory
+		kKeyToggleControl = 2, // F8: switch between Zelda and Minecraft control
+		kKeyMinecraftMenu = 3, // F10: Minecraft pause menu / close a Minecraft screen
+		kKeyActionCount = 4,
+	};
+	inline constexpr std::uint32_t kKeyUnbound = 0xFFFFFFFFu;
 
 	enum HitFlags : std::uint32_t
 	{

@@ -1,5 +1,6 @@
 package dev.sohcraft.client;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import dev.sohcraft.combat.SkyCombat;
 import dev.sohcraft.link.Proto;
 import dev.sohcraft.link.SkyLink;
@@ -36,13 +37,12 @@ public final class InputBridge {
 		long handle = minecraft.getWindow().handle();
 		switch (type) {
             case Proto.IN_KEY -> {
-                if(code==13){if(a!=0&&minecraft.gui.screen()==null)SkyLink.pushEvent(Proto.EV_NATIVE_INVENTORY,0,0,0,0,0,0);break;}
-                if (code == 10 && minecraft.gui.screen() == null) {
-                    if (a != 0 && !SkyClient.sky().loading() && !SkyClient.sky().menuOpen())
-                        SkyLink.pushEvent(Proto.EV_NATIVE_INTERACT, 0, 0, 0, 0, 0, 0);
-                } else key(minecraft, handle, code, a != 0);
+                // A Minecraft screen (chat, Controls...) gets the key itself, so it can be typed or rebound.
+                if (minecraft.gui.screen() == null && soHCraftControl(SoHCraftKeys.keyboard(code), a != 0)) break;
+                key(minecraft, handle, code, a != 0);
             }
 			case Proto.IN_MOUSE_BUTTON -> {
+				if (minecraft.gui.screen() == null && soHCraftControl(SoHCraftKeys.mouse(code), a != 0)) break;
 				if (code > 0 && code < BUTTONS.length) {
 					BUTTONS[code] = a != 0;
 				}
@@ -111,6 +111,20 @@ public final class InputBridge {
 			default -> {
 			}
 		}
+	}
+
+	/** SoHCraft's interact and inventory controls go to SoH instead of Minecraft. */
+	private static boolean soHCraftControl(InputConstants.Key key, boolean down) {
+		if (SoHCraftKeys.inventory.matches(key)) {
+			if (down) SkyLink.pushEvent(Proto.EV_NATIVE_INVENTORY, 0, 0, 0, 0, 0, 0);
+			return true;
+		}
+		if (SoHCraftKeys.interact.matches(key)) {
+			if (down && !SkyClient.sky().loading() && !SkyClient.sky().menuOpen())
+				SkyLink.pushEvent(Proto.EV_NATIVE_INTERACT, 0, 0, 0, 0, 0, 0);
+			return true;
+		}
+		return false;
 	}
 
 	/** SoH hit the player: apply it as Minecraft damage on the integrated server (or the host's). */

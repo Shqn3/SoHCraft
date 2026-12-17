@@ -12,6 +12,7 @@ public final class SoHCraftClient implements ClientModInitializer {
         dev.sohcraft.client.item.ItemViewConfig.load();
         GameplayConfig.load();
         dev.sohcraft.client.item.OotItemRenderer.init();
+        SoHCraftKeys.init();
         SpinInput.init();
         GuestBridge.init();
         MultiplayerSession.init();

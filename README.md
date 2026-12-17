@@ -1,4 +1,4 @@
-# SoHCraft 0.3.5 - experimental Windows integration
+# SoHCraft 0.3.6 - experimental Windows integration
 
 > **Disclaimer.** SoHCraft is an unofficial fan project. It is not affiliated with, endorsed by or sponsored by Nintendo, Mojang Studios, Microsoft or HarbourMasters.
 >
@@ -11,6 +11,15 @@
 > Use at your own risk. Back up your saves and worlds.
 
 **Getting SoHCraft.** Download `SoHCraft-Windows.zip` from the [latest release](https://github.com/Shqn3/SoHCraft/releases/latest) and follow `START-HERE.txt` inside it. The zip contains the game, the co-op server, the Minecraft mod and setup; you still need your own Ship of Harkinian 9.2.3 installation with your own ROM, Prism Launcher and a Minecraft account. The game and co-op server in the zip are built from Ship of Harkinian, ShipwrightOnline and ocarina-coop code; their source with SoHCraft's changes is the `sohcraft` branch of [Shqn3/ocarina-coop](https://github.com/Shqn3/ocarina-coop/tree/sohcraft) (see [Build from source](#build-from-source)). This repository has the Minecraft mod, the setup scripts, the tests and the documentation.
+
+**Support SoHCraft.** If you enjoy it, you can buy me a coffee on [Ko-fi](https://ko-fi.com/shqne). Thank you!
+
+Version 0.3.6 makes rocks solid, turns Minecraft TNT into a Zelda bomb blast and makes SoHCraft's own keys rebindable:
+- **Rocks and other props are solid.** Steve now bumps into the same props that block Link: small rocks, silver rocks, bombable boulders, hammer rocks, pots, bushes, gossip stones, signs, torches and the like. Only resting props count; a prop being carried or thrown never pushes Steve. You can still pick them up with your interact key.
+- **TNT works like a Zelda bomb.** When lit TNT or a TNT minecart explodes in a Zelda area, the original Ocarina of Time bomb blast goes off at the same spot, sized to the TNT's radius. It breaks bombable boulders and cracked walls, hurts enemies and sets off whatever a bomb sets off, with the original fireball, shockwave, flash, sound and camera shake. Minecraft's own explosion still hurts Steve, so the Zelda blast leaves Link alone and you only take damage once. Creepers and other explosions are unchanged.
+- **Rebindable keys.** Open **Options > Controls > Key Binds** and scroll to **SoHCraft**: *Zelda interact / pick up / talk* (G), *Link's inventory* (J), *Switch Zelda / Minecraft control* (F8), *Minecraft pause menu* (F10) and *Charge spin attack* (R, moved here from Gameplay). Keyboard keys and mouse buttons (including the side buttons) work. The game picks up a change within a few seconds. F8, F10, F11 and Escape can't be chosen from the Controls screen because the game keeps them; use **Reset** to go back to F8/F10. Zelda's own pause-menu keys (WASD, 1-3, Q, E, Enter) and ocarina notes (1-5) stay as they are.
+
+The game (`soh.exe`) and the Minecraft mod both changed: update both. An older game ignores the new mod's TNT and key messages, so mixing versions keeps the old behaviour. Online play is unaffected; players on 0.3.3 to 0.3.5 can still play together with 0.3.6.
 
 Version 0.3.5 adds footstep sounds for Steve on Zelda terrain. He uses Link's own stepping sounds for the ground under him (grass, dirt, stone, wood, sand, shallow water, and iron boots), one per Minecraft stride: quieter when sneaking, louder when sprinting. On blocks placed in Minecraft, Minecraft's own step sounds play instead. Only the game changed; players on 0.3.3 and 0.3.4 can still play online together.
 
@@ -64,7 +73,7 @@ In Minecraft mode, open **F10 > Mods > SoHCraft > configuration sliders icon > T
 
 Mining is **OFF by default** in new Minecraft mirror worlds. The host controls this setting for the world; connected guests receive it. Turning it OFF stops further digging and keeps existing holes. **Reset mined Zelda terrain** restores all original terrain mined in that Minecraft world, including saved chunks that load later. It preserves the ON/OFF choice and all separately placed Minecraft blocks. A player inside restored ground is moved to the nearest original floor above them through the normal teleport path. The setting and holes save with the Minecraft world. Original Zelda assets and saves are never rewritten by mining or reset.
 
-Only static original scene geometry is mineable. Native actors, moving platforms, doors, puzzles and their scripts retain their original behavior. Explosions do not excavate original Zelda terrain. Mining scenery can expose unloaded space or bypass a progression route; use reset to restore it. This experimental feature has not been tested in every room or a public two-PC session. Native masks are bounded to 512 sections in the current scene.
+Only static original scene geometry is mineable. Native actors, moving platforms, doors, puzzles and their scripts retain their original behavior. Explosions do not excavate original Zelda terrain. Mining scenery can expose unloaded space or bypass a progression route; use reset to restore it. TNT also sets off an original Zelda bomb blast (see 0.3.6). This experimental feature has not been tested in every room or a public two-PC session. Native masks are bounded to 512 sections in the current scene.
 
 ## Your Minecraft character in Zelda's inventory
 
@@ -430,6 +439,8 @@ The Fabric JAR alone cannot modify a stock `soh.exe`. Code changes in SoH requir
 
 | Cycle first person / third person behind / third person front | F5 |
 
+| Rebind SoHCraft keys | Options > Controls > Key Binds > SoHCraft |
+
 | Zelda interactions / advance native dialogue | G; native text also accepts Enter, Space and left/right-click, including while holding a shield |
 
 | Grab/release Zelda push objects | G; contextual right-click can also grab |
@@ -581,6 +592,10 @@ ocarina-coop's two-client test harness runs against this build: `python tools/co
 Native transport tests are in `tests/native_tests.cpp` and the co-op bridge layout tests in `tests/native_coop_tests.cpp`. Compile with C++20, include the adapter directory, compile `Link.cpp`, and link `advapi32`. They run without a ROM or Minecraft. Fabric's inherited triangle and ray collision tests run during its build.
 
 
+
+## Support
+
+SoHCraft is free. If you'd like to support its development, donations are welcome at [ko-fi.com/shqne](https://ko-fi.com/shqne).
 
 ## Credits and licensing
 

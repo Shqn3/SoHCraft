@@ -195,6 +195,7 @@ public final class SkyClient {
 		DiscordPresence.tick(minecraft);
 		SkyDigClient.tick(minecraft);
         SpinInput.tick(minecraft);
+        SoHCraftKeys.tick(minecraft);
 		freezeWhileUnlinked(minecraft);
 		holdUntilReady(minecraft);
 		SkyActorBodies.push(minecraft);

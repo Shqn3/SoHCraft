@@ -14,6 +14,7 @@
 #include "ShieldGeometry.h"
 #include "NativeUi.h"
 #include "NativeExplosives.h"
+#include "KeyBindings.h"
 #include "NativeCucco.h"
 #include "NativeBoots.h"
 #include "NativeTools.h"
@@ -53,6 +54,7 @@ extern "C" {
 #include "variables.h"
 #include "macros.h"
 #include "src/overlays/actors/ovl_En_Boom/z_en_boom.h"
+#include "src/overlays/actors/ovl_En_Bom/z_en_bom.h"
 #include "src/overlays/actors/ovl_En_M_Thunder/z_en_m_thunder.h"
 extern PlayState* gPlayState;
 extern Vec3f sGetItemRefPos;
@@ -95,6 +97,28 @@ bool driving = false, previousDriving = false, suspended = true, priorSuspended 
 bool nativePlayer = false, priorNativePlayer = false;
 bool toggledKey = false, menuKey = false;
 bool inventoryKey=false,pausePending=false;
+bool interactKey=false;
+NativeKeyBindings keyBinds;
+// The ocarina hook reads the cancel key outside Frame().
+std::atomic<int> ocarinaCancelVk{'G'};
+bool BoundDown(unsigned action) {
+    int key=keyBinds.Get(action);
+    return key && (::GetAsyncKeyState(key)&0x8000);
+}
+ImGuiKey VkToImGuiKey(int key) {
+    if(key>='A' && key<='Z') return static_cast<ImGuiKey>(ImGuiKey_A+key-'A');
+    if(key>='0' && key<='9') return static_cast<ImGuiKey>(ImGuiKey_0+key-'0');
+    if(key>=VK_F1 && key<=VK_F12) return static_cast<ImGuiKey>(ImGuiKey_F1+key-VK_F1);
+    if(key==VK_RETURN) return ImGuiKey_Enter;
+    if(key==VK_SPACE) return ImGuiKey_Space;
+    if(key==VK_TAB) return ImGuiKey_Tab;
+    return ImGuiKey_None;
+}
+// A queued press can be shorter than one native graphics frame.
+bool BoundPressedThisFrame(unsigned action,bool newInputFrame) {
+    ImGuiKey key=VkToImGuiKey(keyBinds.Get(action));
+    return newInputFrame && key!=ImGuiKey_None && ImGui::IsKeyPressed(key,false);
+}
 bool pauseKeys[256]{};
 unsigned consumeAck=0,consumeSession=0;
 unsigned pauseButtons=0;
@@ -700,6 +724,34 @@ private:
     bool ready=false,bottomUp=true;
 } minecraftOverlay;
 
+// Minecraft TNT goes off like an original Zelda bomb at the same spot: its blast
+// collider breaks bombable rocks and walls, hurts enemies and sets off switches,
+// with the original fireball, shockwave, flash, sound and camera shake. Minecraft's
+// explosion has already hurt Steve, so this blast leaves Link alone.
+void ZeldaBombBlast(const proto::McEvent& event) {
+    if(!std::isfinite(event.a) || !std::isfinite(event.b) || !std::isfinite(event.c)) return;
+    Point at=ToZelda({event.a,event.b,event.c},world);
+    auto* player=GET_PLAYER(gPlayState);
+    if(!player || !ValidZeldaPosition(at)) return;
+    // Other scenes sit thousands of blocks away in the mirror world.
+    if(std::hypot(at.x-player->actor.world.pos.x,at.z-player->actor.world.pos.z)>64*UnitsPerBlock ||
+       std::abs(at.y-player->actor.world.pos.y)>32*UnitsPerBlock) return;
+    // An OoT bomb's blast sphere grows by (8 + rot.z) units a frame for ten frames;
+    // match it to Minecraft's radius (TNT: 4 blocks).
+    float radius=std::isfinite(event.d) ? std::clamp(event.d,0.5f,16.0f) : 4.0f;
+    int growth=std::clamp(int(std::lround(radius*UnitsPerBlock/10.0))-8,0,56);
+    auto* bomb=reinterpret_cast<EnBom*>(Actor_Spawn(&gPlayState->actorCtx,gPlayState,ACTOR_EN_BOM,
+        float(at.x),float(at.y),float(at.z),0,0,s16(growth),BOMB_BODY));
+    if(!bomb) return;
+    bomb->timer=1;
+    bomb->explosionCollider.base.atFlags&=~AT_TYPE_ENEMY;
+    // A fused bomb updates its blast centre while it is drawn; this one explodes
+    // on its first update, so give the sphere the bomb's position now.
+    bomb->explosionCollider.elements[0].dim.worldSphere.center={s16(at.x),s16(at.y),s16(at.z)};
+    if(CVarGetInteger("gMods.SoHCraft.Diagnostics",0))
+        SPDLOG_INFO("SoHCraft: TNT blast at {:.0f} {:.0f} {:.0f}, radius {} blocks",at.x,at.y,at.z,radius);
+}
+
 void Frame() {
     auto& link=Link::Get();
     if(!link.Valid()) return;
@@ -757,11 +809,17 @@ void Frame() {
         // after a scene, menu, focus or native-control change.
     }
     vaultKey=rawSpace;
-    bool f8=foreground && (::GetAsyncKeyState(VK_F8)&0x8000);
-    if((f8 && !toggledKey) || (newInputFrame && ImGui::IsKeyPressed(ImGuiKey_F8,false) && !toggledKey))
+    bool f8=foreground && BoundDown(proto::kKeyToggleControl);
+    if((f8 && !toggledKey) || (BoundPressedThisFrame(proto::kKeyToggleControl,newInputFrame) && !toggledKey))
         CVarSetInteger(Enabled,!CVarGetInteger(Enabled,0));
     toggledKey=f8;
-    bool j=foreground && (::GetAsyncKeyState('J')&0x8000);
+    if(keyBinds.Get(proto::kKeyInventory)!='J')uiPressed&=~128u;
+    if(keyBinds.Get(proto::kKeyInteract)!='G')uiPressed&=~32u;
+    bool interactDown=foreground && BoundDown(proto::kKeyInteract);
+    if(keyBinds.Get(proto::kKeyInteract)!='G' && interactDown && !interactKey)uiPressed|=32;
+    interactKey=interactDown;
+    bool j=foreground && BoundDown(proto::kKeyInventory);
+    if(keyBinds.Get(proto::kKeyInventory)!='J' && BoundPressedThisFrame(proto::kKeyInventory,newInputFrame))uiPressed|=128;
     if(((j&&!inventoryKey)||(uiPressed&128))&&InGame()&&CVarGetInteger(Enabled,0)&&link.McAlive()
         &&!gPlayState->transitionTrigger&&!gPlayState->csCtx.state&&(!NativeText()||gPlayState->pauseCtx.state)
         &&!Ship::Context::GetRawInstance()->GetWindow()->GetGui()->GetMenuOrMenubarVisible()&&!(mc.flags&proto::kMcScreenOpen)) {
@@ -828,10 +886,10 @@ void Frame() {
     bool explosiveRight=carriedExplosive || explosiveUseInput.Capturing();
     useNativeRight=nativeInput && (explosiveRight || NativeText() || ((!NativeSequence() || Traversing()) && !(mc.flags&proto::kMcShield) && NativeActionAvailable()));
     if(!explosiveRight && !NativeText() && zeldaSelected<proto::kItemCount && ZeldaItemOwned(inventory,zeldaSelected)) useNativeRight=false;
-    bool action=nativeInput && ((::GetAsyncKeyState('G')&0x8000) || (!explosiveRight && useNativeRight && right) ||
+    bool action=nativeInput && (BoundDown(proto::kKeyInteract) || (!explosiveRight && useNativeRight && right) ||
         (NativeText() && ((::GetAsyncKeyState(VK_RETURN)&0x8000)||(::GetAsyncKeyState(VK_SPACE)&0x8000)||(::GetAsyncKeyState(VK_LBUTTON)&0x8000))));
     if(nativeInput && NativeSequence() && (uiPressed&(16|32|64)))actionPending=true;
-    if(newInputFrame && nativeInput && NativeSequence() && ImGui::IsKeyPressed(ImGuiKey_G,false))actionPending=true;
+    if(nativeInput && NativeSequence() && BoundPressedThisFrame(proto::kKeyInteract,newInputFrame))actionPending=true;
     if(action && !actionDown && (NativeSequence() || useNativeRight)) actionPending=true;
     actionDown=action;actionHeld=action;
     if(newInputFrame && nativeInput && Traversing())
@@ -935,13 +993,14 @@ void Frame() {
             }
             if(down!=lastKeys[vk]) { link.PushInput(proto::kInKey,sc,down);lastKeys[vk]=down; }
         }
-        for(auto [vk,button]:{std::pair{VK_LBUTTON,1},std::pair{VK_MBUTTON,2},std::pair{VK_RBUTTON,3}}) {
+        for(auto [vk,button]:{std::pair{VK_LBUTTON,1},std::pair{VK_MBUTTON,2},std::pair{VK_RBUTTON,3},
+                              std::pair{VK_XBUTTON1,4},std::pair{VK_XBUTTON2,5}}) {
             bool down=(::GetAsyncKeyState(vk)&0x8000)!=0;
             if(vk==VK_RBUTTON && useNativeRight) down=false;
             if(down!=lastKeys[vk]) { link.PushInput(proto::kInMouseButton,button,down);lastKeys[vk]=down; }
         }
-        bool f10=(::GetAsyncKeyState(VK_F10)&0x8000)!=0;
-        if((f10 && !menuKey) || (newInputFrame && ImGui::IsKeyPressed(ImGuiKey_F10,false) && !menuKey)) link.PushInput(proto::kInOpenMenu,0);
+        bool f10=BoundDown(proto::kKeyMinecraftMenu);
+        if((f10 && !menuKey) || (BoundPressedThisFrame(proto::kKeyMinecraftMenu,newInputFrame) && !menuKey)) link.PushInput(proto::kInOpenMenu,0);
         menuKey=f10;
     }
     proto::McEvent event{};
@@ -1032,6 +1091,12 @@ void Frame() {
             link.PushInput(proto::kInSpinResult,std::uint16_t(event.formId),level);
         }
         if(event.type==proto::kEvNativeVault && nativeInput)TryBeginVault();
+        if(event.type==proto::kEvKeyBindings && keyBinds.Apply(event.formId,event.flags)) {
+            ocarinaCancelVk.store(keyBinds.Get(proto::kKeyInteract));
+            SPDLOG_INFO("SoHCraft: control {} now uses virtual key {}",event.formId,keyBinds.Get(event.formId));
+        }
+        if(event.type==proto::kEvExplosion && (event.flags&proto::kExplosionZeldaBomb) && InGame() && link.McAlive())
+            ZeldaBombBlast(event);
         // Protocol 15 uses the acknowledged server health ledger, including death.
         if(driving && event.type==proto::kEvHitActor && attacks.size()<128) attacks.push_back(event);
         if(driving && event.type==proto::kEvZeldaImpact && attacks.size()<128) attacks.push_back(event);
@@ -1105,7 +1170,7 @@ bool VaultBodyClear(Point feet,double height,double radius) {
     auto& collision=gPlayState->colChkCtx;
     for(int i=0;i<collision.colOCCount;++i) {
         auto* c=collision.colOC[i];
-        if(!c || !NativeBodyActor(c->actor) || !(c->ocFlags1&OC1_ON) ||
+        if(!c || !NativeSolidActor(c->actor) || !(c->ocFlags1&OC1_ON) ||
            !(c->ocFlags1&OC1_TYPE_PLAYER) || (c->ocFlags1&OC1_NO_PUSH))continue;
         bool blocked=false;
         BodyElements(c,[&](ColliderInfo& info,Point p,float r,float h) {
@@ -1808,7 +1873,8 @@ extern "C" void SoHCraft_ApplyOcarinaInput(void* input) {
             if(step<song.len && part<200)controls->cur.button|=buttons[std::min(4,int(song.notesIdx[step]))];
             if(step>=song.len){songTarget=ITEM_NONE;songStarted=0;}}
     }
-    if(GetAsyncKeyState('G')&0x8000){controls->cur.button|=BTN_B;songTarget=ITEM_NONE;songStarted=0;}
+    int cancel=ocarinaCancelVk.load();
+    if(cancel && (GetAsyncKeyState(cancel)&0x8000)){controls->cur.button|=BTN_B;songTarget=ITEM_NONE;songStarted=0;}
 }
 extern "C" void SoHCraft_DrawPlayerItems(void* play,void* player) {
     auto* p=static_cast<Player*>(player);
