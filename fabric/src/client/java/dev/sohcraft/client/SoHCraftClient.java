@@ -69,6 +69,6 @@ public final class SoHCraftClient implements ClientModInitializer {
 		// dip into a voxel and teleports the player back every few ticks.
 		dev.sohcraft.world.SkyCollision.setSmoothCollider(e ->
 			(e instanceof net.minecraft.world.entity.player.Player || e instanceof net.minecraft.world.entity.item.ItemEntity
-                || e instanceof net.minecraft.world.entity.Mob) && SkyClient.linked());
+                || e instanceof net.minecraft.world.entity.Mob || e instanceof net.minecraft.world.entity.item.PrimedTnt) && SkyClient.linked());
 	}
 }
